@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "railterms": {
+      "type": "stdio",
+      "command": "C:\\path\\to\\RailTerms-MCP\\.venv\\Scripts\\railterms-mcp.exe",
+      "tools": ["*"]
+    }
+  }
+}

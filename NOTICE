@@ -1,11 +1,8 @@
-RailTerms-MCP (Data-Free Technical Preview)
-Copyright 2026 Tuo-xie
-
-This product is licensed under the Apache License, Version 2.0.
-
-Scope notice:
-This data-free technical preview distribution contains only the local MCP
-server engine and fictional demo fixtures. It does not bundle real standard
-catalogs, standard text, or reviewed terminology cards. Do not use this
-software for railway operations, construction, acceptance, or safety-critical
-decisions.
+RailTerms MCP — independent non-official railway terminology reference tool
+Software: Apache License 2.0, derived from Tuo-xie/RailTerms-MCP-Preview.
+Project-authored independent explanatory wording and distinctions: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), copyright RailTerms-MCP contributors (Tuo-xie/RailTerms-MCP-Preview), for project-authored independent explanatory wording and distinctions only. Upstream research attribution is reproduced unchanged in ATTRIBUTION.md.
+Underlying content: see each included KNOWLEDGE-CARDS*.md for the complete original attribution, edits, scope, license URL, copyright and rights notes.
+Different data portions use CC0 1.0, CC BY 4.0, CC BY 3.0 IGO, OGL UK 3.0, EUR-Lex legal-document reuse, and PRC Copyright Law Article 5(1) official legal-document exclusion; Apache-2.0 is not a blanket license for this data.
+Original LICENSE and NOTICE.upstream preserve the original software attribution; NOTICE.upstream describes its historical upstream distribution.
+Original scripts and public education card documents are copied without byte changes from the fixed educational preview revision c8d53ae7f7b177ac86f72906fd8edf67908cfcd4. Packaged entry points only invoke them with fixed resource integrity checks.
+For general terminology reference and learning; not official or professionally certified, and not for operational, engineering, legal, compliance or safety decisions. This use warning is not an additional restriction on otherwise permitted reuse. No private draft or standard data included. Distribution does not imply professional terminology approval. Source-specific rights and attribution remain applicable.

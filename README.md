@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/status-zh.svg" alt="0.1.0 · 224 条术语 · Python 3.11+ · MCP stdio · Apache-2.0 软件 · CC BY 4.0 原创释义" width="900">
+  <img src="assets/status-zh.svg" alt="0.1.1 · 243 条术语 · Python 3.11+ · MCP stdio · Apache-2.0 软件 · CC BY 4.0 原创释义" width="900">
 </p>
 
 <h1 align="center">RailTerms-MCP</h1>
@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="#快速上手">快速上手</a> ·
-  <a href="releases/0.1.0/">安装包下载</a> ·
+  <a href="releases/0.1.1/">安装包下载</a> ·
   <a href="#mcp-接入">MCP 接入</a> ·
   <a href="#数据与许可">数据与许可</a> ·
   <a href="README.en.md">English</a>
@@ -30,11 +30,11 @@ RailTerms-MCP 将铁路术语的中文词形、已核实的英文来源词形、
 | 本地离线查询 | 安装依赖完成后，查询不需要联网 |
 | 客户端接入 | 两个独立的 MCP stdio 服务，可按需配置 |
 
-参考版 **0.1.0** 内置 **224 条**术语资料；未核实的英文词形保留为空，不用猜测补全。
+参考版 **0.1.1** 内置 **243 条**术语资料；未核实的英文词形保留为空，不用猜测补全。
 
 ## 快速上手
 
-**选择最新可安装版本：[0.1.0 下载与安装教程](https://github.com/Tuo-xie/RailTerms-MCP-Preview/tree/42e6b02b414c5492fe831bb3483bcad79c3ff0b3/releases/0.1.0/)**
+**选择最新可安装版本：[0.1.1 下载与安装教程](releases/0.1.1/)**
 
 1. 准备 Python 3.11 或更高版本。
 2. 下载 wheel 文件与 SHA256SUMS，核对校验值。
@@ -44,11 +44,11 @@ Linux 示例（进入下载目录后）：
 
 ```bash
 python3 -m venv .venv-railterms
-.venv-railterms/bin/python -m pip install ./railterms_mcp_reference-0.1.0-py3-none-any.whl
-.venv-railterms/bin/railterms-education-cards --lookup "站厅"
+.venv-railterms/bin/python -m pip install ./railterms_mcp_reference-0.1.1-py3-none-any.whl
+.venv-railterms/bin/railterms-lookup --lookup "站厅"
 ```
 
-[Windows PowerShell 安装教程](https://github.com/Tuo-xie/RailTerms-MCP-Preview/tree/42e6b02b414c5492fe831bb3483bcad79c3ff0b3/releases/0.1.0/) · [源码构建与完整配置说明](https://github.com/Tuo-xie/RailTerms-MCP-Preview/tree/42e6b02b414c5492fe831bb3483bcad79c3ff0b3/packaging/education-companion/README.md)
+[Windows PowerShell 安装教程](releases/0.1.1/) · [源码构建与完整配置说明](docs/INSTALL.md)
 
 > 发布归档已在 Linux / Python 3.12 实际安装并通过查询验证；Windows、macOS 和各图形客户端尚未完成实机验证。首次安装需可用的 MCP SDK 依赖源；并未在 PyPI 注册该发行包名称。
 
@@ -69,25 +69,25 @@ python3 -m venv .venv-railterms
 {
   "mcpServers": {
     "railterms-card": {
-      "command": "/absolute/venv/bin/railterms-education-cards",
+      "command": "/absolute/venv/bin/railterms-lookup",
       "args": ["--stdio"]
     },
     "railterms-candidates": {
-      "command": "/absolute/venv/bin/railterms-education-candidates",
+      "command": "/absolute/venv/bin/railterms-candidates",
       "args": ["--stdio"]
     }
   }
 }
 ```
 
-历史命令与工具名称保留以兼容现有配置；无需先安装旧框架包。详见[完整接入教程](https://github.com/Tuo-xie/RailTerms-MCP-Preview/tree/42e6b02b414c5492fe831bb3483bcad79c3ff0b3/packaging/education-companion/README.md)。
+历史命令与工具名称保留以兼容现有配置。详见[完整接入教程](docs/INSTALL.md)。
 
 ## 数据与许可
 
 - 软件代码采用 [Apache-2.0](LICENSE)。
 - 项目独立编写的释义及辨析采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 - 上游资料各有独立许可或法定再利用依据；请保留原作者、出处和许可，以归档中的 `ATTRIBUTION.md`、`NOTICE`、`RIGHTS.md` 及每张知识卡为准。数据并非全部 Apache-2.0。
-- [知识卡来源和源码](examples/education/) · [权利说明](packaging/education-companion/RIGHTS.md)
+- [知识卡来源和源码](railterms_education/payload/) · [权利说明](RIGHTS.md)
 
 **使用边界：** 本项目是非官方术语参考资料，不是官方审定词典、现行标准正文或专业安全认证，不用于现场行车、施工、维护、工程验收、合规或安全决策。接入云端客户端时，查询及工具输出可能由其传输给服务提供方。
 
@@ -95,4 +95,4 @@ python3 -m venv .venv-railterms
 
 欢迎通过 [Issues](https://github.com/Tuo-xie/RailTerms-MCP-Preview/issues) 提交术语建议、出处勘误和兼容性问题。提供原始来源及具体位置有助于核验。
 
-[源码构建与验收](https://github.com/Tuo-xie/RailTerms-MCP-Preview/tree/42e6b02b414c5492fe831bb3483bcad79c3ff0b3/packaging/education-companion/README.md)
+[源码构建与验收](docs/INSTALL.md)

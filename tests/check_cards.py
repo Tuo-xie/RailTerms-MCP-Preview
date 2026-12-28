@@ -1,4 +1,4 @@
-"""Real SDK smoke test for the source-only education card example. SPDX-License-Identifier: Apache-2.0"""
+"""Real SDK smoke test for the reference package card corpus. SPDX-License-Identifier: Apache-2.0"""
 import asyncio
 import copy
 import json
@@ -11,9 +11,11 @@ from collections import Counter
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
+PAYLOAD = Path(__file__).resolve().parents[1] / "railterms_education" / "payload"
+sys.path.insert(0, str(PAYLOAD))
 from card_demo import load_cards, lookup_cards, NOTICE
 
-SCRIPT = Path(__file__).resolve().with_name("card_demo.py")
+SCRIPT = PAYLOAD / "card_demo.py"
 
 
 async def check():

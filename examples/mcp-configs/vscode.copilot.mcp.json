@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "railterms": {
-      "type": "stdio",
-      "command": "/path/to/RailTerms-MCP/.venv/bin/railterms-mcp",
-      "tools": ["*"]
-    }
-  }
-}

@@ -8,6 +8,8 @@ import tempfile
 import sys
 import unittest
 from pathlib import Path
+PAYLOAD = Path(__file__).resolve().parents[1] / "railterms_education" / "payload"
+sys.path.insert(0, str(PAYLOAD))
 import card_demo
 from candidate_navigation import Navigator, load_fixed_cards
 
@@ -101,7 +103,7 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(card_demo.lookup_cards(self.cards,"轨道电路")["status"],"EDUCATION_CARD")
         self.assertEqual(card_demo.lookup_cards(self.cards,"我想了解轨道电路")["status"],"NOT_FOUND")
     def test_actual_cli(self):
-        r=subprocess.run([sys.executable,"-B",str(Path(__file__).resolve().with_name("candidate_navigation.py")),"--find","我在铁路课上听到轨道电路"],check=True,capture_output=True,text=True)
+        r=subprocess.run([sys.executable,"-B",str(PAYLOAD / "candidate_navigation.py"),"--find","我在铁路课上听到轨道电路"],check=True,capture_output=True,text=True)
         self.assertEqual(json.loads(r.stdout)["items"][0]["card_id"],CIRCUIT)
     def test_candidate_limit(self):
         self.check("铁路课堂里同时讲了火车票、铁路客车、旅客列车、货物列车、卧铺车、等候室、高速铁路、城际铁路、通勤铁路。","CLARIFY")
@@ -287,7 +289,7 @@ class CandidateTests(unittest.TestCase):
 
     def test_fixed_loader_and_new_source_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
-            target=Path(tmp); source=Path(__file__).resolve().parent
+            target=Path(tmp); source=PAYLOAD
             for path in source.glob("KNOWLEDGE-CARDS*.md"):
                 shutil.copyfile(path,target/path.name)
             for name in ("candidate_navigation.py","card_demo.py"):
@@ -315,7 +317,7 @@ class CandidateTests(unittest.TestCase):
         from mcp import ClientSession,StdioServerParameters
         from mcp.client.stdio import stdio_client
         async def run():
-            params=StdioServerParameters(command=sys.executable,args=["-B",str(Path(__file__).with_name("candidate_navigation.py")),"--stdio"])
+            params=StdioServerParameters(command=sys.executable,args=["-B",str(PAYLOAD / "candidate_navigation.py"),"--stdio"])
             async with stdio_client(params) as (rd,wr):
                 async with ClientSession(rd,wr) as session:
                     await session.initialize()
@@ -418,7 +420,7 @@ class CandidateTests(unittest.TestCase):
                     data=afc.structuredContent or json.loads(afc.content[0].text)
                     if "result" in data:data=data["result"]
                     self.assertEqual(data["items"][0]["en_source_abbreviation"],"AFC")
-            original=StdioServerParameters(command=sys.executable,args=["-B",str(Path(__file__).with_name("card_demo.py")),"--stdio"])
+            original=StdioServerParameters(command=sys.executable,args=["-B",str(PAYLOAD / "card_demo.py"),"--stdio"])
             async with stdio_client(original) as (rd,wr):
                 async with ClientSession(rd,wr) as session:
                     await session.initialize()

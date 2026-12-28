@@ -1,0 +1,33 @@
+# RailTerms-MCP 0.1.1
+
+非官方铁路专业术语参考工具：243条有出处、权利声明和范围的知识卡。已核英文保留实际词形；未核英文为空。两项只读 MCP 服务，离线本地查询。软件代码 Apache-2.0；原创释义 CC BY 4.0；各来源材料权利见[权利说明](../../RIGHTS.md)、发行档案中的 NOTICE、NOTICE.upstream、ATTRIBUTION.md 与每张知识卡。
+
+| 文件 | 下载 |
+| --- | --- |
+| Wheel（推荐） | [railterms_mcp_reference-0.1.1-py3-none-any.whl](railterms_mcp_reference-0.1.1-py3-none-any.whl) |
+| Source distribution | [railterms_mcp_reference-0.1.1.tar.gz](railterms_mcp_reference-0.1.1.tar.gz) |
+| SHA256 | [SHA256SUMS](SHA256SUMS) |
+
+安装前核验校验和。需要 Python 3.11+；首次安装 MCP SDK 依赖需可用依赖源。未在 PyPI 注册发行名。完整[安装、源码构建与 MCP 教程](../../docs/INSTALL.md)。
+
+Linux 示例（下载到当前目录）：
+
+```sh
+sha256sum -c SHA256SUMS
+python3 -m venv .venv
+.venv/bin/python -m pip install ./railterms_mcp_reference-0.1.1-py3-none-any.whl
+.venv/bin/railterms-lookup --lookup 电力机车
+.venv/bin/railterms-candidates --find "铁路术语：货物周转量"
+```
+
+Windows PowerShell:
+
+```powershell
+Get-FileHash .\\railterms_mcp_reference-0.1.1-py3-none-any.whl -Algorithm SHA256
+python -m venv .venv
+.\\.venv\\Scripts\\python.exe -m pip install .\\railterms_mcp_reference-0.1.1-py3-none-any.whl
+.\\.venv\\Scripts\\railterms-lookup.exe --lookup 电力机车
+.\\.venv\\Scripts\\railterms-candidates.exe --find "铁路术语：货物周转量"
+```
+
+本工具用于一般教育和术语参考，不是审定术语、现行标准正文、现场操作指导或专业安全依据。实际验证平台为 Linux / Python 3.12；未在 Windows/macOS 或图形客户端实机验收。0.1.0 旧安装归档仍原样保留。

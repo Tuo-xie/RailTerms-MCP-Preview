@@ -39,7 +39,7 @@ class ValidationTests(unittest.TestCase):
         self.invalid(lambda r:r.update(amendments=[{"announcement":"x","url":"https://www.nra.gov.cn/x","date":None,"text":"bad"}]))
         with self.assertRaises(ValueError):json.loads('{"a":1,"a":2}',object_pairs_hook=st._pairs)
     def test_complete_data(self):
-        self.assertEqual(len(self.index.by_id),363)
+        self.assertEqual(len(self.index.by_id),378)
         self.assertEqual(len(self.index.records),83)
         self.assertEqual(sum(map(len,self.index.records.values())),160)
     def test_ambiguity(self):

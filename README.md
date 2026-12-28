@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/status-zh.svg" alt="0.1.5 · 363 条术语 · Python 3.11+ · MCP stdio · Apache-2.0 软件 · CC BY 4.0 原创释义" width="900">
+  <img src="assets/status-zh.svg" alt="0.1.6 · 378 条术语 · Python 3.11+ · MCP stdio · Apache-2.0 软件 · CC BY 4.0 原创释义" width="900">
 </p>
 
 <h1 align="center">RailTerms-MCP</h1>
@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="#快速上手">快速上手</a> ·
-  <a href="releases/0.1.5/">安装包下载</a> ·
+  <a href="releases/0.1.6/">安装包下载</a> ·
   <a href="#mcp-接入">MCP 接入</a> ·
   <a href="#数据与许可">数据与许可</a> ·
   <a href="README.en.md">English</a>
@@ -31,12 +31,12 @@ RailTerms-MCP 将铁路术语的中文词形、已核实的英文来源词形、
 | 标准与文书关联 | 160 条已核出处关联，覆盖83张术语卡；分离版本与核验日期 |
 | 客户端接入 | 三个独立的 MCP stdio 服务，可按需配置 |
 
-参考版 **0.1.5** 内置 **363 条**术语资料；未核实的英文词形保留为空，不用猜测补全。
-新增独立英文研究补证：6个可检索的原刊研究词形、2个仅作范围受限线索；不改原卡英文，不作官方译名。
+参考版 **0.1.6** 内置 **378 条**术语资料；未核实的英文词形保留为空，不用猜测补全。
+保留独立英文研究补证：6个可检索的原刊研究词形、2个仅作范围受限线索；不改原卡英文，不作官方译名。
 
 ## 快速上手
 
-**选择最新可安装版本：[0.1.5 下载与安装教程](releases/0.1.5/)**
+**选择最新可安装版本：[0.1.6 下载与安装教程](releases/0.1.6/)**
 
 1. 准备 Python 3.11 或更高版本。
 2. 下载 wheel 文件与 SHA256SUMS，核对校验值。
@@ -45,12 +45,18 @@ RailTerms-MCP 将铁路术语的中文词形、已核实的英文来源词形、
 Linux 示例（进入下载目录后）：
 
 ```bash
+(
+set -e
+wheel=railterms_mcp_reference-0.1.6-py3-none-any.whl
+entry=$(awk -v name="$wheel" '$2 == name { n++; if (NF != 2 || length($1) != 64 || $1 ~ /[^0-9a-fA-F]/) bad=1; else line=$0 } END { if (n != 1 || bad) exit 1; print line }' SHA256SUMS) || { echo "Missing, duplicate or invalid wheel checksum" >&2; exit 1; }
+printf '%s\n' "$entry" | sha256sum -c - || exit 1
 python3 -m venv .venv-railterms
-.venv-railterms/bin/python -m pip install ./railterms_mcp_reference-0.1.5-py3-none-any.whl
+.venv-railterms/bin/python -m pip install ./railterms_mcp_reference-0.1.6-py3-none-any.whl
 .venv-railterms/bin/railterms-lookup --lookup "站厅"
+)
 ```
 
-[Windows PowerShell 安装教程](releases/0.1.5/) · [源码构建与完整配置说明](docs/INSTALL.md)
+[Windows PowerShell 安装教程](releases/0.1.6/) · [源码构建与完整配置说明](docs/INSTALL.md)
 
 > 发布归档已在 Linux / Python 3.12 实际安装并通过查询验证；Windows、macOS 和各图形客户端尚未完成实机验证。首次安装需可用的 MCP SDK 依赖源；并未在 PyPI 注册该发行包名称。
 

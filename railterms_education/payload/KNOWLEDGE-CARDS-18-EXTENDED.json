@@ -1,0 +1,479 @@
+[
+  {
+    "card_id": "CN-PUB-01",
+    "zh_display": "高铁无轨站",
+    "en_original": "",
+    "explanation": "以高速铁路旅客服务为依托、而自身并非实际铁路列车停靠站点的一类联程出行服务概念。",
+    "distinction": "与铁路车站、枢纽车站和铁路服务设施类别区分；不指任何现实网点，不涉及位置、布局、业务范围、运行或服务办理方式。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/ysfws/202006/t20200623_3315461.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "《关于加快推进旅客联程运输发展的指导意见》，交通运输部、国家发展改革委、国家旅游局、国家铁路局、中国民用航空局、国家邮政局、中国铁路总公司，交运发〔2017〕215号；2017-12-31成文、2018-01-22公开；第（五）、（十一）项。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力或当前服务规则。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。核对日期2026-12-28。 历史规划或指导意见使用语境，仅词形证据，不认定当下政策状态。",
+    "source_region": "CN",
+    "source_locator": "第（五）、（十一）项",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PUB-02",
+    "zh_display": "站城融合",
+    "en_original": "",
+    "explanation": "把综合客运枢纽与其所属的城市环境放在一起考虑的公共交通与城市发展理念。",
+    "distinction": "范围宽于旅客换乘站内服务或单一交通接驳，不等同土地综合开发，不提供规划设计、现实设施位置或具体建设方式。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202201/t20220119_3637245.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "《“十四五”现代综合交通运输体系发展规划》，国务院，国发〔2021〕27号；2021-12-09印发，2022-01-19公开；第三章第二节“完善综合客运枢纽系统”段。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力或当前服务规则。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。核对日期2026-12-28。 历史规划或指导意见使用语境，仅词形证据，不认定当下政策状态。",
+    "source_region": "CN",
+    "source_locator": "第三章第二节“完善综合客运枢纽系统”段",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PUB-03",
+    "zh_display": "重点旅客候车室",
+    "en_original": "",
+    "explanation": "为有特殊出行照护需求的旅客考虑的一类候车公共服务空间概念。",
+    "distinction": "与候车能力的统计或研究指标、通用无障碍设施不同，不判断服务资格、具体地点、设计布局或实际服务安排。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/ysfws/202006/t20200623_3315461.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "《关于加快推进旅客联程运输发展的指导意见》，交通运输部、国家发展改革委、国家旅游局、国家铁路局、中国民用航空局、国家邮政局、中国铁路总公司，交运发〔2017〕215号；2017-12-31成文、2018-01-22公开；第（十一）项。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力或当前服务规则。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。核对日期2026-12-28。 历史规划或指导意见使用语境，仅词形证据，不认定当下政策状态。",
+    "source_region": "CN",
+    "source_locator": "第（十一）项",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PUB-04",
+    "zh_display": "铁路营业站",
+    "en_original": "",
+    "explanation": "铁路运输业务语境中承担对外运输营业服务的车站类别称谓。",
+    "distinction": "这是业务属性上的表述，不等同一般铁路车站的实体含义。不说明车站启闭、业务范围、运行、建设或现实设施信息。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "《铁路旅客运输规程》，交通运输部令2022年第37号；2022-11-03公布，2023-01-01施行；第50条。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力或当前服务规则。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。核对日期2026-12-28。",
+    "source_region": "CN",
+    "source_locator": "第50条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PUB-05",
+    "zh_display": "电子发票（铁路电子客票）",
+    "en_original": "",
+    "explanation": "铁路旅客运输相关费用所对应的一类数字化发票，关注的是消费凭证和财务记录。",
+    "distinction": "本公告整词包含括号内名称，但财务发票语境不同于现有铁路电子客票卡的电子乘车车票；不提供开票、报销、税务、费用或资格办理建议。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5253359/content.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "《关于进一步优化铁路旅客运输领域全面数字化电子发票有关事项的公告》，国家税务总局、中国国家铁路集团有限公司公告2026年第22号；2026-11-04成文，2026-12-01施行；第一项；第七项载明施行日期。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力或当前服务规则。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。核对日期2026-12-28。 国家税务总局公开页截至核查标记“全文有效”，本卡不据此提供现行办事或税务建议。",
+    "source_region": "CN",
+    "source_locator": "第一项；第七项载明施行日期",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PUB-06",
+    "zh_display": "旅客联程运输",
+    "en_original": "",
+    "explanation": "在一次旅客出行中考虑不同运输方式之间相互衔接的一类旅客运输服务理念。",
+    "distinction": "不同于联程票这一票务产品、联运旅客换乘通道这一空间概念；现有多式联运卡片强调货物运输，本词限旅客出行。无实际路线、设施、班次、业务流程或运营方案。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/ysfws/202006/t20200623_3315461.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "《关于加快推进旅客联程运输发展的指导意见》，交通运输部、国家发展改革委、国家旅游局、国家铁路局、中国民用航空局、国家邮政局、中国铁路总公司，交运发〔2017〕215号；2017-12-31成文、2018-01-22公开；文书题名及序言。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力或当前服务规则。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。核对日期2026-12-28。 历史规划或指导意见使用语境，仅词形证据，不认定当下政策状态。",
+    "source_region": "CN",
+    "source_locator": "文书题名及序言",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-STAT2-01",
+    "zh_display": "行李、包裹发送量",
+    "en_original": "",
+    "explanation": "衡量一定统计范围内经铁路承运的行李和包裹数量的统计指标。",
+    "distinction": "这是运输数量指标，并非行李、包裹周转量或单件托运行李服务。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国家铁路局制定、国家统计局批准：《铁路行业统计调查制度》（2024年7月），国铁综〔2024〕16号，国统制〔2024〕131号；四、主要指标解释，第19项（印刷页34）；制度表内另见缩写词形行包发送量。 正式文书词形作为教学证据；释义及辨析独立撰写。 成文2024-08-20；NRA索引2024-08-28，另一官方公告2024-08-29；封面2024-07。仅作历史文书词形，不确认为当前统计口径。 仅正式行政文书中的词形与出处；著作权法第五条第一项不扩及标准、新闻、第三方素材或网站其他内容。独立撰写释义与辨析，不转录正文、图表或技术要求，不判断现行适用性。核对日期2026-12-28。",
+    "source_region": "CN",
+    "source_locator": "四、主要指标解释，第19项（印刷页34）；制度表内另见缩写词形行包发送量。",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "国家铁路局公告",
+        "url": "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml"
+      },
+      {
+        "label": "国家统计局批准记录",
+        "url": "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcspgg/202410/t20241018_1957055.html"
+      }
+    ],
+    "source_context_notice": "旁证仅供出处、日期或词形核对，权利与适用范围独立，不推定文件当前有效。"
+  },
+  {
+    "card_id": "CN-STAT2-02",
+    "zh_display": "铁路固定资产投资",
+    "en_original": "",
+    "explanation": "反映铁路领域形成、购置等固定资产相关投资活动的一类经济统计概念。",
+    "distinction": "不同于铁路运营收入、日常经营费用或固定资产存量；本卡不规定统计口径。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国家铁路局制定、国家统计局批准：《铁路行业统计调查制度》（2024年7月），国铁综〔2024〕16号，国统制〔2024〕131号；一、总说明（统计范围及内容）；（十一）铁路固定资产投资完成情况（目录印刷页18），（二十一）同名表（目录印刷页28）；四、主要指标解释第36项固定资产投资额（印刷页36，相关词形而非同义标准）。 正式文书词形作为教学证据；释义及辨析独立撰写。 成文2024-08-20；NRA索引2024-08-28，另一官方公告2024-08-29；封面2024-07。仅作历史文书词形，不确认为当前统计口径。 仅正式行政文书中的词形与出处；著作权法第五条第一项不扩及标准、新闻、第三方素材或网站其他内容。独立撰写释义与辨析，不转录正文、图表或技术要求，不判断现行适用性。核对日期2026-12-28。",
+    "source_region": "CN",
+    "source_locator": "一、总说明（统计范围及内容）；（十一）铁路固定资产投资完成情况（目录印刷页18），（二十一）同名表（目录印刷页28）；四、主要指标解释第36项固定资产投资额（印刷页36，相关词形而非同义标准）。",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "国家铁路局公告",
+        "url": "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml"
+      },
+      {
+        "label": "国家统计局批准记录",
+        "url": "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcspgg/202410/t20241018_1957055.html"
+      }
+    ],
+    "source_context_notice": "旁证仅供出处、日期或词形核对，权利与适用范围独立，不推定文件当前有效。"
+  },
+  {
+    "card_id": "CN-STAT2-03",
+    "zh_display": "货运总发送量",
+    "en_original": "",
+    "explanation": "在本制度口径下，对普通货物以及行李、包裹的运输发送数量作综合统计的指标。",
+    "distinction": "比货物发送量所覆盖的内容多；与铁路货运量这一泛称或货运总周转量不同，不给出报表算法。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国家铁路局制定、国家统计局批准：《铁路行业统计调查制度》（2024年7月），国铁综〔2024〕16号，国统制〔2024〕131号；四、主要指标解释，第14项（印刷页33）。 正式文书词形作为教学证据；释义及辨析独立撰写。 成文2024-08-20；NRA索引2024-08-28，另一官方公告2024-08-29；封面2024-07。仅作历史文书词形，不确认为当前统计口径。 仅正式行政文书中的词形与出处；著作权法第五条第一项不扩及标准、新闻、第三方素材或网站其他内容。独立撰写释义与辨析，不转录正文、图表或技术要求，不判断现行适用性。核对日期2026-12-28。",
+    "source_region": "CN",
+    "source_locator": "四、主要指标解释，第14项（印刷页33）。",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "国家铁路局公告",
+        "url": "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml"
+      },
+      {
+        "label": "国家统计局批准记录",
+        "url": "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcspgg/202410/t20241018_1957055.html"
+      }
+    ],
+    "source_context_notice": "旁证仅供出处、日期或词形核对，权利与适用范围独立，不推定文件当前有效。"
+  },
+  {
+    "card_id": "CN-STAT2-04",
+    "zh_display": "行李、包裹周转量",
+    "en_original": "",
+    "explanation": "兼顾经铁路承运行李包裹的运输量和相应运输距离的工作量统计指标。",
+    "distinction": "与行李、包裹发送量不同，后者侧重运输数量；也不等同整个铁路货运总周转量。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国家铁路局制定、国家统计局批准：《铁路行业统计调查制度》（2024年7月），国铁综〔2024〕16号，国统制〔2024〕131号；四、主要指标解释，第20项（印刷页34）。 正式文书词形作为教学证据；释义及辨析独立撰写。 成文2024-08-20；NRA索引2024-08-28，另一官方公告2024-08-29；封面2024-07。仅作历史文书词形，不确认为当前统计口径。 仅正式行政文书中的词形与出处；著作权法第五条第一项不扩及标准、新闻、第三方素材或网站其他内容。独立撰写释义与辨析，不转录正文、图表或技术要求，不判断现行适用性。核对日期2026-12-28。",
+    "source_region": "CN",
+    "source_locator": "四、主要指标解释，第20项（印刷页34）。",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "国家铁路局公告",
+        "url": "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml"
+      },
+      {
+        "label": "国家统计局批准记录",
+        "url": "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcspgg/202410/t20241018_1957055.html"
+      }
+    ],
+    "source_context_notice": "旁证仅供出处、日期或词形核对，权利与适用范围独立，不推定文件当前有效。"
+  },
+  {
+    "card_id": "CN-GREEN2-01",
+    "zh_display": "绿色客站",
+    "en_original": "",
+    "explanation": "在铁路旅客车站的建设和服务中重视节约资源、环境友好与较低能耗的一类发展理念。",
+    "distinction": "指客站层面的绿色发展目标，不是绿色铁路整体，也不直接代表某种正式认证或等级。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://www.gov.cn/lianbo/bumen/202402/P020240206351359714082.pdf"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国家铁路局、国家发展改革委、生态环境部、交通运输部、中国国家铁路集团有限公司（联合印发，机构全名以发布稿为据）：《推动铁路行业低碳发展实施方案》。中国政府网发布稿日期；NRA发布稿2024-02-05。方案附件无直接核实成文日/文号，不将新闻稿日期等同成文时间。；《推动铁路行业低碳发展实施方案》正式附件一（三）、二（五）；原词形据官方文书，教学释义和区分独立撰写。 仅正式行政文书中的词形与出处；著作权法第五条第一项不扩及标准、新闻、第三方素材或网站其他内容。独立撰写释义与辨析，不转录正文、图表或技术要求，不判断现行适用性。核对日期2026-12-28。",
+    "source_region": "CN",
+    "source_locator": "一（三）主要目标中独立词形“绿色客站”；二（五）绿色客站工程",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "中国政府网发布稿（日期旁证）",
+        "url": "https://app.www.gov.cn/govdata/gov/202402/06/511880/article.html"
+      }
+    ],
+    "source_context_notice": "旁证仅供出处、日期或词形核对，权利与适用范围独立，不推定文件当前有效。"
+  },
+  {
+    "card_id": "CN-GREEN2-02",
+    "zh_display": "绿色机车",
+    "en_original": "",
+    "explanation": "铁路低碳发展政策中，用来概括具有较低环境影响取向的机车装备的一类称呼。",
+    "distinction": "是政策语境中的概括性装备称呼，不是内燃机车、电力机车等正式技术分类，也不表示已取得统一绿色认证。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://www.gov.cn/lianbo/bumen/202402/P020240206351359714082.pdf"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国家铁路局、国家发展改革委、生态环境部、交通运输部、中国国家铁路集团有限公司（联合印发，机构全名以发布稿为据）：《推动铁路行业低碳发展实施方案》。中国政府网发布稿日期；NRA发布稿2024-02-05。方案附件无直接核实成文日/文号，不将新闻稿日期等同成文时间。；《推动铁路行业低碳发展实施方案》正式附件一（三）；原词形据官方文书，教学释义和区分独立撰写。 仅正式行政文书中的词形与出处；著作权法第五条第一项不扩及标准、新闻、第三方素材或网站其他内容。独立撰写释义与辨析，不转录正文、图表或技术要求，不判断现行适用性。核对日期2026-12-28。",
+    "source_region": "CN",
+    "source_locator": "一（三）主要目标中独立词形“绿色机车”。",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "中国政府网发布稿（日期旁证）",
+        "url": "https://app.www.gov.cn/govdata/gov/202402/06/511880/article.html"
+      }
+    ],
+    "source_context_notice": "旁证仅供出处、日期或词形核对，权利与适用范围独立，不推定文件当前有效。"
+  },
+  {
+    "card_id": "CN-LINE2-01",
+    "zh_display": "站线",
+    "en_original": "",
+    "explanation": "铁路车站内按用途划分的一类线路。",
+    "distinction": "不同于正线或车站整体；不介绍线路细分、布局、用途规则或作业。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/bmgz/202206/t20220624_327439.shtml"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁道部令第29号《铁路技术管理规程》历史原版，2006-10-25公布、2007-04-01施行；第30条。2024征求意见稿不等于已生效替代文书，本卡不判断当前版本状态。 仅正式行政文书中的词形与出处；著作权法第五条第一项不扩及标准、新闻、第三方素材或网站其他内容。独立撰写释义与辨析，不转录正文、图表或技术要求，不判断现行适用性。核对日期2026-12-28。",
+    "source_region": "CN",
+    "source_locator": "第30条；湖南官方转载L297、301。",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "湖南省交通运输厅官方转载",
+        "url": "https://jtt.hunan.gov.cn/jtt/jjzdgz/aqsc/zcfg_2/gdjt/202103/t20210330_15136080.html"
+      },
+      {
+        "label": "司法部原版日期旁证",
+        "url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/200703/t20070320_144322.html"
+      }
+    ],
+    "source_context_notice": "旁证仅供出处、日期或词形核对，权利与适用范围独立，不推定文件当前有效。"
+  },
+  {
+    "card_id": "CN-LINE2-02",
+    "zh_display": "段管线",
+    "en_original": "",
+    "explanation": "由铁路专业管理单位专门管理和使用的一类线路。",
+    "distinction": "不同于车站内按用途划分的站线；不介绍线路细分、布局或作业。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/bmgz/202206/t20220624_327439.shtml"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁道部令第29号《铁路技术管理规程》历史原版，2006-10-25公布、2007-04-01施行；第30条。2024征求意见稿不等于已生效替代文书，本卡不判断当前版本状态。 仅正式行政文书中的词形与出处；著作权法第五条第一项不扩及标准、新闻、第三方素材或网站其他内容。独立撰写释义与辨析，不转录正文、图表或技术要求，不判断现行适用性。核对日期2026-12-28。",
+    "source_region": "CN",
+    "source_locator": "第30条；湖南官方转载L297、303。",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "湖南省交通运输厅官方转载",
+        "url": "https://jtt.hunan.gov.cn/jtt/jjzdgz/aqsc/zcfg_2/gdjt/202103/t20210330_15136080.html"
+      },
+      {
+        "label": "司法部原版日期旁证",
+        "url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/200703/t20070320_144322.html"
+      }
+    ],
+    "source_context_notice": "旁证仅供出处、日期或词形核对，权利与适用范围独立，不推定文件当前有效。"
+  },
+  {
+    "card_id": "CN-LINE2-03",
+    "zh_display": "市域（郊）铁路",
+    "en_original": "",
+    "explanation": "该中国政策文书中，为市区与周边城镇通勤联系服务的一类轨道交通系统。",
+    "distinction": "与国际语境的通勤铁路存在概念交集，但不作同义或制式判断，不涉及合规性。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/201706/t20170628_962989.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国家发展改革委、住房城乡建设部、交通运输部、国家铁路局、中国铁路总公司《关于促进市域（郊）铁路发展的指导意见》，发改基础〔2017〕1173号，2017-06-20成文、06-28公开。 仅正式行政文书中的词形与出处；著作权法第五条第一项不扩及标准、新闻、第三方素材或网站其他内容。独立撰写释义与辨析，不转录正文、图表或技术要求，不判断现行适用性。核对日期2026-12-28。",
+    "source_region": "CN",
+    "source_locator": "文号L13；正文首段L19；署名L64–74。",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "2020国务院办公厅同词旁证",
+        "url": "https://www.beijing.gov.cn/zhengce/gwywj/202012/t20201217_2167543.html"
+      }
+    ],
+    "source_context_notice": "旁证仅供出处、日期或词形核对，权利与适用范围独立，不推定文件当前有效。"
+  }
+]

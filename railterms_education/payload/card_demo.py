@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import unicodedata
 from typing import Any
 
 DIGEST = "299761f2e2a2b66b5bc4afca6c167e128d353cb10a3051c6aec3b99c654a5d13"
@@ -923,11 +924,17 @@ def load_cards() -> list[dict[str, Any]]:
     cards += _extended_cards(NEW_FILE,NEW_SHA,38)
     if len(cards)!=363 or len({c["card_id"] for c in cards})!=363:
         raise ValueError("全部知识卡数量或编号错误")
+    cards += _extended_cards("KNOWLEDGE-CARDS-18-EXTENDED.json","3f2f794fa63bd966803ffd174530c9b9aab658731380b5d38423e01044f1502e",15)
+    if len(cards)!=378 or len({c["card_id"] for c in cards})!=378:
+        raise ValueError("全部知识卡数量或编号错误")
     _research_evidence(cards)
     return cards
 
 
 def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
+    if (not isinstance(query, str) or len(query) > 1000 or
+            any(unicodedata.category(c).startswith("C") for c in query)):
+        return {"status": "INVALID_QUERY", "notice": NOTICE, "items": []}
     key = query.strip().casefold()
     hits = []
     for card in cards:
@@ -944,7 +951,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询363张铁路术语参考卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询378张铁路术语参考卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")
@@ -956,7 +963,10 @@ def main():
         return lookup_cards(cards, query)
 
     if args.lookup is not None:
-        print(json.dumps(lookup_education_card(args.lookup), ensure_ascii=False, indent=2))
+        result = lookup_education_card(args.lookup)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        if result["status"] == "INVALID_QUERY":
+            raise SystemExit(2)
         return
     from mcp.server.fastmcp import FastMCP
     from mcp.types import ToolAnnotations

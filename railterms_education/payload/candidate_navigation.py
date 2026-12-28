@@ -10,8 +10,8 @@ import sys
 import unicodedata
 from typing import Any
 
-BASE_COMMIT = "a5ffb749a9d4a54bdcddb3fc5206832b2e9e06c7"
-DEMO_SHA = "d997e3205f9e04c7cc38673da4cf339b971587c068be6f782aee06a2ac70d6a8"
+BASE_COMMIT = "0de0785c18c14fd51d17fa911020d0a5c5e6a97c"
+DEMO_SHA = "28b5688f5f114f3418b938cc369364f04b1573513ee56ac6fe47f1f53e05f739"
 NOTICE = "仅为公开教育知识卡的字面候选导航；不提供定义、业务判断、设计、操作、检修或现行法规解释。并非语义检索或审定对译。"
 SUFFIXES = ("（中文编辑拟称）", "（跨来源中文教学名）", "（中文教学限定）")
 MAX_QUERY = 1000
@@ -30,6 +30,9 @@ HAN = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
 # Single-word broad English labels cannot act as free-floating embedded retrieval signals
 # without independent rail context and a local query cue. No new vocabulary aliases.
 EN_BROAD = {"rail","passenger","renewal","capex","opex","rab","pidd"}
+# A prior English content word can be a noun-phrase modifier. Only explicit
+# function words/query cues or punctuation allow broad terms in that position.
+EN_LEFT_CUES = frozenset("a an the this that these those what which does do did is are was were be means mean definition of for in on about with to from by as and or vs versus compare comparing define definition explain explaining describe describing identify find found search lookup look up mentioned mention called named word term form read saw show tell me know understand".split())
 
 def norm(s: str) -> str:
     return " ".join(s.strip().casefold().split())
@@ -42,8 +45,8 @@ def load_fixed_cards() -> list[dict[str,Any]]:
     if Path(card_demo.__file__).resolve()!=demo.resolve():
         raise ValueError("card_demo 路径不匹配")
     cards=card_demo.load_cards()
-    if len(cards)!=363 or len({c["card_id"] for c in cards})!=363:
-        raise ValueError("固定数据应为363个唯一卡片")
+    if len(cards)!=378 or len({c["card_id"] for c in cards})!=378:
+        raise ValueError("固定数据应为378个唯一卡片")
     return cards
 
 def forms(card: dict[str,Any]) -> list[tuple[str,str]]:
@@ -72,6 +75,11 @@ def edge_ok(text: str,start: int,end: int,form: str,scope: bool) -> tuple[bool,s
         if f in EN_BROAD and f!=text:
             # Standalone 'rail' or acronym in a larger noun phrase must not be
             # mistaken for a specific concept. Accept complete-token query cues.
+            left=before.rstrip()
+            if left and is_word_neighbor(left[-1:]):
+                prior=re.search(r"[\w-]+$",left)
+                if prior is None or prior.group() not in EN_LEFT_CUES:
+                    return False,"broad_single_word_context"
             right=after.lstrip()
             if right and re.match(r"[a-z\d]",right) and not re.match(r"(?:mean|means|in|and|or|vs|versus|is|are|of|for)\b",right):
                 return False,"broad_single_word_context"
@@ -185,7 +193,7 @@ def main() -> int:
         else:print(json.dumps({"status":"DATA_ERROR","reason":str(e),"items":[]},ensure_ascii=False))
         return 2
     def find_education_candidates(query: str,rail_context: bool=False)->dict[str,Any]:
-        """字面导航363张公开教育卡。rail_context仅在调用者明确铁路教育背景时设true；欧盟卡仅在问题明确包含欧盟/EU/European Union时纳入；返回候选及来源，非定义/专业/操作答案。"""
+        """字面导航378张公开教育卡。rail_context仅在调用者明确铁路教育背景时设true；欧盟卡仅在问题明确包含欧盟/EU/European Union时纳入；返回候选及来源，非定义/专业/操作答案。"""
         return nav.search(query,rail_context)
     if args.find is not None:
         print(json.dumps(find_education_candidates(args.find,args.rail_context),ensure_ascii=False,indent=2))

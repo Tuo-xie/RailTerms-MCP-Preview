@@ -93,14 +93,17 @@ def _dates(row):
 
 def _card_index(cards):
     by_id = {}
-    by_name = defaultdict(list)
+    by_name = defaultdict(set)
     for card in cards:
         cid = _plain(card["card_id"], 100, "card ID")
         name = _plain(card["zh_display"], 180, "Chinese display")
         if cid in by_id:
             raise ValueError("duplicate card ID")
         by_id[cid] = name
-        by_name[name].append(cid)
+        by_name[name].add(cid)
+        # Only known editorial suffixes, never a guessed synonym or English form.
+        bare = name.removesuffix("（中文编辑拟称）").removesuffix("（跨来源中文教学名）").removesuffix("（中文教学限定）")
+        by_name[bare].add(cid)
     return by_id, by_name
 
 
@@ -199,6 +202,9 @@ def _status(row, as_of):
 class AssociationIndex:
     def __init__(self, cards, records):
         self.by_id, self.by_name = _card_index(cards)
+        self.by_folded_id = defaultdict(set)
+        for cid in self.by_id:
+            self.by_folded_id[cid.casefold()].add(cid)
         self.records = defaultdict(list)
         for r in validate_records(records, self.by_id):
             self.records[r["term_id"]].append(r)
@@ -208,8 +214,8 @@ class AssociationIndex:
                     "term_id": None, "term_zh": None, "items": [], "notice": NOTICE,
                     "snapshot_notice": SNAPSHOT_NOTICE}
         try:
-            if not isinstance(query, str):
-                raise ValueError("query must be text")
+            if not isinstance(query, str) or len(query) > 180:
+                raise ValueError("query must be text of at most 180 characters")
             # Reject controls regardless of surrounding whitespace; only trim ordinary spaces.
             if any(unicodedata.category(c).startswith("C") for c in query):
                 raise ValueError("query contains control character")
@@ -219,8 +225,7 @@ class AssociationIndex:
             response["reason"] = str(exc)
             return response
         ids = set(self.by_name.get(term, ()))
-        if term in self.by_id:
-            ids.add(term)
+        ids.update(self.by_folded_id.get(term.casefold(), ()))
         if len(ids) > 1:
             response.update(status="AMBIGUOUS", candidate_ids=sorted(ids))
             return response
@@ -258,7 +263,7 @@ def _load_index() -> AssociationIndex:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=NOTICE)
+    parser = argparse.ArgumentParser(description=NOTICE, allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="TERM_ID_OR_CHINESE")
     modes.add_argument("--stdio", action="store_true")
@@ -284,7 +289,7 @@ def main() -> None:
         @server.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,
                                                 idempotentHint=True, openWorldHint=False))
         def lookup_standard_references(query: str, as_of: str | None = None) -> dict:
-            """按唯一术语卡ID或完整中文词名查询已核标准题录、文书词形关联、版本及来源快照。as_of可选YYYY-MM-DD；不联网、不提供标准正文或现场/安全判断。"""
+            """按唯一术语卡ID（不区分大小写）或完整中文词名（允许去编辑限定后缀，歧义不自动选择）查询已核标准题录、文书词形关联、版本及来源快照。as_of可选YYYY-MM-DD；不联网、不提供标准正文或现场/安全判断。"""
             return index.lookup(query, as_of)
 
         server.run(transport="stdio")

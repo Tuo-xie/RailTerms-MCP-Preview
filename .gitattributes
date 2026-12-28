@@ -1,0 +1,10 @@
+# Pinned resource hashes require LF even when core.autocrlf=true.
+railterms_education/payload/*.md text eol=lf
+railterms_education/payload/*.json text eol=lf
+railterms_education/payload/*.py text eol=lf
+railterms_education/standard_references.json text eol=lf
+railterms_education/*.py text eol=lf
+tests/*.py text eol=lf
+pyproject.toml text eol=lf
+MANIFEST.in text eol=lf
+.gitattributes text eol=lf

@@ -21,7 +21,7 @@ class NewOfficialCardsTests(unittest.TestCase):
         cls.navigator=nav.Navigator(cls.cards)
 
     def test_count_and_distinct_word_forms(self):
-        self.assertEqual(len(self.cards),395)
+        self.assertEqual(len(self.cards),416)
         self.assertEqual(len(self.by_id),15)
         self.assertEqual(Counter(c["card_id"].split("-")[1] for c in self.new),{"PUB":6,"STAT2":4,"GREEN2":2,"LINE2":3})
         seen={nav.norm(v) for c in self.cards[:363] for _,v in nav.forms(c)}
@@ -37,7 +37,15 @@ class NewOfficialCardsTests(unittest.TestCase):
             self.assertEqual(c["en_original"],"")
             self.assertEqual(c["en_verification_status"],"UNVERIFIED_OFFICIAL_ENGLISH")
             self.assertEqual(c["concept_evidence"],"OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE")
-            self.assertNotIn("independent_research_english",c)
+            if c["card_id"]=="CN-LINE2-03":
+                # 0.1.8 appends one separately attributed research word form;
+                # the original formal-document card remains unchanged.
+                e=c["independent_research_english"]
+                self.assertEqual(e["baseline_en_original"],"")
+                self.assertEqual(e["baseline_source_license"],card_demo.CN_LEGAL_LABEL)
+                self.assertEqual(e["source"]["source_license"],"CC-BY-4.0")
+            else:
+                self.assertNotIn("independent_research_english",c)
             self.assertNotIn("source_doi",c)
             self.assertTrue(c["source_locator"] and c["attribution_and_changes"])
             for x in c["source_links"]+c.get("source_context_links",[]):
@@ -61,6 +69,6 @@ class NewOfficialCardsTests(unittest.TestCase):
         self.assertIn("财务发票语境不同",self.by_id["CN-PUB-05"]["distinction"])
         self.assertIn("不直接代表某种正式认证", self.by_id["CN-GREEN2-01"]["distinction"])
         self.assertIn("不确认为当前统计口径",self.by_id["CN-STAT2-01"]["attribution_and_changes"])
-        self.assertEqual(sum("independent_research_english" in c for c in self.cards),9)
+        self.assertEqual(sum("independent_research_english" in c for c in self.cards),10)
 
 if __name__=="__main__":unittest.main()

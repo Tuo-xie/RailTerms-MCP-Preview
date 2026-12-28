@@ -1482,7 +1482,7 @@
       "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687467042.pdf#page=2",
       "https://www.nra.gov.cn/jglz/gcjg/fggz/202610/P020261029394777487840.pdf#page=129"
     ],
-    "notes": "原文引用用词车站客运广播系统；非卡片完整名，引用中使用非标准术语词头；不添加别名。2026-07-31目录第44项。",
+    "notes": "原文引用用词车站客运广播系统；非卡片完整名，引用中使用非标准术语词头；不添加别名。2026-07-31目录第44项。 国家铁路局2024年第27号公告落款为2024-09-25，网页刊载于2024-10-29。公告规定自公布之日起实施，未独立核实具体实施日。",
     "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
   },
   {
@@ -1936,9 +1936,10 @@
     "replaces": [],
     "amendments": [],
     "source_urls": [
-      "https://www.mee.gov.cn/zcwj/zyygwj/202411/t20241128_1097450.shtml"
+      "https://www.mee.gov.cn/zcwj/zyygwj/202411/t20241128_1097450.shtml",
+      "https://www.news.cn/politics/20241127/146fd61d192e4e64868e85750a83104e/c.html"
     ],
-    "notes": "中办、国办印发的2024行动方案；仅政策使用原词，非统计定义；不与货物发送量、货运总发送量互认同义。所列编号为题名日期标识，原文未查得正式文号。 发布稿未标明失效状态。",
+    "notes": "中办、国办印发的2024行动方案；仅政策使用原词，非统计定义；不与货物发送量、货运总发送量互认同义。所列编号为题名日期标识，原文未查得正式文号。 发布稿未标明失效状态。 2024-11-27为新华社受权发布日，生态环境部于2024-11-28转载。未独立核实成文日。仅引用政策词形和出处，不含新闻正文再分发授权。",
     "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
   },
   {
@@ -1948,7 +1949,7 @@
     "title": "铁路行业统计调查制度",
     "kind": "statistical",
     "relation": "EXACT_WORD_FORM",
-    "locator": "主要统计指标解释第2项",
+    "locator": "四、主要指标解释第2项（印刷页33）",
     "published": "2024-08-28",
     "effective": null,
     "repealed": null,
@@ -1958,9 +1959,12 @@
     "amendments": [],
     "source_urls": [
       "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml",
-      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf#page=32"
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf#page=32",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcspgg/202410/t20241018_1957055.html",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcxmml/202302/t20230215_1906973.html"
     ],
-    "notes": "2024版指标词头；不等同其他统计制度或报告名目，不转录计算口径及数值。修订文书2024-08-20签发，执行日期未明确核实。",
+    "notes": "2024版指标词头；不等同其他统计制度或报告名目，不转录计算口径及数值。修订文书2024-08-20签发，执行日期未明确核实。 补充核验：同名指标，现有同批准源关联补足审批信息。 2024-08-20签发，正式PDF封面2024年7月；国家统计局国统制〔2024〕131号批准，有效期至2027年7月，核查日仍在有效期。NRA规范性文件索引及官网通知页均列2024-08-28公开。具体开始实施日未核，不填。仅引用正式行政文书原词形/出处，不转录定义、统计报表、口径细则、公式、数值或运用方法。",
     "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
   },
   {
@@ -1970,7 +1974,7 @@
     "title": "铁路行业统计调查制度",
     "kind": "statistical",
     "relation": "EXACT_WORD_FORM",
-    "locator": "主要统计指标解释第16项",
+    "locator": "四、主要指标解释第16项（印刷页33）",
     "published": "2024-08-28",
     "effective": null,
     "repealed": null,
@@ -1980,9 +1984,12 @@
     "amendments": [],
     "source_urls": [
       "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml",
-      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf#page=32"
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf#page=32",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcspgg/202410/t20241018_1957055.html",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcxmml/202302/t20230215_1906973.html"
     ],
-    "notes": "2024版指标词头；不等同其他统计制度或报告名目，不转录计算口径及数值。修订文书2024-08-20签发，执行日期未明确核实。",
+    "notes": "2024版指标词头；不等同其他统计制度或报告名目，不转录计算口径及数值。修订文书2024-08-20签发，执行日期未明确核实。 补充核验：同名指标，现有同批准源关联补足审批信息。 2024-08-20签发，正式PDF封面2024年7月；国家统计局国统制〔2024〕131号批准，有效期至2027年7月，核查日仍在有效期。NRA规范性文件索引及官网通知页均列2024-08-28公开。具体开始实施日未核，不填。仅引用正式行政文书原词形/出处，不转录定义、统计报表、口径细则、公式、数值或运用方法。",
     "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
   },
   {
@@ -1992,7 +1999,7 @@
     "title": "铁路行业统计调查制度",
     "kind": "statistical",
     "relation": "EXACT_WORD_FORM",
-    "locator": "主要统计指标解释第17项",
+    "locator": "四、主要指标解释第17项（印刷页34）",
     "published": "2024-08-28",
     "effective": null,
     "repealed": null,
@@ -2002,9 +2009,12 @@
     "amendments": [],
     "source_urls": [
       "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml",
-      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf#page=33"
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf#page=33",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcspgg/202410/t20241018_1957055.html",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcxmml/202302/t20230215_1906973.html"
     ],
-    "notes": "2024版指标词头；不等同其他统计制度或报告名目，不转录计算口径及数值。修订文书2024-08-20签发，执行日期未明确核实。",
+    "notes": "2024版指标词头；不等同其他统计制度或报告名目，不转录计算口径及数值。修订文书2024-08-20签发，执行日期未明确核实。 补充核验：同名指标，现有同批准源关联补足审批信息。 2024-08-20签发，正式PDF封面2024年7月；国家统计局国统制〔2024〕131号批准，有效期至2027年7月，核查日仍在有效期。NRA规范性文件索引及官网通知页均列2024-08-28公开。具体开始实施日未核，不填。仅引用正式行政文书原词形/出处，不转录定义、统计报表、口径细则、公式、数值或运用方法。",
     "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
   },
   {
@@ -2529,8 +2539,8 @@
     "source_urls": [
       "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202612/t20261217_352525.shtml"
     ],
-    "notes": "正式主管部门统计发布稿原词；不是统计制度定义或运营依据，不记录数值，不把旅客发送量强认作同义。",
-    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+    "notes": "国家铁路局统计新闻发布稿标题实际词形；仅引用标题词形事实和公开题录，不主张新闻正文再分发授权；不是正式行政规章或统计制度定义、运营依据，不记录数值，不把旅客发送量强认作同义。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
   },
   {
     "term_id": "CN-INFO-09",
@@ -3108,7 +3118,7 @@
     "title": "铁路行业统计调查制度",
     "kind": "statistical",
     "relation": "EXACT_WORD_FORM",
-    "locator": "主要统计指标解释第18项",
+    "locator": "四、主要指标解释第18项（印刷页34）",
     "published": "2024-08-28",
     "effective": null,
     "repealed": null,
@@ -3118,9 +3128,12 @@
     "amendments": [],
     "source_urls": [
       "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml",
-      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf#page=33"
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf#page=33",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcspgg/202410/t20241018_1957055.html",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcxmml/202302/t20230215_1906973.html"
     ],
-    "notes": "直接指标词头；不与货物平均运距自动等同，不转录公式、方法及数值。修订文书2024-08-20签发，具体开始执行日未核。",
+    "notes": "直接指标词头；不与货物平均运距自动等同，不转录公式、方法及数值。修订文书2024-08-20签发，具体开始执行日未核。 补充核验：同名指标，现有同批准源关联补足审批信息。 2024-08-20签发，正式PDF封面2024年7月；国家统计局国统制〔2024〕131号批准，有效期至2027年7月，核查日仍在有效期。NRA规范性文件索引及官网通知页均列2024-08-28公开。具体开始实施日未核，不填。仅引用正式行政文书原词形/出处，不转录定义、统计报表、口径细则、公式、数值或运用方法。",
     "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
   },
   {
@@ -3152,7 +3165,7 @@
     "title": "铁路行业统计调查制度",
     "kind": "statistical",
     "relation": "WORD_FORM_VARIANT",
-    "locator": "主要统计指标解释第1项",
+    "locator": "四、主要指标解释第1项（印刷页33）",
     "published": "2024-08-28",
     "effective": null,
     "repealed": null,
@@ -3162,9 +3175,12 @@
     "amendments": [],
     "source_urls": [
       "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml",
-      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf#page=32"
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf#page=32",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcspgg/202410/t20241018_1957055.html",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcxmml/202302/t20230215_1906973.html"
     ],
-    "notes": "指标词头为铁路延展里程，卡片省略铁路限定；不是正线延展里程的同义认定，不转录定义细节、报表、计算及数值。",
+    "notes": "指标词头为铁路延展里程，卡片省略铁路限定；不是正线延展里程的同义认定，不转录定义细节、报表、计算及数值。 补充核验：源词形为铁路延展里程，卡片省略铁路限定，不自动认同义。 2024-08-20签发，正式PDF封面2024年7月；国家统计局国统制〔2024〕131号批准，有效期至2027年7月，核查日仍在有效期。NRA规范性文件索引及官网通知页均列2024-08-28公开。具体开始实施日未核，不填。仅引用正式行政文书原词形/出处，不转录定义、统计报表、口径细则、公式、数值或运用方法。",
     "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
   },
   {
@@ -3299,7 +3315,7 @@
       "https://xxgk.mot.gov.cn/2020/gz/202112/t20211223_3632653.html",
       "https://xxgk.mot.gov.cn/2020/jigou/fgs/202006/t20200623_3308175.html"
     ],
-    "notes": "正式规章实际列铁路机车为铁路机车车辆之一，并非铁路机车独立定义；不提供资格、设备许可或操作判断。",
+    "notes": "正式规章实际列铁路机车为铁路机车车辆之一，并非铁路机车独立定义；不提供资格、设备许可或操作判断。 2019-02-03为修改决定公布日，交通运输部网页于2019-02-28公开，修改决定自2019-03-05施行。",
     "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
   },
   {
@@ -3916,5 +3932,628 @@
     ],
     "notes": "公告署名日期2020-12-03，网页公开2020-12-07；官方目录截至2026-07-31，官网2026-12-28查阅。题名关联仅支持词形，不证明词条定义、正文、设计建议或实时有效性。",
     "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-INFO-03",
+    "term_zh": "乘客信息系统",
+    "reference_code": "交通运输部令2018年第8号",
+    "title": "城市轨道交通运营管理规定",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第44条",
+    "published": "2018-05-21",
+    "effective": "2018-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202006/t20200623_3307960.html",
+      "https://xxgk.mot.gov.cn/jigou/fgs/202611/t20261116_4227791.html"
+    ],
+    "notes": "正式文书实际完整词形；仅来源关联，不是独立术语定义，不提供系统、运行、技术或安全内容。2018版2026-12-28仍生效；2026年第18号第72条规定2027-03-01同时废止，届时复查。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-INFO-03",
+    "term_zh": "乘客信息系统",
+    "reference_code": "交通运输部令2026年第18号",
+    "title": "城市轨道交通运营管理规定",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第55条；第72条（施行与替代）",
+    "published": "2026-10-28",
+    "effective": "2027-03-01",
+    "repealed": null,
+    "status_at_check": "NOT_YET_EFFECTIVE",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "交通运输部令2018年第8号"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202611/t20261116_4227791.html"
+    ],
+    "notes": "2026-10-23通过、10-28公布、11-16网页公开；正式文书实际完整词形，2027-03-01起施行并代2018版，核查日尚未生效，不作为现行依据；不提供系统技术、设计或操作内容。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-PAX-02",
+    "term_zh": "旅客运输投诉处理机制",
+    "reference_code": "交通运输部令2022年第37号",
+    "title": "铁路旅客运输规程",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第47条第二段；现行规章库",
+    "published": "2022-11-03",
+    "effective": "2023-01-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html",
+      "https://xxgk.mot.gov.cn/2020/gz/index_4.html"
+    ],
+    "notes": "交通运输部正式文书完整词形；现行规章库核见。仅概念来源关联，不是术语定义，不提供实际投诉渠道、流程、期限或法律建议。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "10.12677/design.2023.82058#term-guidance-system",
+    "term_zh": "导向系统",
+    "reference_code": "交通运输部令2022年第37号",
+    "title": "铁路旅客运输规程",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第19条；现行规章库",
+    "published": "2022-11-03",
+    "effective": "2023-01-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html",
+      "https://xxgk.mot.gov.cn/2020/gz/index_4.html"
+    ],
+    "notes": "直接出现完整词形，非术语定义；仅正式文书来源，不提供导向设计、配置、布局、技术或实际场所信息。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-SVC3-04",
+    "term_zh": "母婴室",
+    "reference_code": "交运规〔2025〕3号",
+    "title": "城市轨道交通客运组织与服务管理办法",
+    "kind": "policy",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第31条",
+    "published": "2025-04-08",
+    "effective": "2025-04-08",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "交运规〔2019〕15号"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/2020/xzgfxwj/202504/t20250414_4166933.html",
+      "https://xxgk.mot.gov.cn/xzgfxwj/index.html"
+    ],
+    "notes": "正式文书实际词形，独立于知识卡原2016指导意见来源；非标准术语定义，不推断实际设施、地点或服务，不提供配置、布局、设计或规则细节。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-GPUB-02",
+    "term_zh": "无障碍服务窗口",
+    "reference_code": "中华人民共和国主席令第6号（2023）",
+    "title": "中华人民共和国无障碍环境建设法",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第42条",
+    "published": "2023-06-28",
+    "effective": "2023-09-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://hljca.miit.gov.cn/zwgk/zcwj/flfg/art/2023/art_08620fa0fb4d49db976e2de574f50130.html",
+      "https://legalinfo.moj.gov.cn/pub/sfbzhfx/ttzdxw/202306/t20230629_481641.html",
+      "https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html"
+    ],
+    "notes": "全国人大常委会2023-06-28通过、主席令第6号公布；法律第42条交通运输服务语境实际词形；国家市场监管总局公开现行有效法律目录截至2026-08-28列该法。仅正式法律词形关联，不给具体设施、服务资格、义务、操作或法律建议。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "reference_code": "国铁综〔2024〕16号",
+    "title": "铁路行业统计调查制度",
+    "kind": "statistical",
+    "published": "2024-08-28",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcspgg/202410/t20241018_1957055.html",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcxmml/202302/t20230215_1906973.html"
+    ],
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE",
+    "term_id": "CN-STAT-06",
+    "term_zh": "旅客周转量",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "四、主要指标解释第12项（印刷页33）",
+    "notes": "当前2024制度独立指标名；2019《铁路行业统计规则》旧关联保留，现行效力未核。 2024-08-20签发，正式PDF封面2024年7月；国家统计局国统制〔2024〕131号批准，有效期至2027年7月，核查日仍在有效期。NRA规范性文件索引及官网通知页均列2024-08-28公开。具体开始实施日未核，不填。仅引用正式行政文书原词形/出处，不转录定义、统计报表、口径细则、公式、数值或运用方法。"
+  },
+  {
+    "reference_code": "国铁综〔2024〕16号",
+    "title": "铁路行业统计调查制度",
+    "kind": "statistical",
+    "published": "2024-08-28",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcspgg/202410/t20241018_1957055.html",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcxmml/202302/t20230215_1906973.html"
+    ],
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE",
+    "term_id": "CN-STAT-05",
+    "term_zh": "货运总周转量",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "四、主要指标解释第15项（印刷页33）",
+    "notes": "当前2024制度独立指标名；与货物周转量的统计范围不自动混同，2019旧关联保留。 2024-08-20签发，正式PDF封面2024年7月；国家统计局国统制〔2024〕131号批准，有效期至2027年7月，核查日仍在有效期。NRA规范性文件索引及官网通知页均列2024-08-28公开。具体开始实施日未核，不填。仅引用正式行政文书原词形/出处，不转录定义、统计报表、口径细则、公式、数值或运用方法。"
+  },
+  {
+    "reference_code": "国铁综〔2024〕16号",
+    "title": "铁路行业统计调查制度",
+    "kind": "statistical",
+    "published": "2024-08-28",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcspgg/202410/t20241018_1957055.html",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcxmml/202302/t20230215_1906973.html"
+    ],
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE",
+    "term_id": "CN-CORE-14",
+    "term_zh": "铁路客运量",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "notes": "仅主题关联；实际源词与出处：四、主要指标解释第11项（印刷页33）；源词形：旅客发送量。铁路客运量为较通用统计概念，源词形为旅客发送量，不暗示二者在所有制度/国别中同义，亦非官方英语证据。 2024-08-20签发，正式PDF封面2024年7月；国家统计局国统制〔2024〕131号批准，有效期至2027年7月，核查日仍在有效期。NRA规范性文件索引及官网通知页均列2024-08-28公开。具体开始实施日未核，不填。仅引用正式行政文书原词形/出处，不转录定义、统计报表、口径细则、公式、数值或运用方法。"
+  },
+  {
+    "reference_code": "国铁综〔2024〕16号",
+    "title": "铁路行业统计调查制度",
+    "kind": "statistical",
+    "published": "2024-08-28",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcspgg/202410/t20241018_1957055.html",
+      "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcxmml/202302/t20230215_1906973.html"
+    ],
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE",
+    "term_id": "10.3390/su18126037#term-average-transport-distance",
+    "term_zh": "铁路旅客平均运距（跨来源中文教学名）",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "notes": "仅主题关联；实际源词与出处：四、主要指标解释第13项（印刷页33）；源词形：旅客平均行程。源词形为旅客平均行程，现有卡为跨来源中文教学名称，不自动同义、不改英文/原释义或别名。 2024-08-20签发，正式PDF封面2024年7月；国家统计局国统制〔2024〕131号批准，有效期至2027年7月，核查日仍在有效期。NRA规范性文件索引及官网通知页均列2024-08-28公开。具体开始实施日未核，不填。仅引用正式行政文书原词形/出处，不转录定义、统计报表、口径细则、公式、数值或运用方法。"
+  },
+  {
+    "term_id": "CN-PAX-16",
+    "term_zh": "公益性运输服务",
+    "reference_code": "交通运输部令2023年第5号",
+    "title": "铁路运输服务质量监督管理办法",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第15条（公益性运输服务质量中的精确连续词形）",
+    "published": "2023-05-08",
+    "effective": "2023-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/gz/202305/t20230519_3829907.html",
+      "https://xxgk.mot.gov.cn/jigou/fgs/202305/t20230519_3829906.html"
+    ],
+    "notes": "现行交通运输部规章，2023-05-04通过、2023-05-08公布、2023-07-01施行，官网信息公开日期2023-05-22。第15条出现公益性运输服务词形，不是独立定义条目；只补正式中文词形，不改变卡片原刊CC BY 4.0来源、英文或定义，不复制规章正文、业务规则或运行信息。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-HER-10",
+    "term_zh": "公益性“慢火车”",
+    "reference_code": "交通运输部令2023年第5号",
+    "title": "铁路运输服务质量监督管理办法",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第16条",
+    "published": "2023-05-08",
+    "effective": "2023-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/gz/202305/t20230519_3829907.html",
+      "https://xxgk.mot.gov.cn/jigou/fgs/202305/t20230519_3829906.html"
+    ],
+    "notes": "现行交通运输部规章，2023-05-04通过、2023-05-08公布、2023-07-01施行，官网信息公开日期2023-05-22。第16条实际含完整公益性“慢火车”词形，为独立现行规章中文出处，不复制条文、真实路线、运行安排或设施信息，不改变原卡政策来源和定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-HER-01",
+    "term_zh": "铁路遗产（中文编辑拟称）",
+    "reference_code": "国办发〔2018〕15号",
+    "title": "国务院办公厅关于促进全域旅游发展的指导意见",
+    "kind": "policy",
+    "relation": "WORD_FORM_VARIANT",
+    "locator": "二（六）",
+    "published": "2018-03-22",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202012/t20201213_919358.html",
+      "https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_61007.html"
+    ],
+    "notes": "文件签发2018-03-09，公开2018-03-22，北京市政府政策库标有效；未确认单独施行日期。二（六）确切中文词形‘铁路遗产’，属于文旅政策语境，不认作正式定义、统一英译或卡片术语重命名。保留原卡中文编辑拟称标签及CC BY4.0英文原刊权利来源；仅新增正式中文依据，非旅游路线或设施指引。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-PUB-05",
+    "term_zh": "电子发票（铁路电子客票）",
+    "reference_code": "国家税务总局 财政部 中国国家铁路集团有限公司公告2024年第8号",
+    "title": "关于铁路客运推广使用全面数字化的电子发票的公告",
+    "kind": "policy",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第一项、第二项；施行日期第十一项",
+    "published": "2024-10-18",
+    "effective": "2024-11-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5235333/content.html",
+      "https://liaoning.chinatax.gov.cn/art/2024/10/22/art_2623_134562.html"
+    ],
+    "notes": "税务规范性文件，2024-09-29成文，2024-10-18联合对外发布（辽宁税务局转载新华社发布报道确认）；第一、二项为实际原词。总局法规库核查显示全文有效；未见2026年第22号公告明示废止或替代，本行不推断法律关系。仅词形、题录元数据；不提供税务、发票、票务或收费等办理意见。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-PUB-05",
+    "term_zh": "电子发票（铁路电子客票）",
+    "reference_code": "国家税务总局 中国国家铁路集团有限公司公告2026年第22号",
+    "title": "关于进一步优化铁路旅客运输领域全面数字化电子发票有关事项的公告",
+    "kind": "policy",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第一项；施行日期第七项",
+    "published": "2026-11-04",
+    "effective": "2026-12-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5253359/content.html",
+      "https://dalian.chinatax.gov.cn/art/2026/11/4/art_2893_715290.html"
+    ],
+    "notes": "税务规范性文件，2026-11-04成文并于该日由官方税务局转载发布；第一项为实际原词，法规库标注全文有效。此来源已在CN-PUB-05主卡引用，本行只新增结构化关联、日期及状态元数据，非新定义或独立词形首次确认；无明示替代2024年第8号，不能推断废止或修订。仅词形及题录元数据，不提供办理意见。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-PAX-25",
+    "term_zh": "导盲犬",
+    "reference_code": "GB/T 36186-2018",
+    "title": "导盲犬",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "标准题录中文题名",
+    "published": "2018-05-14",
+    "effective": "2018-12-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=EEB8EE136859994D8E8E82C2E5DCA613",
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=OYupF%2B3y%2BdA%3D&mode=p"
+    ],
+    "notes": "国家标准全文公开系统仅题录，中文题名导盲犬、英文标准题名 Guide dog 均确证，推荐性，现行；全国标准信息公共服务平台2025-05-30复审继续有效。该标准属于伴侣动物领域，并非铁路运输规则；英文题名事实不自动升级主卡官方英译。独立词条及条号未核；未取得标准正文重分发许可，不作为铁路业务或安全依据。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-LOG-05",
+    "term_zh": "铁水联运",
+    "reference_code": "发改基础〔2026〕1696号",
+    "title": "集装箱铁水联运高质量发展行动方案",
+    "kind": "policy",
+    "relation": "TITLE_MATCH",
+    "locator": "印发通知所载方案题名（铁水联运是集装箱铁水联运复合词组成）",
+    "published": "2026-11-23",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261221_1410721.html"
+    ],
+    "notes": "国家发展改革委、交通运输部、国家铁路局、中国国家铁路集团有限公司联合印发，原文L9–17题名、文号，L41–49签发机关及2026-11-23日期，官网2026-12-21公开；无单独施行日期。仅题名词形关联，限定集装箱运输语境，不是独立术语定义，不判断当前政策、运行或设施。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "10.12677/sa.2025.142048#term-china-europe-railway-express",
+    "term_zh": "中欧班列",
+    "reference_code": "2024-11-27《有效降低全社会物流成本行动方案》",
+    "title": "有效降低全社会物流成本行动方案",
+    "kind": "policy",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "三、促进产业链供应链融合发展第（八）项",
+    "published": "2024-11-27",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://www.news.cn/politics/20241127/146fd61d192e4e64868e85750a83104e/c.html",
+      "https://www.mee.gov.cn/zcwj/zyygwj/202411/t20241128_1097450.shtml"
+    ],
+    "notes": "中共中央办公厅、国务院办公厅印发，新华社受权发布2024-11-27，生态环境部转载2024-11-28来源中国政府网。两处L31三、（八）皆有实际独立词形；正式印发具体日期与正式文号未核，沿用既有题名日期标识，不称受权发布稿为另一个文书。仅证明政策原词形和服务概念名称，不说明路线、时刻、运输组织、具体设施或政策现行效力。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-GREEN-04",
+    "term_zh": "多式联运经营人",
+    "reference_code": "交运发〔2026〕124号",
+    "title": "推动多式联运高质量发展 优化调整运输结构攻坚行动方案（2026－2030年）",
+    "kind": "policy",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "三（八）；四（十一）、（十三）",
+    "published": "2026-10-09",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/ysfws/202610/t20261009_4225580.html"
+    ],
+    "notes": "交通运输部等十二部门2026-09-28联合成文，2026-10-09公开；政策文件使用精确原词，非正式术语定义。未确认独立施行或废止日期，不判政策效力；只保留词形与出处。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-GREEN-04",
+    "term_zh": "多式联运经营人",
+    "reference_code": "交规划发〔2026〕51号",
+    "title": "实施多式联运攻坚 打通堵点卡点行动方案（2026—2030年）",
+    "kind": "policy",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "一；四（二）；六（二）",
+    "published": "2026-06-15",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/zhghs/202606/t20260615_4207537.html",
+      "https://cjjjd.ndrc.gov.cn/gongzuodongtai/quanweifabu/guanfangfabu/202607/t20260713_1406492.htm"
+    ],
+    "notes": "交通运输部、国家发展改革委等八部门2026-05-28联合成文；交通运输部原发布页2026-06-15公开，发改委转载页标2026-06-30（网址日期不是文书日期）。政策文件实际原词，不是正式定义；不判施行、废止或运营规则。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-GREEN-04",
+    "term_zh": "多式联运经营人",
+    "reference_code": "国发〔2021〕27号",
+    "title": "“十四五”现代综合交通运输体系发展规划",
+    "kind": "policy",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第六章第二节",
+    "published": "2022-01-19",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/zhghs/202201/t20220119_3637245.html"
+    ],
+    "notes": "国务院2021-12-09成文，交通运输部2022-01-19公开（标明有删减）；第二节实际原词可直接核。历史规划期语境，不当作当前规则、不猜失效或替代，不提供任何运营资料。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-FG2-01",
+    "term_zh": "集装化运输",
+    "reference_code": "2024-11-27《有效降低全社会物流成本行动方案》",
+    "title": "有效降低全社会物流成本行动方案",
+    "kind": "policy",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "四（十一）",
+    "published": "2024-11-27",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://www.mee.gov.cn/zcwj/zyygwj/202411/t20241128_1097450.shtml"
+    ],
+    "notes": "中共中央办公厅、国务院办公厅印发；新华社2024-11-27公开电稿，生态环境部2024-11-28转载正式文件内容。政策文件使用实际原词，不是正式定义、不推断效力或实施细节。日期与已存CN-STAT-01同一文书保持一致。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-FG2-01",
+    "term_zh": "集装化运输",
+    "reference_code": "交通运输部令2023年第5号",
+    "title": "铁路运输服务质量监督管理办法",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第十九条",
+    "published": "2023-05-08",
+    "effective": "2023-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202305/t20230519_3829906.html"
+    ],
+    "notes": "2023-05-08公布，2023-05-22官网公开，2023-07-01施行；与已存同文书的公布日期和状态元数据一致。第十九条实际原词出现在鼓励性表述中，不是正式定义或强制要求；不提供运营技术及业务规则。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-FG2-05",
+    "term_zh": "发站",
+    "reference_code": "交通运输部令2022年第37号",
+    "title": "铁路旅客运输规程",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第4条、第33条",
+    "published": "2022-11-03",
+    "effective": "2023-01-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html",
+      "https://xxgk.mot.gov.cn/2020/gz/index_4.html"
+    ],
+    "notes": "原词见交通运输部令第37号第4条L110和第33条L234；2022-11-01部务会议通过、11-03公布、11-17网站公开；现行官方规章目录L99–101可核。该文书为旅客运输及旅客行李语境，不等同原卡货物运输语境，不作为具体定义、票证操作、处理、权利或合规依据。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-FG2-06",
+    "term_zh": "到站",
+    "reference_code": "交通运输部令2022年第37号",
+    "title": "铁路旅客运输规程",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第4、5、33条",
+    "published": "2022-11-03",
+    "effective": "2023-01-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html",
+      "https://xxgk.mot.gov.cn/2020/gz/index_4.html"
+    ],
+    "notes": "原词见第4条L110、第5条L112、第33条L234；2022-11-03公布、11-17公开；现行官方规章目录L99–101可核。旅客运输及旅客行李语境，不等同原卡货物运输语境，不作为具体定义、票证操作、处理、权利或合规依据。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-LOG-03",
+    "term_zh": "大宗货物",
+    "reference_code": "国办发〔2021〕54号",
+    "title": "推进多式联运发展优化调整运输结构工作方案（2021—2025年）",
+    "kind": "policy",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "一、（二）工作目标",
+    "published": "2021-12-25",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://www.mee.gov.cn/zcwj/gwywj/202201/t20220110_966519.shtml"
+    ],
+    "notes": "国务院办公厅2021-12-25印发，生态环境部官网转载来源中国政府网，2022-01-10公开；方案一、（二）L28原词。规划时期2021—2025已届满，不据此断言废止或仍现行；不提供目标数字、货物具体品类、办理条件、物流组织或安全要求。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-LOG-03",
+    "term_zh": "大宗货物",
+    "reference_code": "发改基础〔2026〕1696号",
+    "title": "集装箱铁水联运高质量发展行动方案",
+    "kind": "policy",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "四、（十）发展专业化铁水联运产品",
+    "published": "2026-11-23",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261221_1410721.html"
+    ],
+    "notes": "国家发展改革委、交通运输部、国家铁路局、中国国家铁路集团有限公司2026-11-23印发，2026-12-21官方网站公开；直接官方正文第四部分（十）L34实际独立词形，不依赖附件。与原卡一般货物类别相关，仅文书原词形，不证明分类定义、现实政策、设施或操作方式。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-HER-10",
+    "term_zh": "公益性“慢火车”",
+    "reference_code": "交通运输部令2022年第39号",
+    "title": "铁路旅客车票实名制管理办法",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第5条第2款",
+    "published": "2022-11-18",
+    "effective": "2023-01-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "交通运输部令2014年第20号"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221125_3714804.html",
+      "https://xxgk.mot.gov.cn/2020/gz/index_4.html"
+    ],
+    "notes": "交通运输部令第39号，2022-11-18公布、2023-01-01施行；第5条第2款L118原词；现行官方规章目录L76–78。仅核公益性慢火车实际名称词形，不复制实名制具体规定、不说明豁免、规则、票证处理、运行、路线、价格或权利。与2023年第5号第16条另一正式来源不同。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
   }
 ]

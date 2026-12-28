@@ -32,7 +32,7 @@ class Round017Tests(unittest.TestCase):
         cls.nav=nav.Navigator(cls.cards)
         cls.index=st._load_index()
     def test_new_cards(self):
-        c=self.cards[378:]
+        c=self.cards[378:395]
         self.assertEqual(len(c),17)
         self.assertEqual(Counter(x["source_license"] for x in c),{cd.CN_LEGAL_LABEL:14,"CC-BY-4.0":3})
         self.assertEqual(Counter(x["card_id"].split("-")[1] for x in c),{"SVC3":5,"STAT3":5,"GREEN3":2,"GPUB":2,"ECON":3})
@@ -82,7 +82,7 @@ class Round017Tests(unittest.TestCase):
         self.assertEqual(n["items"][0]["card_id"],"CN-CORE-06");self.assertEqual(n["items"][0]["independent_research_english"],e)
         self.assertEqual(cd.lookup_cards(self.cards,"ballast bed")["status"],"NOT_FOUND")
         self.assertEqual(self.index.lookup("ballast-bed")["status"],"NOT_FOUND")
-        self.assertEqual(sum("independent_research_english" in c for c in self.cards),9)
-        self.assertEqual(sum(c.get("independent_research_english",{}).get("recommended_index",False) for c in self.cards),7)
+        self.assertEqual(sum("independent_research_english" in c for c in self.cards),10)
+        self.assertEqual(sum(c.get("independent_research_english",{}).get("recommended_index",False) for c in self.cards),8)
 
 if __name__=="__main__":unittest.main()

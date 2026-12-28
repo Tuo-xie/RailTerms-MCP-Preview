@@ -60,7 +60,7 @@ echo "b4b585bc4a797141e9364024db719f0989b1381ed0cb802385a84a658588f1b7  $wheel" 
 以下配置直接启动服务器，不运行 evidence.py，因而没有脚本的强制查源、本地提示和结果保护。只在可信测试工作区使用，已有配置只合并三个条目。客户端对话可能需要登录或将内容发送给模型服务。
 
 - [Qwen Code v0.33.1](https://github.com/QwenLM/qwen-code/blob/v0.33.1/README.md) 在项目根目录用 `.mcp.json`，运行 [qwen mcp list](https://github.com/QwenLM/qwen-code/blob/v0.33.1/packages/cli/src/commands/mcp/list.ts)。出现 Pending approval 时先核对程序路径，再逐个批准。
-- [Kimi Code CLI 2.11.1](https://github.com/MoonshotAI/kimi-code/blob/%40moonshot-ai%2Fkimi-code%402.11.1/docs/zh/customization/mcp.md) 在仓库根目录用 `.kimi-code/mcp.json`，在会话输入 `/mcp`。请使用新版 Node.js 客户端。
+- [Kimi Code CLI 2.11.1](https://github.com/MoonshotAI/kimi-code/blob/%40moonshot-ai%2Fkimi-code%402.11.1/docs/zh/customization/mcp.md) 在仓库根目录用 `.kimi-code/mcp.json`，在会话输入 `/mcp`。请使用上述固定版本的 Kimi Code CLI；官方二进制发行包无需另装 Node.js。
 
 任选一份，将三处示例目录换成实际绝对路径。Windows JSON 内要保留双反斜杠。
 

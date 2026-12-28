@@ -223,5 +223,30 @@
     "scope": "有砟铁路研究上下文中的实际词形；不外推所有轨道类型、工程构造、参数或官方译名。",
     "changes": "仅附加研究英文词形、出处、权利与限定；原卡英文、解释和许可不变；新编说明CC BY4.0。",
     "notice": "独立学术出处；非官方审定译名。原卡英文与原卡权利不变。"
+  },
+  {
+    "card_id": "CN-LINE2-03",
+    "zh_display": "市域（郊）铁路",
+    "baseline_en_original": "",
+    "baseline_source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "independent_research_en": "regional (suburban) railway",
+    "decision": "VERIFIED_RESEARCH_CONTEXTUAL_FORM",
+    "recommended_index": true,
+    "source": {
+      "authors": "孙洪茹、陈有亮",
+      "title": "基于本体的市域(郊)铁路运营安全应急决策系统框架探索",
+      "journal": "建模与仿真 2025,14(7):206–216",
+      "published": "2025-07-28",
+      "doi": "10.12677/mos.2025.147529",
+      "url": "https://pdf.hanspub.org/mos_2572623.pdf",
+      "word_form_locator": "p206 L16–17 中文摘要、L26–27题名片段；p207 L38–39、L40、L43英文实际短语，非独立关键词",
+      "source_license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_locator": "p207 L47–49",
+      "rights_holder": "2025 author(s) and Hans Publishers Inc."
+    },
+    "scope": "中国市域（郊）铁路研究语境的实际词形；不等同国际通勤铁路或欧盟市郊服务，不外推标准定义或官方审定译名；不采论文安全系统技术内容。",
+    "changes": "只附加研究英文词形、独立出处、权利与限定；原卡中文、英文空值、解释和权利不变；新编说明CC BY4.0。",
+    "notice": "独立学术出处；非官方审定译名。原卡英文与原卡权利不变。"
   }
 ]

@@ -804,7 +804,7 @@ def _extended_cards(filename=EXTENDED_FILENAME, digest=EXTENDED_DIGEST, count=58
 
 
 SUPPLEMENT_FILE = "ENGLISH-RESEARCH-EVIDENCE.json"
-SUPPLEMENT_SHA = "24da9f7addc0624b18f9b166ec78757f167aa49827c0b6646af2977c37e7227b"
+SUPPLEMENT_SHA = "367c4c1b7bfc2459fe8dd253ff2935418c2a79995f36990a1ea35f3cd1c09b07"
 NEW_FILE = "KNOWLEDGE-CARDS-17-EXTENDED.json"
 NEW_SHA = "1c85f0a85e74def3fb6411ec33046a9a723c43a322521c36c25a8338c03b8790"
 
@@ -816,7 +816,7 @@ def _research_evidence(cards):
     if hashlib.sha256(raw).hexdigest() != SUPPLEMENT_SHA:
         raise ValueError("研究英文补证校验失败")
     rows = json.loads(raw, object_pairs_hook=_unique_json_pairs)
-    if not isinstance(rows, list) or len(rows) != 9:
+    if not isinstance(rows, list) or len(rows) != 10:
         raise ValueError("研究英文补证数量错误")
     by_id = {c["card_id"]:c for c in cards}
     seen = set()
@@ -849,7 +849,7 @@ def _research_evidence(cards):
         if index: forms.add(key)
         card["independent_research_english"] = row
         seen.add(row["card_id"])
-    if sum(c.get("independent_research_english",{}).get("recommended_index",False) for c in cards)!=7:
+    if sum(c.get("independent_research_english",{}).get("recommended_index",False) for c in cards)!=8:
         raise ValueError("研究英文索引数量错误")
 
 def research_english_form(card):
@@ -930,6 +930,32 @@ def load_cards() -> list[dict[str, Any]]:
     cards += _extended_cards("KNOWLEDGE-CARDS-19-EXTENDED.json","e5b253f8e6c8cdc2c96e70031adc13deda28e59ff61affc613722623d7f2918d",17)
     if len(cards)!=395 or len({c["card_id"] for c in cards})!=395:
         raise ValueError("全部知识卡数量或编号错误")
+    cards += _extended_cards("KNOWLEDGE-CARDS-20-EXTENDED.json","e5ee5b3d9171da3015bd3ac089e17baf563924f728c5f40465008f92bdf47c76",16)
+    if len(cards)!=411 or len({c["card_id"] for c in cards})!=411:
+        raise ValueError("全部知识卡数量或编号错误")
+    cards += _extended_cards("KNOWLEDGE-CARDS-21-EXTENDED.json","c02e0a3a9543e353485e96cf942c725988d84773c92bc789bcf22191c3809e1f",5)
+    if len(cards)!=416 or len({c["card_id"] for c in cards})!=416:
+        raise ValueError("草案卡片数量或编号错误")
+    # Preserve historical payloads. Only overlay reviewed provenance fields.
+    note_path = Path(__file__).with_name("SOURCE-NOTES-21.json")
+    if note_path.is_symlink() or not note_path.is_file():
+        raise ValueError("Missing source notes")
+    raw_notes = note_path.read_bytes()
+    if hashlib.sha256(raw_notes).hexdigest() != "f8eacd0591d1ba69e178d78fe72171cb5d61ef5b450c0a8480f3f2456e904dcd":
+        raise ValueError("Source notes digest mismatch")
+    notes = json.loads(raw_notes, object_pairs_hook=_unique_json_pairs)
+    index = {card["card_id"]: card for card in cards}
+    for key, fields in notes.items():
+        if not fields.keys() <= {"source_links", "source_locator", "source_context_links",
+                                 "source_context_notice", "attribution_and_changes"}:
+            raise ValueError("Unexpected provenance field")
+        index[key].update(fields)
+    # Reviewed explanatory correction; leave the historical resource unchanged.
+    # Transport Ministry Order 2022 No. 37, Article 41 (source already on card).
+    loss_card = index["CN-SVC3-03"]
+    if loss_card["explanation"] != "针对行李运输中出现损失或相关异常情况而形成的一类记录性凭证。":
+        raise ValueError("Unexpected prior explanation for CN-SVC3-03")
+    loss_card["explanation"] = "针对铁路行李运输中行李受损、遗失或运输延误情形的一类记录性凭证。"
     _research_evidence(cards)
     return cards
 
@@ -954,7 +980,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询395张铁路术语参考卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询416张铁路术语参考卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")

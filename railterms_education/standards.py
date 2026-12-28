@@ -28,12 +28,22 @@ FIELDS = set(("term_id", "term_zh", "reference_code", "title", "kind", "relation
               "replaces", "amendments", "source_urls", "notes", "rights_basis"))
 AMENDMENT_FIELDS = {"announcement", "published", "effective", "source_urls"}
 AMENDMENT_EVENT_FIELDS = {"announcement", "date", "url"}
-HOSTS = {"std.sacinfo.org.cn", "std.samr.gov.cn", "openstd.samr.gov.cn", "source.nra.gov.cn", "www.nra.gov.cn",
+HOSTS = {"www.stats.gov.cn", "hljca.miit.gov.cn", "legalinfo.moj.gov.cn", "www.samr.gov.cn", "std.sacinfo.org.cn", "std.samr.gov.cn", "openstd.samr.gov.cn", "source.nra.gov.cn", "www.nra.gov.cn",
          "xxgk.mot.gov.cn", "www.mee.gov.cn", "jtw.beijing.gov.cn", "snamr.shaanxi.gov.cn",
          "www.beijing.gov.cn", "www.mohurd.gov.cn", "www.yuxi.gov.cn", "zwfw.nra.gov.cn", "edu.sh.gov.cn", "www.ndls.org.cn"}
+REVIEWED_PAGES = {
+    "https://cjjjd.ndrc.gov.cn/gongzuodongtai/quanweifabu/guanfangfabu/202607/t20260713_1406492.htm",
+    "https://dalian.chinatax.gov.cn/art/2026/11/4/art_2893_715290.html",
+    "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5235333/content.html",
+    "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5253359/content.html",
+    "https://liaoning.chinatax.gov.cn/art/2024/10/22/art_2623_134562.html",
+    "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261221_1410721.html",
+    "https://www.news.cn/politics/20241127/146fd61d192e4e64868e85750a83104e/c.html",
+    "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202012/t20201213_919358.html",
+}
 ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}", re.ASCII)
 # Pinned after all reviewed metadata batches are present; no arbitrary input path.
-DATA_SHA256 = "14b990e34debc14bfed5f0c35aa302c05f86af9f03ce9f767b9b6cb59d88f021"
+DATA_SHA256 = "d90176894b575e278bc733b2175b052d5947db03180af06589a9a5367f1abfae"
 RESOURCE = "standard_references.json"
 
 
@@ -76,7 +86,7 @@ def _urls(values):
     for v in values:
         _plain(v, 1200, "source URL")
         parsed = urlsplit(v)
-        if (parsed.scheme != "https" or parsed.hostname not in HOSTS or parsed.netloc != parsed.hostname
+        if (parsed.scheme != "https" or (parsed.hostname not in HOSTS and v not in REVIEWED_PAGES) or parsed.netloc != parsed.hostname
                 or not parsed.path.startswith("/") or any(c.isspace() for c in v)):
             raise ValueError("source URL must be an approved official HTTPS page")
     if len(values) != len(set(values)):

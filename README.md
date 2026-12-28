@@ -95,6 +95,4 @@ python3 -m venv .venv-railterms
 
 欢迎通过 [Issues](https://github.com/Tuo-xie/RailTerms-MCP-Preview/issues) 提交术语建议、出处勘误和兼容性问题。提供原始来源及具体位置有助于核验。
 
-[源码构建与验收](https://github.com/Tuo-xie/RailTerms-MCP-Preview/tree/42e6b02b414c5492fe831bb3483bcad79c3ff0b3/packaging/education-companion/README.md) · [历史技术框架文档](https://github.com/Tuo-xie/RailTerms-MCP-Preview/blob/e1e127b0a8549b590b36089750bc981b97a74090/README.md)
-
-历史技术预览仍可从固定提交查阅；当前用户入口为可安装参考版，二者的发行包和默认工具相互独立。
+[源码构建与验收](https://github.com/Tuo-xie/RailTerms-MCP-Preview/tree/42e6b02b414c5492fe831bb3483bcad79c3ff0b3/packaging/education-companion/README.md)

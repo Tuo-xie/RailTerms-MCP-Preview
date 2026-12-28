@@ -89,6 +89,4 @@ Historical command and tool names are retained for compatibility. The original f
 
 Report suggestions, source corrections or compatibility issues via [Issues](https://github.com/Tuo-xie/RailTerms-MCP-Preview/issues).
 
-[Build and verification guide](https://github.com/Tuo-xie/RailTerms-MCP-Preview/tree/42e6b02b414c5492fe831bb3483bcad79c3ff0b3/packaging/education-companion/README.md) · [Historical technical preview](https://github.com/Tuo-xie/RailTerms-MCP-Preview/blob/e1e127b0a8549b590b36089750bc981b97a74090/README.en.md)
-
-The historical framework is preserved in its fixed revision; the installable reference package is now the user-facing entry point.
+[Build and verification guide](https://github.com/Tuo-xie/RailTerms-MCP-Preview/tree/42e6b02b414c5492fe831bb3483bcad79c3ff0b3/packaging/education-companion/README.md)

@@ -7,7 +7,8 @@ Software code is Apache License 2.0. This does NOT relicense the bundled educati
 - International statistical source: CC BY 3.0 IGO, source-specific credits and limits.
 - UK ORR source: OGL UK 3.0, source-specific copyright and author/URL.
 - EU legal-document material: EUR-Lex legal-document reuse conditions, independently identified and linked. Not automatically CC BY or OGL.
-- Chinese official legal-document items: PRC Copyright Law Article 5(1) official legal-document exclusion, not a generic website license and not CC0/CC BY. No protected standards or unreviewed draft definitions are included.
+- Chinese official legal-document items: PRC Copyright Law Article 5(1) official legal-document exclusion, not a generic website license and not CC0/CC BY. No protected standard text or unreviewed draft definitions are included.
+- Standard-reference associations: public bibliographic metadata (codes, titles, official date/status records, amendment/repeal notices and official source URLs) only. No standard-body redistribution rights are asserted; no full text, definitions or technical requirements from protected standards are included. Official-document associations preserve short verified word-form facts and official document locators; the source-specific rights remain attached. The reference layer does not convert a locator or metadata association into a text licence.
 
 Read the individual 15 Markdown files for the exact items and sources; the reference package includes them unchanged. The rights and attribution files (LICENSE, NOTICE, NOTICE.upstream, this file, and ATTRIBUTION.md) are included in the built archives.
 

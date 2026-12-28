@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "railterms-mcp-reference"
-version = "0.1.2"
-description = "Independent railway terminology reference tool; 267 source-traceable terms"
+version = "0.1.3"
+description = "Independent railway terminology reference tool; 267 source-traceable terms and 92 standard/source references"
 requires-python = ">=3.11"
 readme = "README.md"
 # The archive mixes software licenses, source-specific data licenses, and
@@ -14,6 +14,7 @@ license-files = ["LICENSE", "NOTICE", "NOTICE.upstream", "RIGHTS.md", "ATTRIBUTI
 dependencies = ["mcp>=1.12,<2"]
 
 [project.scripts]
+railterms-standards = "railterms_education.standards:main"
 railterms-lookup = "railterms_education.cli:cards"
 railterms-candidates = "railterms_education.cli:candidates"
 railterms-education-cards = "railterms_education.cli:cards"
@@ -24,6 +25,7 @@ packages = ["railterms_education", "railterms_education.payload"]
 include-package-data = false
 
 [tool.setuptools.package-data]
+"railterms_education" = ["standard_references.json"]
 "railterms_education.payload" = [
   "KNOWLEDGE-CARDS.md",
   "KNOWLEDGE-CARDS-2.md",

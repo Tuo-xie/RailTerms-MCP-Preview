@@ -1,0 +1,2186 @@
+[
+  {
+    "term_id": "CN-CORE-01",
+    "term_zh": "轨枕",
+    "reference_code": "GB/T 36505-2018",
+    "title": "铁路线路词汇",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2018-07-13",
+    "effective": "2019-02-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D82B83D3A7E05397BE0A0AB82A",
+      "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=DA4488BCFDDD696549896530191C05F8"
+    ],
+    "notes": "铁路线路词汇标准题录与复审状态已核；2025-03-27复审继续有效；独立轨枕词条及条号未核。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-01",
+    "term_zh": "轨枕",
+    "reference_code": "GB/T 37330-2019",
+    "title": "有砟轨道轨枕 混凝土枕",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "标准题录题名",
+    "published": "2019-03-25",
+    "effective": "2019-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=8531C702DB7D6551E05397BE0A0ACD16",
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=39A3CD79F549D324E06397BE0A0AF648"
+    ],
+    "notes": "题名含轨枕，限定有砟轨道的混凝土枕；不能等同轨枕总类。20252582-T-347为修订计划，未确认已发布替代标准。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-02",
+    "term_zh": "路基不均匀沉降",
+    "reference_code": "TB 10001-2016",
+    "title": "铁路路基设计规范",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2016-12-20",
+    "effective": "2017-04-01",
+    "repealed": null,
+    "status_at_check": "PARTIALLY_REVISED",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "TB 10001-2005"
+    ],
+    "amendments": [
+      {
+        "announcement": "国家铁路局2025年第31号公告（工程建设标准2025年第8批），附件地路类局部修订；签发日期2025-12-29，网页刊载日期2026-02-02，公告称自公布之日起实施，单独公布时间未核",
+        "published": "2025-12-29",
+        "effective": null,
+        "source_urls": [
+          "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/gcjshzjbz/jsbz/202602/t20260202_350541.shtml",
+          "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/jsbz/202602/P020260202594703699819.pdf#page=1",
+          "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/jsbz/202602/P020260202594703699819.pdf#page=29"
+        ]
+      }
+    ],
+    "source_urls": [
+      "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/gcjshzjbz/jsbz/201701/t20170103_319456.shtml",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687467042.pdf#page=1",
+      "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/gcjshzjbz/jsbz/202602/t20260202_350541.shtml",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/jsbz/202602/P020260202594703699819.pdf#page=29"
+    ],
+    "notes": "路基设计领域相关；独立词条与条文未核。2026-07-31现行目录第1项；局部修订公告已核。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-02",
+    "term_zh": "路基不均匀沉降",
+    "reference_code": "TB/T 2818-2016",
+    "title": "铁路路基病害分类",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2016-08-16",
+    "effective": "2017-02-16",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "TB/T 2818-1997"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F23285BB19E05397BE0A0AB44A"
+    ],
+    "notes": "路基病害分类主题相关；独立原词及条文未核，不据此判断病害。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-03",
+    "term_zh": "轨道平顺性",
+    "reference_code": "TB/T 3352-2014",
+    "title": "高速铁路无砟轨道不平顺谱",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2014-10-30",
+    "effective": "2015-05-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F1D6C2BB19E05397BE0A0AB44A"
+    ],
+    "notes": "标准题名实际为不平顺谱，非平顺性原词定义；独立词条和条文未核。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-04",
+    "term_zh": "无砟轨道",
+    "reference_code": "GB/T 36505-2018",
+    "title": "铁路线路词汇",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2018-07-13",
+    "effective": "2019-02-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D82B83D3A7E05397BE0A0AB82A",
+      "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=DA4488BCFDDD696549896530191C05F8"
+    ],
+    "notes": "2025-03-27复审继续有效；独立词条及条号未核。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-04",
+    "term_zh": "无砟轨道",
+    "reference_code": "TB/T 3579-2022",
+    "title": "无砟轨道轨道板 CRTS Ⅲ型板式无砟轨道",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "标准题录题名",
+    "published": "2022-08-26",
+    "effective": "2023-03-01",
+    "repealed": null,
+    "status_at_check": "PARTIALLY_REVISED",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [
+      {
+        "announcement": "国家铁路局公告2024年第18号（技术标准2024年第8批）；第1号修改单；公告表第5项",
+        "published": "2024-08-19",
+        "effective": "2024-08-19",
+        "source_urls": [
+          "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202409/t20240911_346759.shtml",
+          "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202409/W020241012367460039654.png"
+        ]
+      }
+    ],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=F5F75F47206E8623E05397BE0A0A44D8",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687419003.pdf#page=29",
+      "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202409/t20240911_346759.shtml",
+      "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202409/W020241012367460039654.png"
+    ],
+    "notes": "题名明确无砟轨道，限定CRTS Ⅲ型板式轨道板，非无砟轨道通用定义；第1号修改单已核。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-05",
+    "term_zh": "有砟轨道",
+    "reference_code": "GB/T 36505-2018",
+    "title": "铁路线路词汇",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2018-07-13",
+    "effective": "2019-02-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D82B83D3A7E05397BE0A0AB82A",
+      "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=DA4488BCFDDD696549896530191C05F8"
+    ],
+    "notes": "2025-03-27复审继续有效；独立词条及条号未核。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-05",
+    "term_zh": "有砟轨道",
+    "reference_code": "GB/T 37330-2019",
+    "title": "有砟轨道轨枕 混凝土枕",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "标准题录题名",
+    "published": "2019-03-25",
+    "effective": "2019-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=8531C702DB7D6551E05397BE0A0ACD16",
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=39A3CD79F549D324E06397BE0A0AF648"
+    ],
+    "notes": "题名包含有砟轨道；只涉及特定的混凝土轨枕产品，不是有砟轨道的通用定义。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-05",
+    "term_zh": "有砟轨道",
+    "reference_code": "TB 10413-2018",
+    "title": "铁路轨道工程施工质量验收标准",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2018-11-12",
+    "effective": "2019-02-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "TB 10413-2003"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/gcjshzjbz/jsbz/201811/t20181112_319433.shtml",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687467042.pdf#page=4"
+    ],
+    "notes": "轨道工程验收主题相关，独立原词及条文未核；2026-07-31现行目录第92项，旧2003版已废止。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-06",
+    "term_zh": "道床",
+    "reference_code": "GB/T 36505-2018",
+    "title": "铁路线路词汇",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2018-07-13",
+    "effective": "2019-02-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D82B83D3A7E05397BE0A0AB82A",
+      "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=DA4488BCFDDD696549896530191C05F8"
+    ],
+    "notes": "2025-03-27复审继续有效；独立词条及条号未核。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-06",
+    "term_zh": "道床",
+    "reference_code": "TB/T 2140-2008",
+    "title": "铁路碎石道砟",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2008-11-14",
+    "effective": "2008-12-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "TB/T 2140-1990"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F23BFEBB19E05397BE0A0AB44A",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687419003.pdf#page=7"
+    ],
+    "notes": "道砟材料相关，非道床本体定义；与TB/T 2140.2-2018并行，两者均列2026-07-31现行目录。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-06",
+    "term_zh": "道床",
+    "reference_code": "TB/T 2140.2-2018",
+    "title": "铁路碎石道砟 第2部分：试验方法",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2018-08-27",
+    "effective": "2019-03-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "TB/T 2328.1-2008",
+      "TB/T 2328.2-2008",
+      "TB/T 2328.3-2008",
+      "TB/T 2328.4-2008",
+      "TB/T 2328.5-2008",
+      "TB/T 2328.6-2008",
+      "TB/T 2328.7-2008",
+      "TB/T 2328.8-2008",
+      "TB/T 2328.9-2008",
+      "TB/T 2328.10-2008",
+      "TB/T 2328.11-2008",
+      "TB/T 2328.12-2008",
+      "TB/T 2328.13-2008",
+      "TB/T 2328.14-2008",
+      "TB/T 2328.15-2008",
+      "TB/T 2328.16-2008",
+      "TB/T 2328.17-2008",
+      "TB/T 2328.18-2008",
+      "TB/T 2328.19-2008"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=A247206F9F7D4736E05397BE0A0A9988",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687419003.pdf#page=7"
+    ],
+    "notes": "道砟试验方法相关，非道床本体；未替代TB/T 2140-2008，2026-07-31目录两者并行。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-06",
+    "term_zh": "道床",
+    "reference_code": "TB/T 3448-2016",
+    "title": "铁路碎石道床状态参数测试方法",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "标准题录题名",
+    "published": "2016-08-16",
+    "effective": "2017-02-16",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F22F88BB19E05397BE0A0AB44A"
+    ],
+    "notes": "题名含铁路碎石道床，限其状态参数测试，不能等同道床通用定义。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-07",
+    "term_zh": "初期支护",
+    "reference_code": "GB/T 16566-2018",
+    "title": "铁路隧道词汇",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2018-07-13",
+    "effective": "2019-02-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 16566-1996"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D82B9AD3A7E05397BE0A0AB82A",
+      "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=2D91B15F94D9BFC5F01F87B496747F72"
+    ],
+    "notes": "题录现行、2025-03-27复审继续有效；据称7.16词头未见正式文本，不能认定。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-07",
+    "term_zh": "初期支护",
+    "reference_code": "TB 10003-2016",
+    "title": "铁路隧道设计规范",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2016-10-24",
+    "effective": "2017-01-25",
+    "repealed": null,
+    "status_at_check": "PARTIALLY_REVISED",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "TB 10003-2005"
+    ],
+    "amendments": [
+      {
+        "announcement": "2024年第5号（工程建设标准2024年第3批）",
+        "url": "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/jsbz/202404/P020240408338697971173.pdf",
+        "date": null
+      }
+    ],
+    "source_urls": [
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/gcjshzjbz/jsbz/201611/t20161122_319460.shtml",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687467042.pdf#page=1"
+    ],
+    "notes": "设计主题旁证，2026-07-31目录列入；局部修订，未核该词对应条款。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-07",
+    "term_zh": "初期支护",
+    "reference_code": "TB 10126-2026",
+    "title": "铁路隧道衬砌技术规程",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2026-09-18",
+    "effective": "2027-01-01",
+    "repealed": null,
+    "status_at_check": "NOT_YET_EFFECTIVE",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/gcjshzjbz/jsbz/202610/t20261029_352242.shtml",
+      "https://www.nra.gov.cn/xwzx/xwxx/gdxw/202610/t20261029_352243.shtml"
+    ],
+    "notes": "NRA新闻使用中文词形；规程2026-10-29公布，2027-01-01才实施；未核标准词头。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-08",
+    "term_zh": "二次衬砌",
+    "reference_code": "GB/T 16566-2018",
+    "title": "铁路隧道词汇",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2018-07-13",
+    "effective": "2019-02-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 16566-1996"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D82B9AD3A7E05397BE0A0AB82A",
+      "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=2D91B15F94D9BFC5F01F87B496747F72"
+    ],
+    "notes": "题录现行、2025-03-27复审继续有效；据称7.18词头未见正式文本，不能认定。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-08",
+    "term_zh": "二次衬砌",
+    "reference_code": "TB 10003-2016",
+    "title": "铁路隧道设计规范",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2016-10-24",
+    "effective": "2017-01-25",
+    "repealed": null,
+    "status_at_check": "PARTIALLY_REVISED",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "TB 10003-2005"
+    ],
+    "amendments": [
+      {
+        "announcement": "2024年第5号（工程建设标准2024年第3批）",
+        "url": "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/jsbz/202404/P020240408338697971173.pdf",
+        "date": null
+      }
+    ],
+    "source_urls": [
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/gcjshzjbz/jsbz/201611/t20161122_319460.shtml",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687467042.pdf#page=1"
+    ],
+    "notes": "设计主题旁证，2026-07-31目录列入；局部修订，未核该词对应条款。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-08",
+    "term_zh": "二次衬砌",
+    "reference_code": "TB 10126-2026",
+    "title": "铁路隧道衬砌技术规程",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2026-09-18",
+    "effective": "2027-01-01",
+    "repealed": null,
+    "status_at_check": "NOT_YET_EFFECTIVE",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/gcjshzjbz/jsbz/202610/t20261029_352242.shtml",
+      "https://www.nra.gov.cn/xwzx/xwxx/gdxw/202610/t20261029_352243.shtml"
+    ],
+    "notes": "NRA新闻使用中文词形；规程2026-10-29公布，2027-01-01才实施；未核标准词头。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-09",
+    "term_zh": "浅埋隧道",
+    "reference_code": "GB/T 16566-2018",
+    "title": "铁路隧道词汇",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2018-07-13",
+    "effective": "2019-02-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 16566-1996"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D82B9AD3A7E05397BE0A0AB82A",
+      "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=2D91B15F94D9BFC5F01F87B496747F72"
+    ],
+    "notes": "题录现行、2025-03-27复审继续有效；据称2.13词头未见正式文本，不能认定。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-09",
+    "term_zh": "浅埋隧道",
+    "reference_code": "TB 10003-2016",
+    "title": "铁路隧道设计规范",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2016-10-24",
+    "effective": "2017-01-25",
+    "repealed": null,
+    "status_at_check": "PARTIALLY_REVISED",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "TB 10003-2005"
+    ],
+    "amendments": [
+      {
+        "announcement": "2024年第5号（工程建设标准2024年第3批）",
+        "url": "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/jsbz/202404/P020240408338697971173.pdf",
+        "date": null
+      }
+    ],
+    "source_urls": [
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/gcjshzjbz/jsbz/201611/t20161122_319460.shtml",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687467042.pdf#page=1"
+    ],
+    "notes": "设计主题旁证，2026-07-31目录列入；局部修订，未核该词对应条款。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-10",
+    "term_zh": "铁路桥梁支座",
+    "reference_code": "TB/T 2331-2020",
+    "title": "铁路桥梁橡胶支座",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2020-09-24",
+    "effective": "2021-04-01",
+    "repealed": null,
+    "status_at_check": "PARTIALLY_REVISED",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "TB/T 2331-2013",
+      "TB/T 1893-2006"
+    ],
+    "amendments": [
+      {
+        "announcement": "国家铁路局公告2024年第18号（技术标准2024年第8批）；第1号修改单；公告表第1项",
+        "published": "2024-08-19",
+        "effective": "2024-08-19",
+        "source_urls": [
+          "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202409/t20240911_346759.shtml",
+          "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202409/W020241012367460039654.png"
+        ]
+      }
+    ],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=BE3F89B976B66158E05397BE0A0AAD30",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687419003.pdf#page=7",
+      "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202409/t20240911_346759.shtml",
+      "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202409/W020241012367460039654.png"
+    ],
+    "notes": "题名实际为铁路桥梁橡胶支座，限橡胶子类，不等同一般铁路桥梁支座。第1号修改单已核；独立总类词条及条文未核。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-11",
+    "term_zh": "轨道车辆",
+    "reference_code": "GB/T 19842-2025",
+    "title": "轨道车辆空调机组",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "SAMR题名",
+    "published": "2025-10-31",
+    "effective": "2026-05-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 19842-2005"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailedCNF?id=42BA7D06A479E936E06397BE0A0ACDC9"
+    ],
+    "notes": "主管中国机械工业联合会；空调产品题名，仅轨道车辆词形。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-11",
+    "term_zh": "轨道车辆",
+    "reference_code": "GB/T 4549.1-2004",
+    "title": "铁道车辆词汇 第1部分:基本词汇",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2004-06-11",
+    "effective": "2004-12-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 4549.1-1984"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailedCNF?id=71F772D7C904D3A7E05397BE0A0AB82A"
+    ],
+    "notes": "铁道车辆基本词汇题录，未核轨道车辆词头；不当别名。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-11",
+    "term_zh": "轨道车辆",
+    "reference_code": "TB/T 1804-2017",
+    "title": "铁道车辆空调 空调机组",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2017-11-19",
+    "effective": "2018-06-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "TB/T 1804-2009"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F2504BBB19E05397BE0A0AB44A"
+    ],
+    "notes": "SAMR题录题名已核；独立词条位置未核。官方相近标准，不互相替代；铁道车辆不自动是轨道车辆同义。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-12",
+    "term_zh": "车轴",
+    "reference_code": "TB/T 1027.2-2015",
+    "title": "机车车轴 第2部分：车轴",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "SAMR题名；2026-07-31装备目录第13项",
+    "published": "2015-09-15",
+    "effective": "2016-04-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "TB/T 1027-1991",
+      "TB/T 2072-1989"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F22A08BB19E05397BE0A0AB44A",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687419003.pdf"
+    ],
+    "notes": "仅机车车轴产品范围，非一般车轴的术语定义。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-13",
+    "term_zh": "内燃机车",
+    "reference_code": "GB/T 3314-2006",
+    "title": "内燃机车通用技术条件",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "SAMR题名及废止日期",
+    "published": "2006-08-22",
+    "effective": "2007-01-01",
+    "repealed": "2025-12-31",
+    "status_at_check": "REPEALED",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB 3314-1982",
+      "GB/T 3314-1982"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D77E5FD3A7E05397BE0A0AB82A"
+    ],
+    "notes": "历史产品标准，复审废止；不提供历史技术要求。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-CORE-13",
+    "term_zh": "内燃机车",
+    "reference_code": "TB/T 3488-2017",
+    "title": "交流传动内燃机车",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "SAMR题名；装备目录第734项",
+    "published": "2017-10-12",
+    "effective": "2018-05-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F24832BB19E05397BE0A0AB44A",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687419003.pdf"
+    ],
+    "notes": "仅交流传动子型；不证明代替废止的GB/T3314-2006。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-F-01",
+    "term_zh": "全程物流",
+    "reference_code": "GB/T 7179-2025",
+    "title": "铁路运输词汇 货物运输",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2025-12-31",
+    "effective": "2026-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 7179-1997"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=473EBB99D665455EE06397BE0A0ABB9A"
+    ],
+    "notes": "现行推荐性国家标准；官网仅核题录，未核原词或条款；此为主题关联。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-F-01",
+    "term_zh": "全程物流",
+    "reference_code": "交通运输部令2026年第2号",
+    "title": "铁路货物运输规则",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第5条",
+    "published": "2026-02-26",
+    "effective": "2026-05-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+    ],
+    "notes": "原词直接见正式规章；仅文书词形关联，并非标准词条定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-F-03",
+    "term_zh": "整车运输",
+    "reference_code": "GB/T 7179-2025",
+    "title": "铁路运输词汇 货物运输",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2025-12-31",
+    "effective": "2026-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 7179-1997"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=473EBB99D665455EE06397BE0A0ABB9A"
+    ],
+    "notes": "现行推荐性国家标准；官网仅核题录，未核原词或条款；此为主题关联。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-F-03",
+    "term_zh": "整车运输",
+    "reference_code": "交通运输部令2026年第2号",
+    "title": "铁路货物运输规则",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第7条",
+    "published": "2026-02-26",
+    "effective": "2026-05-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+    ],
+    "notes": "原词直接见正式规章；仅文书词形关联，并非标准词条定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-F-04",
+    "term_zh": "集装箱运输",
+    "reference_code": "GB/T 7179-2025",
+    "title": "铁路运输词汇 货物运输",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2025-12-31",
+    "effective": "2026-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 7179-1997"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=473EBB99D665455EE06397BE0A0ABB9A"
+    ],
+    "notes": "现行推荐性国家标准；官网仅核题录，未核原词或条款；此为主题关联。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-F-04",
+    "term_zh": "集装箱运输",
+    "reference_code": "交通运输部令2026年第2号",
+    "title": "铁路货物运输规则",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第7条",
+    "published": "2026-02-26",
+    "effective": "2026-05-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+    ],
+    "notes": "原词直接见正式规章；仅文书词形关联，并非标准词条定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-F-05",
+    "term_zh": "托运人",
+    "reference_code": "GB/T 7179-2025",
+    "title": "铁路运输词汇 货物运输",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2025-12-31",
+    "effective": "2026-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 7179-1997"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=473EBB99D665455EE06397BE0A0ABB9A"
+    ],
+    "notes": "现行推荐性国家标准；官网仅核题录，未核原词或条款；此为主题关联。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-F-05",
+    "term_zh": "托运人",
+    "reference_code": "交通运输部令2026年第2号",
+    "title": "铁路货物运输规则",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第12、14条",
+    "published": "2026-02-26",
+    "effective": "2026-05-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+    ],
+    "notes": "原词直接见正式规章；仅文书词形关联，并非标准词条定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-F-06",
+    "term_zh": "收货人",
+    "reference_code": "GB/T 7179-2025",
+    "title": "铁路运输词汇 货物运输",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2025-12-31",
+    "effective": "2026-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 7179-1997"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=473EBB99D665455EE06397BE0A0ABB9A"
+    ],
+    "notes": "现行推荐性国家标准；官网仅核题录，未核原词或条款；此为主题关联。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-F-06",
+    "term_zh": "收货人",
+    "reference_code": "交通运输部令2026年第2号",
+    "title": "铁路货物运输规则",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第12、15条",
+    "published": "2026-02-26",
+    "effective": "2026-05-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+    ],
+    "notes": "原词直接见正式规章；仅文书词形关联，并非标准词条定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-F-07",
+    "term_zh": "运到期限",
+    "reference_code": "GB/T 7179-2025",
+    "title": "铁路运输词汇 货物运输",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2025-12-31",
+    "effective": "2026-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 7179-1997"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=473EBB99D665455EE06397BE0A0ABB9A"
+    ],
+    "notes": "现行推荐性国家标准；官网仅核题录，未核原词或条款；此为主题关联。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-F-07",
+    "term_zh": "运到期限",
+    "reference_code": "交通运输部令2026年第2号",
+    "title": "铁路货物运输规则",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第17条",
+    "published": "2026-02-26",
+    "effective": "2026-05-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+    ],
+    "notes": "原词直接见正式规章；仅文书词形关联，并非标准词条定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-F-08",
+    "term_zh": "领货凭证",
+    "reference_code": "GB/T 7179-2025",
+    "title": "铁路运输词汇 货物运输",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2025-12-31",
+    "effective": "2026-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 7179-1997"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=473EBB99D665455EE06397BE0A0ABB9A"
+    ],
+    "notes": "现行推荐性国家标准；官网仅核题录，未核原词或条款；此为主题关联。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-F-08",
+    "term_zh": "领货凭证",
+    "reference_code": "交通运输部令2026年第2号",
+    "title": "铁路货物运输规则",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第14条第（五）项",
+    "published": "2026-02-26",
+    "effective": "2026-05-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+    ],
+    "notes": "原词直接见正式规章；仅文书词形关联，并非标准词条定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-F-09",
+    "term_zh": "保价运输",
+    "reference_code": "GB/T 7179-2025",
+    "title": "铁路运输词汇 货物运输",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2025-12-31",
+    "effective": "2026-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 7179-1997"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=473EBB99D665455EE06397BE0A0ABB9A"
+    ],
+    "notes": "现行推荐性国家标准；官网仅核题录，未核原词或条款；此为主题关联。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-F-09",
+    "term_zh": "保价运输",
+    "reference_code": "交通运输部令2026年第2号",
+    "title": "铁路货物运输规则",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第25条",
+    "published": "2026-02-26",
+    "effective": "2026-05-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+    ],
+    "notes": "原词直接见正式规章；仅文书词形关联，并非标准词条定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-F-10",
+    "term_zh": "货物运输保险",
+    "reference_code": "GB/T 7179-2025",
+    "title": "铁路运输词汇 货物运输",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2025-12-31",
+    "effective": "2026-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 7179-1997"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=473EBB99D665455EE06397BE0A0ABB9A"
+    ],
+    "notes": "现行推荐性国家标准；官网仅核题录，未核原词或条款；此为主题关联。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-F-10",
+    "term_zh": "货物运输保险",
+    "reference_code": "交通运输部令2026年第2号",
+    "title": "铁路货物运输规则",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第25条",
+    "published": "2026-02-26",
+    "effective": "2026-05-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+    ],
+    "notes": "原词直接见正式规章；仅文书词形关联，并非标准词条定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-F-11",
+    "term_zh": "联合运输",
+    "reference_code": "GB/T 7179-2025",
+    "title": "铁路运输词汇 货物运输",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2025-12-31",
+    "effective": "2026-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 7179-1997"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=473EBB99D665455EE06397BE0A0ABB9A"
+    ],
+    "notes": "现行推荐性国家标准；官网仅核题录，未核原词或条款；此为主题关联。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-F-11",
+    "term_zh": "联合运输",
+    "reference_code": "交通运输部令2026年第2号",
+    "title": "铁路货物运输规则",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第七章、第44条",
+    "published": "2026-02-26",
+    "effective": "2026-05-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+    ],
+    "notes": "原词直接见正式规章；仅文书词形关联，并非标准词条定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-F-12",
+    "term_zh": "货物直通运输",
+    "reference_code": "GB/T 7179-2025",
+    "title": "铁路运输词汇 货物运输",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2025-12-31",
+    "effective": "2026-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 7179-1997"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=473EBB99D665455EE06397BE0A0ABB9A"
+    ],
+    "notes": "现行推荐性国家标准；官网仅核题录，未核原词或条款；此为主题关联。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-F-12",
+    "term_zh": "货物直通运输",
+    "reference_code": "交通运输部令2026年第2号",
+    "title": "铁路货物运输规则",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第44条",
+    "published": "2026-02-26",
+    "effective": "2026-05-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+    ],
+    "notes": "原词直接见正式规章；仅文书词形关联，并非标准词条定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-F-13",
+    "term_zh": "货物接续运输",
+    "reference_code": "GB/T 7179-2025",
+    "title": "铁路运输词汇 货物运输",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2025-12-31",
+    "effective": "2026-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 7179-1997"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=473EBB99D665455EE06397BE0A0ABB9A"
+    ],
+    "notes": "现行推荐性国家标准；官网仅核题录，未核原词或条款；此为主题关联。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-F-13",
+    "term_zh": "货物接续运输",
+    "reference_code": "交通运输部令2026年第2号",
+    "title": "铁路货物运输规则",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "第44条",
+    "published": "2026-02-26",
+    "effective": "2026-05-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+    ],
+    "notes": "原词直接见正式规章；仅文书词形关联，并非标准词条定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-INFO-01",
+    "term_zh": "城市轨道交通通信系统",
+    "reference_code": "GB 50382-2016",
+    "title": "城市轨道交通通信工程质量验收规范",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2016-08-18",
+    "effective": "2017-04-01",
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [
+      {
+        "announcement": "住建部2022年第110号，GB 55033-2022实施时废止3.1.5条",
+        "url": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_17339_767715.html",
+        "date": "2023-03-01"
+      }
+    ],
+    "source_urls": [
+      "https://www.yuxi.gov.cn/yxszfxxgk/tzggzjj/20170418/573220.html",
+      "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_17339_767715.html"
+    ],
+    "notes": "题名通信工程验收主题相关；3.1.5条废止不等于整本废止，全本当前状态未核；未核具体术语条款。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-INFO-01",
+    "term_zh": "城市轨道交通通信系统",
+    "reference_code": "交办运〔2023〕67号",
+    "title": "城市轨道交通通信系统运营技术规范（试行）",
+    "kind": "policy",
+    "relation": "TITLE_MATCH",
+    "locator": "附件纸面p3题名及§1.3",
+    "published": "2023-11-23",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/ysfws/202312/t20231207_3963839.html",
+      "https://xxgk.mot.gov.cn/jigou/ysfws/202312/P020231207526566805061.pdf"
+    ],
+    "notes": "2023-12-07公开，未确认独立实施日期及现行效力；题名与系统构成，不是术语条款。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-INFO-02",
+    "term_zh": "城市轨道交通传输系统（中文教学限定）",
+    "reference_code": "GB 50382-2016",
+    "title": "城市轨道交通通信工程质量验收规范",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2016-08-18",
+    "effective": "2017-04-01",
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [
+      {
+        "announcement": "住建部2022年第110号，GB 55033-2022实施时废止3.1.5条",
+        "url": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_17339_767715.html",
+        "date": "2023-03-01"
+      }
+    ],
+    "source_urls": [
+      "https://www.yuxi.gov.cn/yxszfxxgk/tzggzjj/20170418/573220.html",
+      "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_17339_767715.html"
+    ],
+    "notes": "题名通信工程验收主题相关；3.1.5条废止不等于整本废止，全本当前状态未核；未核具体术语条款。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-INFO-02",
+    "term_zh": "城市轨道交通传输系统（中文教学限定）",
+    "reference_code": "交办运〔2023〕67号",
+    "title": "城市轨道交通通信系统运营技术规范（试行）",
+    "kind": "policy",
+    "relation": "WORD_FORM_VARIANT",
+    "locator": "附件纸面p4 §2.1",
+    "published": "2023-11-23",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/ysfws/202312/t20231207_3963839.html",
+      "https://xxgk.mot.gov.cn/jigou/ysfws/202312/P020231207526566805061.pdf"
+    ],
+    "notes": "实际词头为传输子系统，非卡片泛称传输系统；仅关联，不作为同义别名。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-INFO-03",
+    "term_zh": "乘客信息系统",
+    "reference_code": "GB 50382-2016",
+    "title": "城市轨道交通通信工程质量验收规范",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2016-08-18",
+    "effective": "2017-04-01",
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [
+      {
+        "announcement": "住建部2022年第110号，GB 55033-2022实施时废止3.1.5条",
+        "url": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_17339_767715.html",
+        "date": "2023-03-01"
+      }
+    ],
+    "source_urls": [
+      "https://www.yuxi.gov.cn/yxszfxxgk/tzggzjj/20170418/573220.html",
+      "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_17339_767715.html"
+    ],
+    "notes": "题名通信工程验收主题相关；3.1.5条废止不等于整本废止，全本当前状态未核；未核具体术语条款。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-INFO-03",
+    "term_zh": "乘客信息系统",
+    "reference_code": "交办运〔2023〕67号",
+    "title": "城市轨道交通通信系统运营技术规范（试行）",
+    "kind": "policy",
+    "relation": "WORD_FORM_VARIANT",
+    "locator": "附件纸面p5 §2.8",
+    "published": "2023-11-23",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/ysfws/202312/t20231207_3963839.html",
+      "https://xxgk.mot.gov.cn/jigou/ysfws/202312/P020231207526566805061.pdf"
+    ],
+    "notes": "实际词头为乘客信息子系统，非乘客信息系统；仅关联，不作为同义别名。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-INFO-03",
+    "term_zh": "乘客信息系统",
+    "reference_code": "交运规〔2025〕3号",
+    "title": "城市轨道交通客运组织与服务管理办法",
+    "kind": "policy",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "§13；§21",
+    "published": "2025-04-08",
+    "effective": "2025-04-08",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "交运规〔2019〕15号"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/2020/xzgfxwj/202504/t20250414_4166933.html",
+      "https://xxgk.mot.gov.cn/xzgfxwj/index.html"
+    ],
+    "notes": "正式文书精确乘客信息系统，§21使用车站乘客信息系统；非术语定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-INFO-04",
+    "term_zh": "铁路车站广播系统（中文教学限定）",
+    "reference_code": "TB 10074-2016",
+    "title": "铁路客运服务信息系统设计规范",
+    "kind": "standard",
+    "relation": "WORD_FORM_VARIANT",
+    "locator": "官方审查附件12.3.1引用3.3.13",
+    "published": "2016-08-04",
+    "effective": "2016-11-15",
+    "repealed": null,
+    "status_at_check": "PARTIALLY_REVISED",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "TB 10074-2007"
+    ],
+    "amendments": [
+      {
+        "announcement": "国家铁路局2024年第27号（局部修订）",
+        "url": "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/jsbz/202410/P020241029635228146872.pdf#page=1",
+        "date": null
+      }
+    ],
+    "source_urls": [
+      "https://zwfw.nra.gov.cn/art/2016/8/26/art_182_7502.html",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687467042.pdf#page=2",
+      "https://www.nra.gov.cn/jglz/gcjg/fggz/202610/P020261029394777487840.pdf#page=129"
+    ],
+    "notes": "原文引用用词车站客运广播系统；非卡片完整名，引用中使用非标准术语词头；不添加别名。2026-07-31目录第44项。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-INFO-05",
+    "term_zh": "站厅",
+    "reference_code": "GB/T 32852.3-2024",
+    "title": "城市客运术语 第3部分：城市轨道交通",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2024-08-23",
+    "effective": "2024-12-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=208E903AB6B779F3E06397BE0A0AB2B9"
+    ],
+    "notes": "站厅4.4.3据称未直接核见，不能认定。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-INFO-05",
+    "term_zh": "站厅",
+    "reference_code": "交运规〔2025〕3号",
+    "title": "城市轨道交通客运组织与服务管理办法",
+    "kind": "policy",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "§13",
+    "published": "2025-04-08",
+    "effective": "2025-04-08",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "交运规〔2019〕15号"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/2020/xzgfxwj/202504/t20250414_4166933.html",
+      "https://xxgk.mot.gov.cn/xzgfxwj/index.html"
+    ],
+    "notes": "正式文书实际站厅词形；非术语定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-INFO-05",
+    "term_zh": "站厅",
+    "reference_code": "交通运输部令2018年第8号",
+    "title": "城市轨道交通运营管理规定",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "§21(二)",
+    "published": "2018-05-21",
+    "effective": "2018-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202006/t20200623_3307960.html",
+      "https://xxgk.mot.gov.cn/jigou/fgs/202611/t20261116_4227791.html"
+    ],
+    "notes": "正式文书词形，非术语定义；2018版在查询日仍生效，计划于2027-03-01废止。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-INFO-05",
+    "term_zh": "站厅",
+    "reference_code": "交通运输部令2026年第18号",
+    "title": "城市轨道交通运营管理规定",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "§31(二)；§72",
+    "published": "2026-10-28",
+    "effective": "2027-03-01",
+    "repealed": null,
+    "status_at_check": "NOT_YET_EFFECTIVE",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "交通运输部令2018年第8号"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202611/t20261116_4227791.html"
+    ],
+    "notes": "正式文书词形；2026-11-16公开、2027-03-01生效，查询日尚未生效。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-INFO-06",
+    "term_zh": "城市轨道交通线网示意图",
+    "reference_code": "交通运输部令2018年第8号",
+    "title": "城市轨道交通运营管理规定",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "§21(一)(三)",
+    "published": "2018-05-21",
+    "effective": "2018-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202006/t20200623_3307960.html",
+      "https://xxgk.mot.gov.cn/jigou/fgs/202611/t20261116_4227791.html"
+    ],
+    "notes": "正式文书精确词形，非术语定义；对应国标未核。2018版于2027-03-01计划废止。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-INFO-06",
+    "term_zh": "城市轨道交通线网示意图",
+    "reference_code": "交通运输部令2026年第18号",
+    "title": "城市轨道交通运营管理规定",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "§31(一)(三)；§72",
+    "published": "2026-10-28",
+    "effective": "2027-03-01",
+    "repealed": null,
+    "status_at_check": "NOT_YET_EFFECTIVE",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "交通运输部令2018年第8号"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/fgs/202611/t20261116_4227791.html"
+    ],
+    "notes": "正式文书词形，未生效且非术语定义；不推定国标。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-INFO-07",
+    "term_zh": "无障碍通道",
+    "reference_code": "GB 50763-2012",
+    "title": "无障碍设计规范",
+    "kind": "standard",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "合法公开扫描原书p2 §2.0.9",
+    "published": "2012-03-30",
+    "effective": "2012-09-01",
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "JGJ 50-2001"
+    ],
+    "amendments": [
+      {
+        "announcement": "住建部2021年第174号，GB 55019-2021实施后部分强制性条款废止",
+        "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202204/t20220412_2674451.html",
+        "date": "2022-04-01"
+      }
+    ],
+    "source_urls": [
+      "https://jtw.beijing.gov.cn/csdlyh/zlybz/202111/P020211109559457202333.pdf",
+      "https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202204/t20220412_2674451.html",
+      "https://snamr.shaanxi.gov.cn/sy/ztzl/sbgxhxfpyjhx/bzcx/gjbz/202410/P020250320617603414157.pdf#page=5"
+    ],
+    "notes": "实际词头无障碍通道，2.0.9未列入部分废止清单；全本当前状态未核，词头存在不等于现行标准释义。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-INFO-07",
+    "term_zh": "无障碍通道",
+    "reference_code": "交通运输部令2022年第39号",
+    "title": "铁路旅客车票实名制管理办法",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "§18第二段；现行规章库第63项",
+    "published": "2022-11-18",
+    "effective": "2023-01-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "交通运输部令2014年第20号"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+      "https://xxgk.mot.gov.cn/2020/gz/index_4.html"
+    ],
+    "notes": "正式文书实际词形，非术语定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-INFO-08",
+    "term_zh": "助残设备",
+    "reference_code": "交通运输部令2023年第5号",
+    "title": "铁路运输服务质量监督管理办法",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "§9",
+    "published": "2023-05-08",
+    "effective": "2023-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/2020/jigou/fgs/202305/t20230519_3829906.html",
+      "https://xxgk.mot.gov.cn/gz/202305/t20230519_3829907.html"
+    ],
+    "notes": "正式文书实际助残设备词形，非独立术语定义。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-P-01",
+    "term_zh": "席别",
+    "reference_code": "GB/T 13317-2010",
+    "title": "铁路旅客运输词汇",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2010-11-10",
+    "effective": "2011-03-01",
+    "repealed": "2024-12-01",
+    "status_at_check": "REPEALED",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 13317-1991"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7DAE0D3A7E05397BE0A0AB82A"
+    ],
+    "notes": "已被2024版全部替代；具体席别词头条款未核。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-P-01",
+    "term_zh": "席别",
+    "reference_code": "GB/T 13317-2024",
+    "title": "铁路运输词汇 旅客运输",
+    "kind": "standard",
+    "relation": "TOPIC_RELATED",
+    "locator": null,
+    "published": "2024-08-23",
+    "effective": "2024-12-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 13317-2010"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=208E903AB64E79F3E06397BE0A0AB2B9",
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7DAE0D3A7E05397BE0A0AB82A"
+    ],
+    "notes": "所称4.7.3席别未直接核见，不认定；2010旧版2024-12-01废止。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-P-01",
+    "term_zh": "席别",
+    "reference_code": "交通运输部令2022年第37号",
+    "title": "铁路旅客运输规程",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "§4",
+    "published": "2022-11-03",
+    "effective": "2023-01-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html",
+      "https://xxgk.mot.gov.cn/2020/gz/index_4.html"
+    ],
+    "notes": "席别作为车票信息字段，非定义。 现行官方规章库第66项。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-P-04",
+    "term_zh": "定期票",
+    "reference_code": "交通运输部令2022年第37号",
+    "title": "铁路旅客运输规程",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "§11第二段",
+    "published": "2022-11-03",
+    "effective": "2023-01-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html",
+      "https://xxgk.mot.gov.cn/2020/gz/index_4.html"
+    ],
+    "notes": "票务业务词形，非定义。 现行官方规章库第66项。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-P-05",
+    "term_zh": "计次票",
+    "reference_code": "交通运输部令2022年第37号",
+    "title": "铁路旅客运输规程",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "§11第二段",
+    "published": "2022-11-03",
+    "effective": "2023-01-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html",
+      "https://xxgk.mot.gov.cn/2020/gz/index_4.html"
+    ],
+    "notes": "票务业务词形，非定义。 现行官方规章库第66项。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-P-06",
+    "term_zh": "联程票",
+    "reference_code": "交通运输部令2022年第37号",
+    "title": "铁路旅客运输规程",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "§11第二段",
+    "published": "2022-11-03",
+    "effective": "2023-01-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html",
+      "https://xxgk.mot.gov.cn/2020/gz/index_4.html"
+    ],
+    "notes": "票务业务词形，非定义。 现行官方规章库第66项。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-P-08",
+    "term_zh": "改签",
+    "reference_code": "交通运输部令2022年第37号",
+    "title": "铁路旅客运输规程",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "§3；§11；§30",
+    "published": "2022-11-03",
+    "effective": "2023-01-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html",
+      "https://xxgk.mot.gov.cn/2020/gz/index_4.html"
+    ],
+    "notes": "票务业务原词形，非定义。 现行官方规章库第66项。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-P-09",
+    "term_zh": "退票",
+    "reference_code": "交通运输部令2022年第37号",
+    "title": "铁路旅客运输规程",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "§3；§11；§30",
+    "published": "2022-11-03",
+    "effective": "2023-01-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html",
+      "https://xxgk.mot.gov.cn/2020/gz/index_4.html"
+    ],
+    "notes": "票务业务原词形，非定义。 现行官方规章库第66项。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-P-11",
+    "term_zh": "托运行李",
+    "reference_code": "交通运输部令2022年第37号",
+    "title": "铁路旅客运输规程",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "§3；§34–36",
+    "published": "2022-11-03",
+    "effective": "2023-01-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html",
+      "https://xxgk.mot.gov.cn/2020/gz/index_4.html"
+    ],
+    "notes": "行李业务用词，非定义。 现行官方规章库第66项。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-P-12",
+    "term_zh": "包裹运输",
+    "reference_code": "交通运输部令2022年第37号",
+    "title": "铁路旅客运输规程",
+    "kind": "regulation",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "§51",
+    "published": "2022-11-03",
+    "effective": "2023-01-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html",
+      "https://xxgk.mot.gov.cn/2020/gz/index_4.html"
+    ],
+    "notes": "包裹运输业务词形，限原文利用旅客列车的语境，非定义。 现行官方规章库第66项。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-STAT-01",
+    "term_zh": "铁路货运量",
+    "reference_code": "2024-11-27《有效降低全社会物流成本行动方案》",
+    "title": "有效降低全社会物流成本行动方案",
+    "kind": "policy",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "一、总体要求；主要目标段",
+    "published": "2024-11-27",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://www.mee.gov.cn/zcwj/zyygwj/202411/t20241128_1097450.shtml"
+    ],
+    "notes": "中办、国办印发的2024行动方案；仅政策使用原词，非统计定义；不与货物发送量、货运总发送量互认同义。所列编号为题名日期标识，原文未查得正式文号。 发布稿未标明失效状态。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-STAT-02",
+    "term_zh": "铁路营业里程",
+    "reference_code": "国铁综〔2024〕16号",
+    "title": "铁路行业统计调查制度",
+    "kind": "statistical",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "主要统计指标解释第2项",
+    "published": "2024-08-28",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf#page=32"
+    ],
+    "notes": "2024版指标词头；不等同其他统计制度或报告名目，不转录计算口径及数值。修订文书2024-08-20签发，执行日期未明确核实。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-STAT-03",
+    "term_zh": "货物发送量",
+    "reference_code": "国铁综〔2024〕16号",
+    "title": "铁路行业统计调查制度",
+    "kind": "statistical",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "主要统计指标解释第16项",
+    "published": "2024-08-28",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf#page=32"
+    ],
+    "notes": "2024版指标词头；不等同其他统计制度或报告名目，不转录计算口径及数值。修订文书2024-08-20签发，执行日期未明确核实。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-STAT-04",
+    "term_zh": "货物周转量",
+    "reference_code": "国铁综〔2024〕16号",
+    "title": "铁路行业统计调查制度",
+    "kind": "statistical",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "主要统计指标解释第17项",
+    "published": "2024-08-28",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf#page=33"
+    ],
+    "notes": "2024版指标词头；不等同其他统计制度或报告名目，不转录计算口径及数值。修订文书2024-08-20签发，执行日期未明确核实。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "CN-TRACK-01",
+    "term_zh": "轨道板",
+    "reference_code": "TB/T 3398-2015",
+    "title": "CRTS I型板式无砟轨道混凝土轨道板",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "标准题录题名",
+    "published": "2015-07-15",
+    "effective": "2016-02-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F20487BB19E05397BE0A0AB44A"
+    ],
+    "notes": "题名包含轨道板，限CRTS I型；与II/III型并行，不视为彼此替代。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-TRACK-01",
+    "term_zh": "轨道板",
+    "reference_code": "TB/T 3399-2015",
+    "title": "CRTS Ⅱ型板式无砟轨道混凝土轨道板",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "标准题录题名",
+    "published": "2015-07-15",
+    "effective": "2016-02-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F217A8BB19E05397BE0A0AB44A"
+    ],
+    "notes": "题名包含轨道板，限CRTS II型；与I/III型并行，不视为彼此替代。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-TRACK-01",
+    "term_zh": "轨道板",
+    "reference_code": "TB/T 3579-2022",
+    "title": "无砟轨道轨道板 CRTS Ⅲ型板式无砟轨道",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "标准题录题名",
+    "published": "2022-08-26",
+    "effective": "2023-03-01",
+    "repealed": null,
+    "status_at_check": "PARTIALLY_REVISED",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [
+      {
+        "announcement": "国家铁路局公告2024年第18号（技术标准2024年第8批）；第1号修改单；公告表第5项",
+        "published": "2024-08-19",
+        "effective": "2024-08-19",
+        "source_urls": [
+          "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202409/t20240911_346759.shtml",
+          "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202409/W020241012367460039654.png"
+        ]
+      }
+    ],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=F5F75F47206E8623E05397BE0A0A44D8",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687419003.pdf#page=29",
+      "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202409/t20240911_346759.shtml",
+      "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202409/W020241012367460039654.png"
+    ],
+    "notes": "题名包含轨道板，限CRTS III型；与I/II型并行，不视为彼此替代；第1号修改单已核。仅供来源检索与术语参考，非合规或安全依据；未取得标准正文重分发许可。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-VEH-01",
+    "term_zh": "电力机车",
+    "reference_code": "GB/T 25334.2-2023",
+    "title": "铁路机车车体 第2部分:电力机车",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "SAMR题名",
+    "published": "2023-09-07",
+    "effective": "2024-01-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [
+      "GB/T 25334.2-2010"
+    ],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=053404E3EE238F91E06397BE0A0A9209"
+    ],
+    "notes": "车体产品标准，非整车定义。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-VEH-01",
+    "term_zh": "电力机车",
+    "reference_code": "TB/T 3487-2017",
+    "title": "交流传动电力机车",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "SAMR题名；装备目录第733项",
+    "published": "2017-10-12",
+    "effective": "2018-05-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F2569ABB19E05397BE0A0AB44A",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687419003.pdf"
+    ],
+    "notes": "限定交流传动子型，非整类定义。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-VEH-01",
+    "term_zh": "电力机车",
+    "reference_code": "TB/T 3583-2023",
+    "title": "电力机车 直流传动电力机车",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "2023年第15号公告附件第1项；装备目录第842项",
+    "published": "2023-08-29",
+    "effective": "2024-03-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=120955315F491E21E06397BE0A0A9F9E",
+      "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202309/t20230906_343032.shtml",
+      "https://source.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202309/W020230906314842421064.png",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687419003.pdf"
+    ],
+    "notes": "原公告与SAMR详情日期一致，代替栏空，限定直流传动子型。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-VEH-02",
+    "term_zh": "动车组",
+    "reference_code": "TB/T 3453.1-2016",
+    "title": "动车组词汇 第1部分：基本词汇",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "SAMR题名",
+    "published": "2016-09-30",
+    "effective": "2017-04-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=8B1827F23267BB19E05397BE0A0AB44A"
+    ],
+    "notes": "基本词汇标准；具体词头条款未核。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  },
+  {
+    "term_id": "CN-VEH-02",
+    "term_zh": "动车组",
+    "reference_code": "TB/T 3600-2020",
+    "title": "350 km/h 高速电动车组通用技术条件",
+    "kind": "standard",
+    "relation": "TITLE_MATCH",
+    "locator": "SAMR题名；装备目录第860项",
+    "published": "2020-12-21",
+    "effective": "2021-07-01",
+    "repealed": null,
+    "status_at_check": "CURRENT",
+    "checked_at": "2026-12-28",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=C5568AA3392BD84DE05397BE0A0ABC97",
+      "https://www.nra.gov.cn/xxgk/gkml/ztjg/bzgf/bzgg/202609/P020260902598687419003.pdf"
+    ],
+    "notes": "题名限定特定高速电动车组子型；不涉及技术参数或一般动车组定义。",
+    "rights_basis": "PUBLIC_METADATA_REFERENCE_ONLY"
+  }
+]

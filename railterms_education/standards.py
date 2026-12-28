@@ -1,0 +1,294 @@
+"""Read-only offline railway terminology-to-source navigation; no standard text."""
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+from datetime import date
+import hashlib
+import json
+from pathlib import Path
+import re
+import runpy
+import sys
+import unicodedata
+from urllib.parse import urlsplit
+
+from .manifest import DATA_COMMIT, verify
+
+NOTICE = ("非官方铁路术语及来源参考。只返回固定核验快照的题录、文书词形关联与出处，"
+          "不提供、复述或解释标准正文；不作为现场操作、设计、检修、施工、合规或安全决策依据。")
+SNAPSHOT_NOTICE = ("默认状态仅为各项 checked_at 当日已核记录，不是实时有效性判断。"
+                   "指定 as_of 时只使用明确日期/状态证据；未证历史区间与超出快照日期均为 UNKNOWN。")
+RELATIONS = {"EXACT_WORD_FORM", "TITLE_MATCH", "TOPIC_RELATED", "WORD_FORM_VARIANT"}
+STATUSES = {"CURRENT", "PARTIALLY_REVISED", "UNKNOWN", "REPEALED", "NOT_YET_EFFECTIVE", "SUPERSEDED"}
+KINDS = {"standard", "regulation", "statistical", "policy"}
+RIGHTS = {"PUBLIC_METADATA_REFERENCE_ONLY", "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"}
+FIELDS = set(("term_id", "term_zh", "reference_code", "title", "kind", "relation", "locator",
+              "published", "effective", "repealed", "status_at_check", "checked_at",
+              "replaces", "amendments", "source_urls", "notes", "rights_basis"))
+AMENDMENT_FIELDS = {"announcement", "published", "effective", "source_urls"}
+AMENDMENT_EVENT_FIELDS = {"announcement", "date", "url"}
+HOSTS = {"std.samr.gov.cn", "openstd.samr.gov.cn", "source.nra.gov.cn", "www.nra.gov.cn",
+         "xxgk.mot.gov.cn", "www.mee.gov.cn", "jtw.beijing.gov.cn", "snamr.shaanxi.gov.cn",
+         "www.beijing.gov.cn", "www.mohurd.gov.cn", "www.yuxi.gov.cn", "zwfw.nra.gov.cn"}
+ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}", re.ASCII)
+# Pinned after all reviewed metadata batches are present; no arbitrary input path.
+DATA_SHA256 = "e6e20f0c3f046f519b870d35d3d53d0f6f29a04b7591e661a9f743ffa65d5b75"
+RESOURCE = "standard_references.json"
+
+
+def _pairs(pairs):
+    obj = {}
+    for k, v in pairs:
+        if k in obj:
+            raise ValueError("duplicate JSON field")
+        obj[k] = v
+    return obj
+
+
+def _plain(value, limit, field):
+    if not isinstance(value, str) or not value or value != value.strip() or len(value) > limit:
+        raise ValueError(f"invalid {field}")
+    if any(unicodedata.category(c).startswith("C") for c in value):
+        raise ValueError(f"invalid control character in {field}")
+    return value
+
+
+def _day(value, field, *, nullable=False):
+    if nullable and value is None:
+        return None
+    if not isinstance(value, str) or not ISO_DATE.fullmatch(value):
+        raise ValueError(f"invalid {field}; use YYYY-MM-DD")
+    try:
+        return date.fromisoformat(value)
+    except ValueError as exc:
+        raise ValueError(f"invalid {field}; use valid Gregorian date") from exc
+
+
+def _enum(value, allowed, field):
+    if not isinstance(value, str) or value not in allowed:
+        raise ValueError(f"invalid {field}")
+
+
+def _urls(values):
+    if not isinstance(values, list) or not values or len(values) > 12:
+        raise ValueError("invalid source_urls")
+    for v in values:
+        _plain(v, 1200, "source URL")
+        parsed = urlsplit(v)
+        if (parsed.scheme != "https" or parsed.hostname not in HOSTS or parsed.netloc != parsed.hostname
+                or not parsed.path.startswith("/") or any(c.isspace() for c in v)):
+            raise ValueError("source URL must be an approved official HTTPS page")
+    if len(values) != len(set(values)):
+        raise ValueError("duplicate source URL")
+
+
+def _dates(row):
+    dates = {key: _day(row[key], key, nullable=True) for key in ("published", "effective", "repealed") if key in row}
+    vals = [x for x in dates.values() if x is not None]
+    if vals != sorted(vals):
+        raise ValueError("inconsistent date sequence")
+    return dates
+
+
+def _card_index(cards):
+    by_id = {}
+    by_name = defaultdict(list)
+    for card in cards:
+        cid = _plain(card["card_id"], 100, "card ID")
+        name = _plain(card["zh_display"], 180, "Chinese display")
+        if cid in by_id:
+            raise ValueError("duplicate card ID")
+        by_id[cid] = name
+        by_name[name].append(cid)
+    return by_id, by_name
+
+
+def validate_records(records, by_id):
+    if not isinstance(records, list) or not records:
+        raise ValueError("nonempty association list required")
+    seen = set()
+    for row in records:
+        if not isinstance(row, dict) or set(row) != FIELDS:
+            raise ValueError("unexpected or missing association field")
+        tid = _plain(row["term_id"], 100, "term_id")
+        zh = _plain(row["term_zh"], 180, "term_zh")
+        if by_id.get(tid) != zh:
+            raise ValueError("term ID / display mismatch")
+        code = _plain(row["reference_code"], 120, "reference_code")
+        _plain(row["title"], 200, "title")
+        _plain(row["notes"], 800, "notes")
+        _enum(row["kind"], KINDS, "kind")
+        _enum(row["relation"], RELATIONS, "relation")
+        _enum(row["status_at_check"], STATUSES, "status_at_check")
+        _enum(row["rights_basis"], RIGHTS, "rights_basis")
+        if row["kind"] == "standard" and row["rights_basis"] != "PUBLIC_METADATA_REFERENCE_ONLY":
+            raise ValueError("standard relation must not assert text redistribution rights")
+        if row["locator"] is not None:
+            _plain(row["locator"], 160, "locator")
+        if row["relation"] == "TOPIC_RELATED" and row["locator"] is not None:
+            raise ValueError("topic-only association has no verified term locator")
+        key = (tid, code)
+        if key in seen:
+            raise ValueError("duplicate term/reference version")
+        seen.add(key)
+        checked = _day(row["checked_at"], "checked_at")
+        dates = _dates(row)
+        published, effective, repealed = (dates.get(k) for k in ("published", "effective", "repealed"))
+        if published is not None and published > checked:
+            raise ValueError("published date after check")
+        st = row["status_at_check"]
+        if st in {"CURRENT", "PARTIALLY_REVISED"} and ((effective is not None and effective > checked)
+                                                          or (repealed is not None and repealed <= checked)):
+            raise ValueError("snapshot status conflicts with known dates")
+        if st in {"REPEALED", "SUPERSEDED"} and repealed is not None and repealed > checked:
+            raise ValueError("snapshot repeal status conflicts with date")
+        if st == "NOT_YET_EFFECTIVE" and effective is not None and effective <= checked:
+            raise ValueError("snapshot future-effect status conflicts with date")
+        _urls(row["source_urls"])
+        replaces = row["replaces"]
+        if not isinstance(replaces, list) or len(replaces) > 100:
+            raise ValueError("invalid replaces")
+        for x in replaces:
+            _plain(x, 120, "replaced reference")
+        if len(replaces) != len(set(replaces)) or code in replaces:
+            raise ValueError("duplicate/self-replaced code")
+        amendments = row["amendments"]
+        if not isinstance(amendments, list) or len(amendments) > 30:
+            raise ValueError("invalid amendments")
+        am_seen = set()
+        for am in amendments:
+            if not isinstance(am, dict) or set(am) not in (AMENDMENT_FIELDS, AMENDMENT_EVENT_FIELDS):
+                raise ValueError("unexpected or missing amendment field")
+            name = _plain(am["announcement"], 600, "amendment announcement")
+            if name in am_seen:
+                raise ValueError("duplicate amendment")
+            am_seen.add(name)
+            if set(am) == AMENDMENT_EVENT_FIELDS:
+                # The source supplies an event date, not a verified publication/effective date.
+                _day(am["date"], "amendment event date", nullable=True)
+                _urls([am["url"]])
+            else:
+                am_dates = _dates(am)
+                if am_dates.get("published") is not None and am_dates["published"] > checked:
+                    raise ValueError("amendment published date after check")
+                _urls(am["source_urls"])
+    return records
+
+
+def _status(row, as_of):
+    checked = _day(row["checked_at"], "checked_at")
+    if as_of is None:
+        return row["status_at_check"], False, "SNAPSHOT_ONLY"
+    if as_of > checked:
+        return "UNKNOWN", True, "AFTER_CHECK_DATE"
+    if as_of == checked:
+        return row["status_at_check"], False, "CHECK_DATE_SNAPSHOT"
+    dates = _dates(row)
+    # Only actual dated repeal evidence is used to infer a prior status.
+    if (dates.get("repealed") is not None and as_of >= dates["repealed"]
+            and row["status_at_check"] in {"REPEALED", "SUPERSEDED"}):
+        return row["status_at_check"], False, "DATED_REPEAL"
+    if (dates.get("effective") is not None and dates.get("published") is not None
+            and dates["published"] <= as_of < dates["effective"]):
+        return "NOT_YET_EFFECTIVE", False, "DATED_FUTURE_EFFECT"
+    # A dated start alone does not prove uninterrupted validity historically.
+    return "UNKNOWN", False, "HISTORICAL_INTERVAL_NOT_VERIFIED"
+
+
+class AssociationIndex:
+    def __init__(self, cards, records):
+        self.by_id, self.by_name = _card_index(cards)
+        self.records = defaultdict(list)
+        for r in validate_records(records, self.by_id):
+            self.records[r["term_id"]].append(r)
+
+    def lookup(self, query: str, as_of: str | None = None) -> dict:
+        response = {"status": "INVALID_QUERY", "query": query, "as_of": as_of, "term_data_commit": DATA_COMMIT, "association_sha256": DATA_SHA256,
+                    "term_id": None, "term_zh": None, "items": [], "notice": NOTICE,
+                    "snapshot_notice": SNAPSHOT_NOTICE}
+        try:
+            if not isinstance(query, str):
+                raise ValueError("query must be text")
+            # Reject controls regardless of surrounding whitespace; only trim ordinary spaces.
+            if any(unicodedata.category(c).startswith("C") for c in query):
+                raise ValueError("query contains control character")
+            term = _plain(query.strip(), 180, "query")
+            when = _day(as_of, "as_of", nullable=True)
+        except ValueError as exc:
+            response["reason"] = str(exc)
+            return response
+        ids = set(self.by_name.get(term, ()))
+        if term in self.by_id:
+            ids.add(term)
+        if len(ids) > 1:
+            response.update(status="AMBIGUOUS", candidate_ids=sorted(ids))
+            return response
+        if not ids:
+            response["status"] = "NOT_FOUND"
+            return response
+        cid = ids.pop()
+        response.update(term_id=cid, term_zh=self.by_id[cid])
+        if not self.records.get(cid):
+            response["status"] = "NO_REFERENCES"
+            return response
+        for row in self.records[cid]:
+            status, stale, basis = _status(row, when)
+            # Copy all already-reviewed records; no standard body or inferred procedure.
+            item = json.loads(json.dumps(row, ensure_ascii=False))
+            item.update(status_as_of=status, status_basis=basis, stale=stale)
+            response["items"].append(item)
+        response["status"] = "STANDARD_REFERENCES"
+        return response
+
+
+def _load_index() -> AssociationIndex:
+    here = Path(__file__).resolve().parent
+    payload = here / "payload"
+    verify(payload)
+    # Load the existing read-only card parser without changing it or legacy tools.
+    cards = runpy.run_path(str(payload / "card_demo.py"))["load_cards"]()
+    resource = here / RESOURCE
+    if resource.is_symlink() or not resource.is_file():
+        raise ValueError("standard reference resource missing or non-regular")
+    raw = resource.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != DATA_SHA256:
+        raise ValueError("standard reference resource checksum mismatch")
+    return AssociationIndex(cards, json.loads(raw, object_pairs_hook=_pairs))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=NOTICE)
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--lookup", metavar="TERM_ID_OR_CHINESE")
+    modes.add_argument("--stdio", action="store_true")
+    parser.add_argument("--as-of", metavar="YYYY-MM-DD")
+    args = parser.parse_args()
+    if args.stdio and args.as_of is not None:
+        parser.error("--as-of is a per-query parameter; omit on stdio startup")
+    try:
+        index = _load_index()
+    except (OSError, ValueError) as exc:
+        print(f"Standard reference resources rejected: {exc}", file=sys.stderr)
+        raise SystemExit(2)
+    if args.lookup is not None:
+        result = index.lookup(args.lookup, args.as_of)
+        print(json.dumps(result, ensure_ascii=False))
+        if result["status"] == "INVALID_QUERY":
+            raise SystemExit(2)
+    else:
+        from mcp.server.fastmcp import FastMCP
+        from mcp.types import ToolAnnotations
+        server = FastMCP("RailTerms Standard References", log_level="WARNING")
+
+        @server.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,
+                                                idempotentHint=True, openWorldHint=False))
+        def lookup_standard_references(query: str, as_of: str | None = None) -> dict:
+            """按唯一术语卡ID或完整中文词名查询已核标准题录、文书词形关联、版本及来源快照。as_of可选YYYY-MM-DD；不联网、不提供标准正文或现场/安全判断。"""
+            return index.lookup(query, as_of)
+
+        server.run(transport="stdio")
+
+
+if __name__ == "__main__":
+    main()

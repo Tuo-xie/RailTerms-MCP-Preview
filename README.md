@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/status-zh.svg" alt="0.1.2 · 267 条术语 · Python 3.11+ · MCP stdio · Apache-2.0 软件 · CC BY 4.0 原创释义" width="900">
+  <img src="assets/status-zh.svg" alt="0.1.3 · 267 条术语 · Python 3.11+ · MCP stdio · Apache-2.0 软件 · CC BY 4.0 原创释义" width="900">
 </p>
 
 <h1 align="center">RailTerms-MCP</h1>
@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="#快速上手">快速上手</a> ·
-  <a href="releases/0.1.2/">安装包下载</a> ·
+  <a href="releases/0.1.3/">安装包下载</a> ·
   <a href="#mcp-接入">MCP 接入</a> ·
   <a href="#数据与许可">数据与许可</a> ·
   <a href="README.en.md">English</a>
@@ -28,13 +28,14 @@ RailTerms-MCP 将铁路术语的中文词形、已核实的英文来源词形、
 | 字面候选检索 | 查找相关词形，区分铁路语境及部分地区范围 |
 | 可追溯出处 | 保留原始文献或文书、定位、来源许可与适用范围 |
 | 本地离线查询 | 安装依赖完成后，查询不需要联网 |
-| 客户端接入 | 两个独立的 MCP stdio 服务，可按需配置 |
+| 标准与文书关联 | 92 条已核出处关联，覆盖48张术语卡；分离版本与核验日期 |
+| 客户端接入 | 三个独立的 MCP stdio 服务，可按需配置 |
 
-参考版 **0.1.2** 内置 **267 条**术语资料；未核实的英文词形保留为空，不用猜测补全。
+参考版 **0.1.3** 内置 **267 条**术语资料；未核实的英文词形保留为空，不用猜测补全。
 
 ## 快速上手
 
-**选择最新可安装版本：[0.1.2 下载与安装教程](releases/0.1.2/)**
+**选择最新可安装版本：[0.1.3 下载与安装教程](releases/0.1.3/)**
 
 1. 准备 Python 3.11 或更高版本。
 2. 下载 wheel 文件与 SHA256SUMS，核对校验值。
@@ -44,11 +45,11 @@ Linux 示例（进入下载目录后）：
 
 ```bash
 python3 -m venv .venv-railterms
-.venv-railterms/bin/python -m pip install ./railterms_mcp_reference-0.1.2-py3-none-any.whl
+.venv-railterms/bin/python -m pip install ./railterms_mcp_reference-0.1.3-py3-none-any.whl
 .venv-railterms/bin/railterms-lookup --lookup "站厅"
 ```
 
-[Windows PowerShell 安装教程](releases/0.1.2/) · [源码构建与完整配置说明](docs/INSTALL.md)
+[Windows PowerShell 安装教程](releases/0.1.3/) · [源码构建与完整配置说明](docs/INSTALL.md)
 
 > 发布归档已在 Linux / Python 3.12 实际安装并通过查询验证；Windows、macOS 和各图形客户端尚未完成实机验证。首次安装需可用的 MCP SDK 依赖源；并未在 PyPI 注册该发行包名称。
 
@@ -56,12 +57,13 @@ python3 -m venv .venv-railterms
 
 ![从客户端输入到候选和精确词卡的检索流程](assets/lookup-flow-zh.svg)
 
-服务提供两个兼容接口：
+服务提供三个只读接口，原有两个接口保持兼容：
 
 | MCP 工具 | 用途 |
 | --- | --- |
 | `find_education_candidates` | 返回可匹配的字面候选及出处 |
 | `lookup_education_card` | 取得精确术语卡片、原文出处及使用范围 |
+| `lookup_standard_references` | 按卡 ID 或完整中文名称查标准/文书题录、版本及核验日期 |
 
 安装后将以下示例中的路径替换为虚拟环境中命令的实际绝对路径：
 
@@ -75,12 +77,16 @@ python3 -m venv .venv-railterms
     "railterms-candidates": {
       "command": "/absolute/venv/bin/railterms-candidates",
       "args": ["--stdio"]
+    },
+    "railterms-standards": {
+      "command": "/absolute/venv/bin/railterms-standards",
+      "args": ["--stdio"]
     }
   }
 }
 ```
 
-历史命令与工具名称保留以兼容现有配置。详见[完整接入教程](docs/INSTALL.md)。
+标准关联只提供官方题录及已核短词形事实，不提供标准正文，也不作现行有效性判断。示例：`railterms-standards --lookup 轨枕`。见[标准关联说明](docs/STANDARD-REFERENCES.md)。历史命令与工具名称保留以兼容现有配置。详见[完整接入教程](docs/INSTALL.md)。
 
 ## 数据与许可
 

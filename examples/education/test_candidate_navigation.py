@@ -97,7 +97,7 @@ class CandidateTests(unittest.TestCase):
         self.check("", "NOT_FOUND")
         self.check("铁"*1001,"INVALID_QUERY")
     def test_exact_is_unchanged(self):
-        self.assertEqual(len(self.cards),224)
+        self.assertEqual(len(self.cards),243)
         self.assertEqual(card_demo.lookup_cards(self.cards,"轨道电路")["status"],"EDUCATION_CARD")
         self.assertEqual(card_demo.lookup_cards(self.cards,"我想了解轨道电路")["status"],"NOT_FOUND")
     def test_actual_cli(self):
@@ -245,7 +245,7 @@ class CandidateTests(unittest.TestCase):
             self.check(q,"NOT_FOUND",context=True)
 
     def test_info_source_forms_and_scope(self):
-        new=self.cards[214:]
+        new=self.cards[214:224]
         self.assertEqual(len(new),10)
         for card in new:
             with self.subTest(card=card["card_id"]):
@@ -264,6 +264,27 @@ class CandidateTests(unittest.TestCase):
         self.check("铁路术语：地铁服务质量","LEXICAL_CANDIDATE",["10.12677/ojtt.2023.122014#term-service-quality"])
         self.check("铁路术语：通信系统和广播系统","NOT_FOUND")
 
+    def test_vehicle_stat_track_sources_and_scope(self):
+        new=self.cards[224:]
+        self.assertEqual(len(new),19)
+        for card in new:
+            with self.subTest(card=card["card_id"]):
+                bare=card["zh_display"].removesuffix("（中文教学限定）")
+                for query in [bare]+([card["en_original"]] if card["en_original"] else []):
+                    r=self.check(query,"LEXICAL_CANDIDATE",[card["card_id"]],True)
+                    self.assertEqual(r["items"][0]["en_verification_status"],card["en_verification_status"])
+                    self.assertNotIn("explanation",r["items"][0])
+                self.check("英国铁路术语："+bare,"CLARIFY")
+                self.check("欧盟铁路术语："+bare,"CLARIFY")
+        for q in ("动车","拖车","EMU","motor car","trailer","UNVERIFIED_OFFICIAL_ENGLISH","UNVERIFIED_RESEARCH_ENGLISH","10.12677/ojtt.2023.123023"):
+            self.check(q,"NOT_FOUND",context=True)
+        self.check("公路汽车拖车","CLARIFY",context=True)
+        self.check("如何维修轨道板","CLARIFY",context=True)
+        self.check("铁路术语：动车组拖车","LEXICAL_CANDIDATE",["CN-VEH-04"])
+        self.check("铁路术语：动力集中型内燃动车组","LEXICAL_CANDIDATE",["CN-VEH-08"])
+        self.check("铁路术语：货运总周转量","LEXICAL_CANDIDATE",["CN-STAT-05"])
+        self.check("铁路术语：铁路货运量","LEXICAL_CANDIDATE",["CN-STAT-01"])
+
     def test_fixed_loader_and_new_source_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             target=Path(tmp); source=Path(__file__).resolve().parent
@@ -277,7 +298,7 @@ class CandidateTests(unittest.TestCase):
                 self.assertEqual(run.returncode,2)
                 result=json.loads(run.stdout)
                 self.assertEqual(result["status"],"DATA_ERROR");self.assertEqual(result["items"],[])
-            newest=target/"KNOWLEDGE-CARDS-13-CN-INFO.md"
+            newest=target/"KNOWLEDGE-CARDS-14-CN-VEH-STAT.md"
             newest.unlink();rejected()
             shutil.copyfile(source/newest.name,newest)
             with newest.open("a",encoding="utf-8") as f:f.write("\nmodified\n")
@@ -286,9 +307,9 @@ class CandidateTests(unittest.TestCase):
             with (target/"card_demo.py").open("a",encoding="utf-8") as f:f.write("\n# modified\n")
             rejected()
 
-    def test_new_224_scope_count(self):
-        self.assertEqual(len(self.cards),224)
-        self.assertEqual(len({c["card_id"] for c in self.cards}),224)
+    def test_new_243_scope_count(self):
+        self.assertEqual(len(self.cards),243)
+        self.assertEqual(len({c["card_id"] for c in self.cards}),243)
 
     def test_actual_stdio_sdk(self):
         from mcp import ClientSession,StdioServerParameters
@@ -326,7 +347,7 @@ class CandidateTests(unittest.TestCase):
                             data=hit.structuredContent or json.loads(hit.content[0].text)
                             if "result" in data:data=data["result"]
                             self.assertEqual(data["status"],"LEXICAL_CANDIDATE")
-                            self.assertEqual(data["data_commit"],"d64835d86be9e5a87070d2a1664f35773bdfec73")
+                            self.assertEqual(data["data_commit"],"42e6b02b414c5492fe831bb3483bcad79c3ff0b3")
                             self.assertEqual([i["card_id"] for i in data["items"]],[card["card_id"]])
                             self.assertNotIn("explanation",data["items"][0])
                         noeu=await session.call_tool("find_education_candidates",{"query":card["en_original"],"rail_context":True})
@@ -342,7 +363,7 @@ class CandidateTests(unittest.TestCase):
                             data=hit.structuredContent or json.loads(hit.content[0].text)
                             if "result" in data:data=data["result"]
                             self.assertEqual(data["status"],"LEXICAL_CANDIDATE")
-                            self.assertEqual(data["data_commit"],"d64835d86be9e5a87070d2a1664f35773bdfec73")
+                            self.assertEqual(data["data_commit"],"42e6b02b414c5492fe831bb3483bcad79c3ff0b3")
                             self.assertEqual([i["card_id"] for i in data["items"]],[card["card_id"]])
                             self.assertEqual(data["items"][0]["source_region"],"CN")
                             self.assertNotIn("explanation",data["items"][0])

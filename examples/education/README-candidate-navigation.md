@@ -1,10 +1,10 @@
-# 可选铁路教育知识卡字面候选导航（224卡）
+# 可选铁路教育知识卡字面候选导航（243卡）
 
-本示例是独立的候选导航，不是生产 MCP 的默认工具，也不是原精确教育知识卡服务的替代品。固定十三份公开数据源 commit d64835d86be9e5a87070d2a1664f35773bdfec73；随本次原子更新的 `card_demo.py` 另有固定SHA256（候选启动时校验），加载时验证十三份源文件，要求224张唯一教育卡。data_commit表示固定源数据基线，不是新loader的提交。
+本示例是独立的候选导航，不是生产 MCP 的默认工具，也不是原精确教育知识卡服务的替代品。本组以已发布224条0.1.0版本 commit 42e6b02b414c5492fe831bb3483bcad79c3ff0b3 为基线，追加第十四组固定数据源；随本次原子更新的 `card_demo.py` 另有固定SHA256（候选启动时校验），加载时验证十四份源文件，要求243张唯一教育卡。data_commit表示既有224条发布基线，新增第十四组及加载器以固定SHA256校验，不是新loader的提交。
 
 ## 使用
 
-与现有 card_demo.py 及十三份知识卡文档同目录保存 candidate_navigation.py。CLI 无额外依赖，Python 3.11+；MCP 方式要求已有兼容 MCP SDK，开发验证使用 Python 3.12.16、MCP 1.29.0。不要据此改变生产安装包或默认五工具。
+与现有 card_demo.py 及十四份知识卡文档同目录保存 candidate_navigation.py。CLI 无额外依赖，Python 3.11+；MCP 方式要求已有兼容 MCP SDK，开发验证使用 Python 3.12.16、MCP 1.29.0。不要据此改变生产安装包或默认五工具。
 
 ```shell
 cd examples/education
@@ -14,7 +14,7 @@ python -B candidate_navigation.py --find "欧盟铁路术语：journey"
 python -B candidate_navigation.py --stdio
 ```
 
-可选独立 stdio 服务只注册 `find_education_candidates(query: str, rail_context: bool=False)`，只读。rail_context 仅当调用者真实了解用户的问题在铁路教育语境时设 true，不能因希望获得结果而强制设 true。普通原词查询仍走独立 `python card_demo.py --lookup QUERY` 或原 exact stdio `lookup_education_card`。通过词头或卡片ID直接使用 exact 可查询全部224卡，不改变其规则。
+可选独立 stdio 服务只注册 `find_education_candidates(query: str, rail_context: bool=False)`，只读。rail_context 仅当调用者真实了解用户的问题在铁路教育语境时设 true，不能因希望获得结果而强制设 true。普通原词查询仍走独立 `python card_demo.py --lookup QUERY` 或原 exact stdio `lookup_education_card`。通过词头或卡片ID直接使用 exact 可查询全部243卡，不改变其规则。
 
 ## 关联词形与范围
 
@@ -35,3 +35,5 @@ python -B candidate_navigation.py --stdio
 历史214卡版本扩展14个中国原刊研究词形；10个原刊英文可导航，4个英文未核仍空，不索引状态或来源 DOI，旧来源 DOI 查询保持不变。双块式无砟轨道在同一字面跨度不重复返回无砟轨道总类，分别出现则分别列候选。车轴/Axle原未收录，现在是已核原刊研究词形。实际为自造开发与真实SDK回归，未做该版本新独立盲测。
 
 224卡新增4研究与6正式文书卡，保留各自权利、版本与旁证；原刊泛称中文通信系统、传输系统、广播系统只定位不检索，不误并既有无线通信系统或地铁服务质量。原刊较广英文必须明确铁路教育语境才导航。空英文/状态/旁证URL/DOI不作为别名；无现行法律、技术或服务判断。该版本仅自造开发回归及真实SDK，未做新独立盲测。
+
+243卡源码增加19张车辆、运输统计与轨道词形，9张CC BY4.0原刊（8个同源研究英文、1个未核空值），10张正式文书（全部英文未核）；只用字面原词和明确教学显示名，泛称动车、拖车只定位不作独立别名，原刊英文不推断单复数。仍按最大完整词形、铁路教育语境及地区界限处理候选。与固定224条安装归档分开，仅开发回归和真实SDK验收，不主张独立盲测或发布新安装包。

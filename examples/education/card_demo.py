@@ -33,6 +33,8 @@ TWELFTH_FILENAME = "KNOWLEDGE-CARDS-12-CN-CORE.md"
 TWELFTH_DIGEST = "2363706d11c2180964caa3fe8cc4c8a5142375b1278ab7360b3e5556e9272d9e"
 THIRTEENTH_FILENAME = "KNOWLEDGE-CARDS-13-CN-INFO.md"
 THIRTEENTH_DIGEST = "68e8c6a38d3be1c0ff6c546b0e9bc963b3716c0dfff39e835743d28ebadad4d4"
+FOURTEENTH_FILENAME = "KNOWLEDGE-CARDS-14-CN-VEH-STAT.md"
+FOURTEENTH_DIGEST = "bcad2e7a00f78e625efecaf8f3795fa4ae2ee3b7af82681d283348e8f1927750"
 CN_LEGAL_LABEL = "PRC Copyright Law Article 5(1) official legal-document exclusion"
 CN_LEGAL_URL = "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
 EU_REUSE_LABEL = "EUR-Lex legal-document reuse"
@@ -596,6 +598,74 @@ def _cn_info_cards(section: str) -> list[dict[str, Any]]:
     return cards
 
 
+def _cn_vehicle_stat_cards(section: str) -> list[dict[str, Any]]:
+    research, legal = section.split("## 二、中国大陆正式法律文书中文词形", 1)
+    research_table, research_credit = research.split("### 原刊、署名与许可", 1)
+    legal_table, legal_credit = legal.split("### 正式法律文书出处与独立权利说明", 1)
+    legal_credit = legal_credit.split("## 识读范围", 1)[0].strip()
+    research_lines = [line for line in research_credit.splitlines() if line.startswith("- ")]
+    by_doi = {re.search(r"https://doi.org/([^\s)]+)", line).group(1): line for line in research_lines}
+    research_common = "\n\n".join(part.strip() for part in research_credit.split("\n\n")
+                                  if part.strip() and not part.strip().startswith("- "))
+    legal_lines = [line for line in legal_credit.splitlines() if line.startswith("- ")]
+    legal_common = next(line for line in legal_credit.splitlines() if line.startswith("根据最高人民法院"))
+    if len(research_lines) != 8 or len(by_doi) != 8 or len(legal_lines) != 3:
+        raise ValueError("第十四组原刊或正式文书归属错误")
+    primary = {link["url"]: line for line in legal_lines for link in _links(line)}
+    pdf = "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/202204/P020220405516454631333.pdf"
+    research_ids = {f"CN-VEH-{i:02}" for i in range(1, 6)} | {"CN-STAT-01", "CN-STAT-02", "CN-TRACK-01", "CN-TRACK-02"}
+    legal_ids = {f"CN-VEH-{i:02}" for i in range(6, 10)} | {f"CN-STAT-{i:02}" for i in range(3, 9)}
+    legal_locator = {
+        "CN-VEH-06": "https://xxgk.mot.gov.cn/2020/gz/202112/t20211223_3632653.html",
+        **{f"CN-VEH-{i:02}": "https://xxgk.mot.gov.cn/2020/gz/202408/t20240821_4150792.html" for i in range(7, 10)},
+        **{f"CN-STAT-{i:02}": pdf + f"#page={page}" for i, page in ((3,20),(4,21),(5,21),(6,11),(7,21),(8,30))},
+    }
+    cards = []
+    for cid, zh, en, explanation, distinction, source in _rows(research_table, 9, 6):
+        doi = re.search(r"https://doi.org/([^\s)]+)", source).group(1)
+        if cid not in research_ids or doi not in by_doi or (en == "—") != (cid == "CN-VEH-03"):
+            raise ValueError("第十四组研究词形或来源错误")
+        research_ids.remove(cid)
+        credit = by_doi[doi] + "\n\n" + research_common
+        scope = "中国原刊铁路及城轨车辆、铁路运输统计或轨道基础研究语境；仅一般教育，非审定术语、官方译名、工程、运行安全或统计合规依据"
+        basis = "原刊实际中文词形；" + ("中文教学限定，泛称原词仅定位" if "中文教学限定" in zh else "原刊中文词形")
+        card = _card(cid, zh, "" if en == "—" else en, explanation, distinction, scope, basis,
+                     "CC-BY-4.0", credit, source + "\n" + credit)
+        card["source_region"] = "CN"
+        card["source_locator"] = source
+        card["source_publication_doi"] = doi
+        card["zh_source_word_forms"] = re.search(r"原刊中文词形：([^。]+)", distinction).group(1)
+        card["en_verification_status"] = "UNVERIFIED_RESEARCH_ENGLISH" if en == "—" else "SOURCE_RESEARCH_WORD_FORM"
+        cards.append(card)
+    for cid, zh, en, explanation, distinction, source in _rows(legal_table, 10, 6):
+        links = _links(source)
+        if cid not in legal_ids or en != "—" or not links or links[0]["url"] != legal_locator[cid]:
+            raise ValueError("第十四组正式文书词形或定位错误")
+        legal_ids.remove(cid)
+        side = links[1:]
+        if side and (cid != "CN-VEH-06" or [link["url"] for link in side] != [pdf + "#page=30"]):
+            raise ValueError("第十四组旁证归属错误")
+        credit = primary[links[0]["url"].split("#page=")[0]]
+        if side:
+            credit += "\n\n" + primary[pdf]
+        credit += "\n\n" + legal_common
+        card = _card(cid, zh, "", explanation, distinction,
+                     "中国大陆正式法律文书原公布版本语境；仅一般教育，非审定术语、现行法律意见、资格、统计合规或操作依据",
+                     "正式文书实际中文词形；独立教育简释，不声称法条定义", CN_LEGAL_LABEL,
+                     credit, source + "\n" + credit)
+        card["source_region"] = "CN"
+        card["source_locator"] = source
+        card["en_verification_status"] = "UNVERIFIED_OFFICIAL_ENGLISH"
+        card["concept_evidence"] = "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+        if side:
+            card["source_context_links"] = side
+            card["source_context_notice"] = "国铁综〔2019〕4号同词旁证，不判断现行效力、义务或责任。"
+        cards.append(card)
+    if research_ids or legal_ids:
+        raise ValueError("第十四组卡编号缺失")
+    return cards
+
+
 def load_cards() -> list[dict[str, Any]]:
     _, general, research, statistics = _read_fixed(FILENAME, DIGEST)
     _, travel, rail, second_research = _read_fixed(SECOND_FILENAME, SECOND_DIGEST)
@@ -652,7 +722,9 @@ def load_cards() -> list[dict[str, Any]]:
     cards += _cn_core_cards(twelfth)
     thirteenth, = _read_fixed(THIRTEENTH_FILENAME, THIRTEENTH_DIGEST, sections=0)
     cards += _cn_info_cards(thirteenth)
-    if len(cards) != 224 or len({c["card_id"] for c in cards}) != 224:
+    fourteenth, = _read_fixed(FOURTEENTH_FILENAME, FOURTEENTH_DIGEST, sections=0)
+    cards += _cn_vehicle_stat_cards(fourteenth)
+    if len(cards) != 243 or len({c["card_id"] for c in cards}) != 243:
         raise ValueError("教育知识卡数量或编号错误")
     return cards
 
@@ -674,7 +746,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询224张铁路入门知识卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询243张铁路入门知识卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")

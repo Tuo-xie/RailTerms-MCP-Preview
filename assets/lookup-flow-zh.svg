@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 225" role="img" aria-labelledby="t d">
+<title id="t">RailTerms 术语检索流程</title><desc id="d">客户端输入查询，字面候选匹配，精确查询后返回知识卡、出处与范围。</desc>
+<rect width="1040" height="225" rx="18" fill="#102538"/>
+<text x="32" y="35" font-family="system-ui, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2" fill="#8bdad0">术语检索流程</text>
+<g font-family="system-ui, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, Arial, sans-serif">
+ <g transform="translate(32 62)"><rect width="215" height="117" rx="12" fill="#1c364a" stroke="#416275"/><text x="14" y="27" font-size="13" fill="#73e2c9">01 · 输入</text><text x="14" y="61" font-size="22" font-weight="650" fill="#edf5fa">MCP 客户端</text><text x="14" y="88" font-size="13" fill="#bdd1da">中文或已核实英文词形</text></g>
+ <g transform="translate(286 62)"><rect width="215" height="117" rx="12" fill="#1c364a" stroke="#416275"/><text x="14" y="27" font-size="13" fill="#73e2c9">02 · 查找</text><text x="14" y="61" font-size="22" font-weight="650" fill="#edf5fa">候选术语</text><text x="14" y="88" font-size="13" fill="#bdd1da">字面词形匹配</text></g>
+ <g transform="translate(540 62)"><rect width="215" height="117" rx="12" fill="#1c364a" stroke="#416275"/><text x="14" y="27" font-size="13" fill="#73e2c9">03 · 查询</text><text x="14" y="61" font-size="22" font-weight="650" fill="#edf5fa">精确词卡</text><text x="14" y="88" font-size="13" fill="#bdd1da">术语或唯一编号</text></g>
+ <g transform="translate(794 62)"><rect width="215" height="117" rx="12" fill="#153e46" stroke="#51c9b5"/><text x="14" y="27" font-size="13" fill="#73e2c9">04 · 返回</text><text x="14" y="61" font-size="22" font-weight="650" fill="#edf5fa">返回参考资料</text><text x="14" y="88" font-size="13" fill="#c6e2df">出处 · 范围 · 许可</text></g>
+</g>
+<g stroke="#68cbb9" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M254 120H278M270 113L278 120L270 127M508 120H532M524 113L532 120L524 127M762 120H786M778 113L786 120L778 127"/></g>
+<text x="32" y="205" font-family="system-ui, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, Arial, sans-serif" font-size="12" fill="#a9c5d0">本地 · 只读 · 出处可追溯 · 不作现场或安全决策依据</text>
+</svg>

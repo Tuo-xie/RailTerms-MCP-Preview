@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/railterms-banner.svg" alt="RailTerms-MCP · 铁路专业术语参考工具" width="100%">
+  <img src="assets/railterms-banner-zh.svg" alt="RailTerms-MCP · 铁路专业术语参考工具" width="100%">
 </p>
 
 <p align="center">
-  <img src="assets/status.svg" alt="0.1.0 · 224 条术语 · Python 3.11+ · MCP stdio · Apache-2.0 软件 · CC BY 4.0 原创释义" width="900">
+  <img src="assets/status-zh.svg" alt="0.1.0 · 224 条术语 · Python 3.11+ · MCP stdio · Apache-2.0 软件 · CC BY 4.0 原创释义" width="900">
 </p>
 
 <h1 align="center">RailTerms-MCP</h1>
@@ -54,7 +54,7 @@ python3 -m venv .venv-railterms
 
 ## MCP 接入
 
-![从客户端输入到候选和精确词卡的检索流程](assets/lookup-flow.svg)
+![从客户端输入到候选和精确词卡的检索流程](assets/lookup-flow-zh.svg)
 
 服务提供两个兼容接口：
 

@@ -738,6 +738,66 @@ def _cn_infra_bridge_logistics_cards(section: str) -> list[dict[str, Any]]:
     return cards
 
 
+
+EXTENDED_FILENAME = "KNOWLEDGE-CARDS-16-EXTENDED.json"
+EXTENDED_DIGEST = "ace765fb05b2ed99a6291c14572505dd06c50f3f14822e51978e3d6b3fa59543"
+
+
+def _unique_json_pairs(pairs):
+    obj = {}
+    for k, v in pairs:
+        if k in obj:
+            raise ValueError("新增词卡JSON字段重复")
+        obj[k] = v
+    return obj
+
+
+def _extended_cards() -> list[dict[str, Any]]:
+    """Strict fixed new records; existing 267 parser and objects remain intact."""
+    path = Path(__file__).with_name(EXTENDED_FILENAME)
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"新增词卡资源缺失或非法文件: {EXTENDED_FILENAME}")
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != EXTENDED_DIGEST:
+        raise ValueError(f"新增词卡资源校验失败: {EXTENDED_FILENAME}")
+    records = json.loads(raw, object_pairs_hook=_unique_json_pairs)
+    if not isinstance(records, list) or len(records) != 58:
+        raise ValueError("新增词卡数量错误")
+    required = {"card_id", "zh_display", "en_original", "explanation", "distinction", "scope",
+                 "zh_name_basis", "source_license", "source_links", "license_url", "attribution_and_changes",
+                 "source_region", "source_locator", "en_verification_status"}
+    allowed = required | {"concept_evidence", "source_publication_doi", "zh_source_word_forms",
+                            "source_context_links", "source_context_notice"}
+    for card in records:
+        if not isinstance(card, dict) or not required <= set(card) <= allowed:
+            raise ValueError("新增词卡字段缺失或超出审核范围")
+        for k, v in card.items():
+            if k not in {"source_links", "source_context_links"} and (not isinstance(v, str) or (not v and k != "en_original")):
+                raise ValueError("新增词卡字段值非法")
+        for k in ("source_links", "source_context_links"):
+            if k not in card:
+                continue
+            links = card[k]
+            if not isinstance(links, list) or not links:
+                raise ValueError("新增词卡来源链接空缺")
+            for link in links:
+                if not isinstance(link, dict) or set(link) != {"label", "url"} or not all(isinstance(v,str) and v for v in link.values()) or not link["url"].startswith("https://"):
+                    raise ValueError("新增词卡来源链接非法")
+        lic = card["source_license"]
+        state = card["en_verification_status"]
+        if lic == CN_LEGAL_LABEL:
+            if card["en_original"] or state != "UNVERIFIED_OFFICIAL_ENGLISH" or card["license_url"] != CN_LEGAL_URL or "source_publication_doi" in card:
+                raise ValueError("新增正式文书词形字段冲突")
+        elif lic == "CC-BY-4.0":
+            if card["license_url"] != "https://creativecommons.org/licenses/by/4.0/" or "source_publication_doi" not in card:
+                raise ValueError("新增学术词形许可或来源字段冲突")
+            if state != ("SOURCE_RESEARCH_WORD_FORM" if card["en_original"] else "UNVERIFIED_RESEARCH_ENGLISH"):
+                raise ValueError("新增学术英文缺失/证据状态冲突")
+        else:
+            raise ValueError("新增词卡许可不在审核范围")
+    return records
+
+
 def load_cards() -> list[dict[str, Any]]:
     _, general, research, statistics = _read_fixed(FILENAME, DIGEST)
     _, travel, rail, second_research = _read_fixed(SECOND_FILENAME, SECOND_DIGEST)
@@ -800,6 +860,9 @@ def load_cards() -> list[dict[str, Any]]:
     cards += _cn_infra_bridge_logistics_cards(fifteenth)
     if len(cards) != 267 or len({c["card_id"] for c in cards}) != 267:
         raise ValueError("教育知识卡数量或编号错误")
+    cards += _extended_cards()
+    if len(cards) != 325 or len({c["card_id"] for c in cards}) != 325:
+        raise ValueError("全部知识卡数量或编号错误")
     return cards
 
 
@@ -820,7 +883,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询267张铁路入门知识卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询325张铁路术语参考卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")

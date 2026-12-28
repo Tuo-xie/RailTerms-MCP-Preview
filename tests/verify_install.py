@@ -19,13 +19,13 @@ from railterms_education.manifest import verify,FILES,SOURCE_COMMIT,DATA_COMMIT
 
 pkg = Path(railterms_education.__file__).resolve().parent
 assert pkg.is_relative_to(Path(sys.prefix).resolve())
-assert md.version("railterms-mcp-reference") == "0.1.3"
+assert md.version("railterms-mcp-reference") == "0.1.4"
 assert importlib.util.find_spec("railterms") is None, "old framework must not be installed or required"
-assert len(FILES)==17
+assert len(FILES)==18
 verify(pkg/"payload")
 cards=runpy.run_path(str(pkg/"payload"/"card_demo.py"))["load_cards"]()
-assert len(cards)==len({c["card_id"] for c in cards})==267
-assert Counter(c["en_verification_status"] for c in cards[243:]) == {"UNVERIFIED_OFFICIAL_ENGLISH":11,"SOURCE_RESEARCH_WORD_FORM":13}
+assert len(cards)==len({c["card_id"] for c in cards})==325
+assert Counter(c["en_verification_status"] for c in cards[243:267]) == {"UNVERIFIED_OFFICIAL_ENGLISH":11,"SOURCE_RESEARCH_WORD_FORM":13}
 
 def decode(res):
     assert not res.isError
@@ -52,13 +52,14 @@ async def run(command,tool,queries):
 async def main():
     exact_q=[{"query":c["card_id"]} for c in cards]
     checks=[(c,z) for c in cards[243:] for z in [c["zh_display"],c["en_original"]] if z]
-    exact_q += [{"query":z} for c,z in checks]
+    all_forms=[(c,z) for c in cards for z in [c["zh_display"],c["en_original"]] if z]
+    exact_q += [{"query":z} for c,z in all_forms]
     negatives=["","—","Fastener System","Arrival-Departure Tracks","main beam","vault","UNVERIFIED_OFFICIAL_ENGLISH","UNVERIFIED_RESEARCH_ENGLISH"]
     exact_q += [{"query":q} for q in negatives]
     exact=await run("railterms-lookup","lookup_education_card",exact_q)
     for c,result in zip(cards,exact):
         assert result["status"]=="EDUCATION_CARD" and result["items"]==[c],c["card_id"]
-    for (c,_),result in zip(checks,exact[267:]):
+    for (c,_),result in zip(all_forms,exact[325:]):
         assert result["status"]=="EDUCATION_CARD" and result["items"]==[c],c["card_id"]
     for result in exact[-len(negatives):]:
         assert result["status"]=="NOT_FOUND" and not result["items"]
@@ -76,7 +77,7 @@ async def main():
     for alias,args,marker in [("railterms-education-cards",["--lookup","CN-VEH-01"],"CN-VEH-01"),("railterms-education-candidates",["--find","铁路术语：电力机车"],"CN-VEH-01")]:
         r=subprocess.run([str(bindir/alias),*args],capture_output=True,text=True,check=True)
         assert json.loads(r.stdout)["items"][0]["card_id"]==marker
-    for entry,resource,opts in (("cards","KNOWLEDGE-CARDS-15-CN-INFRA-BT-LOG.md",["--lookup","电力机车"]),("candidates","candidate_navigation.py",["--find","铁路术语：电力机车"])):
+    for entry,resource,opts in (("cards","KNOWLEDGE-CARDS-15-CN-INFRA-BT-LOG.md",["--lookup","电力机车"]),("candidates","candidate_navigation.py",["--find","铁路术语：电力机车"]),("cards","KNOWLEDGE-CARDS-16-EXTENDED.json",["--lookup","轨枕"]),("candidates","KNOWLEDGE-CARDS-16-EXTENDED.json",["--find","铁路术语：轨枕"])):
         with tempfile.TemporaryDirectory() as t:
             d=Path(t);shutil.copytree(pkg,d/pkg.name);p=d/pkg.name/"payload"/resource
             p.write_bytes(p.read_bytes()+b"\nmodified\n")
@@ -86,5 +87,5 @@ async def main():
     files=md.files("railterms-mcp-reference")
     rights={x.name for x in files if "licenses" in x.parts}
     assert {"LICENSE","NOTICE","NOTICE.upstream","RIGHTS.md","ATTRIBUTION.md"}<=rights
-    print(json.dumps({"unique_cards":len(cards),"old_card_count":243,"new_card_count":24,"exact_calls":len(exact),"candidate_calls":len(nav),"compatibility_aliases":2,"tamper_rejections":2,"rights_files":sorted(rights),"payload_resources":len(FILES),"SDK":md.version("mcp"),"python":sys.version.split()[0],"source_commit":SOURCE_COMMIT,"data_commit":DATA_COMMIT},ensure_ascii=False))
+    print(json.dumps({"unique_cards":len(cards),"old_card_count":267,"new_card_count":58,"exact_calls":len(exact),"candidate_calls":len(nav),"compatibility_aliases":2,"tamper_rejections":4,"rights_files":sorted(rights),"payload_resources":len(FILES),"SDK":md.version("mcp"),"python":sys.version.split()[0],"source_commit":SOURCE_COMMIT,"data_commit":DATA_COMMIT},ensure_ascii=False))
 if __name__=="__main__": asyncio.run(main())

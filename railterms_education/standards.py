@@ -30,10 +30,10 @@ AMENDMENT_FIELDS = {"announcement", "published", "effective", "source_urls"}
 AMENDMENT_EVENT_FIELDS = {"announcement", "date", "url"}
 HOSTS = {"std.samr.gov.cn", "openstd.samr.gov.cn", "source.nra.gov.cn", "www.nra.gov.cn",
          "xxgk.mot.gov.cn", "www.mee.gov.cn", "jtw.beijing.gov.cn", "snamr.shaanxi.gov.cn",
-         "www.beijing.gov.cn", "www.mohurd.gov.cn", "www.yuxi.gov.cn", "zwfw.nra.gov.cn"}
+         "www.beijing.gov.cn", "www.mohurd.gov.cn", "www.yuxi.gov.cn", "zwfw.nra.gov.cn", "edu.sh.gov.cn", "www.ndls.org.cn"}
 ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}", re.ASCII)
 # Pinned after all reviewed metadata batches are present; no arbitrary input path.
-DATA_SHA256 = "e6e20f0c3f046f519b870d35d3d53d0f6f29a04b7591e661a9f743ffa65d5b75"
+DATA_SHA256 = "adadeb360dcbc119e8b858c77165ea847926a8128b63388753bd5c450c333550"
 RESOURCE = "standard_references.json"
 
 

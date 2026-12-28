@@ -1,0 +1,1739 @@
+[
+  {
+    "card_id": "CN-PAX-01",
+    "zh_display": "临时乘车身份证明",
+    "en_original": "",
+    "explanation": "用于铁路出行身份识别的临时证明。",
+    "distinction": "不是普通居民身份证或其他永久证件。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客车票实名制管理办法》，2022-11-18；第12、16条。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第12、16条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAX-02",
+    "zh_display": "旅客运输投诉处理机制",
+    "en_original": "",
+    "explanation": "铁路旅客运输服务投诉的受理、处理制度安排。",
+    "distinction": "不是投诉本身或单一投诉渠道。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客运输规程》，2022-11-03；第47条第2段；第48条旁证。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第47条第2段；第48条旁证",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAX-03",
+    "zh_display": "遗失物品找回",
+    "en_original": "",
+    "explanation": "围绕旅客遗失物品的查找、取回服务。",
+    "distinction": "与车票挂失补办不同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/sd20230500000_65845166.pdf"
+      },
+      {
+        "label": "DOI 10.12677/sd.2023.135160",
+        "url": "https://doi.org/10.12677/sd.2023.135160"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "严金淼、赵莉琴、王颖：《基于SEM的铁路12306 App用户满意度研究》，可持续发展 2023,13(5):1431–1441，2023-08-28；p1434 表1 感知质量。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。 原刊许可定位：p1432。",
+    "source_region": "CN",
+    "source_locator": "p1434 表1 感知质量；原刊许可 p1432",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/sd.2023.135160",
+    "zh_source_word_forms": "遗失物品找回"
+  },
+  {
+    "card_id": "CN-PAX-04",
+    "zh_display": "铁路会员服务",
+    "en_original": "",
+    "explanation": "面向铁路会员的服务类别。",
+    "distinction": "不是普通乘车票证。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/sd20230500000_65845166.pdf"
+      },
+      {
+        "label": "DOI 10.12677/sd.2023.135160",
+        "url": "https://doi.org/10.12677/sd.2023.135160"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "严金淼、赵莉琴、王颖：《基于SEM的铁路12306 App用户满意度研究》，可持续发展 2023,13(5):1431–1441，2023-08-28；p1434 表1 感知价值。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。 原刊许可定位：p1432。",
+    "source_region": "CN",
+    "source_locator": "p1434 表1 感知价值；原刊许可 p1432",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/sd.2023.135160",
+    "zh_source_word_forms": "铁路会员服务"
+  },
+  {
+    "card_id": "CN-PAX-05",
+    "zh_display": "检票口",
+    "en_original": "Ticket Barrier",
+    "explanation": "供旅客票证查验使用的出入口类设施。",
+    "distinction": "与进站口不必等同。英文为作者标牌译法，非官方审定译名。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ML20200300000_41300372.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ml.2020.83043",
+        "url": "https://doi.org/10.12677/ml.2020.83043"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "周淇、黄旭星、姚夏晶：《功能翻译理论视角下公示语翻译研究——以武汉市为例》，现代语言学 2020,8(3):322–326，2020-06-01；p325 例3。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。 原刊许可定位：p323。",
+    "source_region": "CN",
+    "source_locator": "p325 例3；原刊许可 p323",
+    "en_verification_status": "SOURCE_RESEARCH_WORD_FORM",
+    "source_publication_doi": "10.12677/ml.2020.83043",
+    "zh_source_word_forms": "检票口",
+    "source_context_links": [
+      {
+        "label": "苗志鹏：《铁路客运站旅客流线与候车能力协同优化方案——以济南站为例》；p38 正文",
+        "url": "https://pdf.hanspub.org/ojtt20240100000_84508950.pdf"
+      }
+    ],
+    "source_context_notice": "旁证仅限所列出处及词形，来源权利独立；不将两个来源拼称同源或官方译名。"
+  },
+  {
+    "card_id": "CN-PAX-06",
+    "zh_display": "进站口",
+    "en_original": "",
+    "explanation": "供旅客进入铁路车站的入口类设施。",
+    "distinction": "与检票口不必等同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ojtt20240100000_84508950.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ojtt.2024.131004",
+        "url": "https://doi.org/10.12677/ojtt.2024.131004"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "苗志鹏：《铁路客运站旅客流线与候车能力协同优化方案——以济南站为例》，交通技术 2024,13(1):35–42，2024-01-18；p39 表2 仅词头。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。 原刊许可定位：p36。",
+    "source_region": "CN",
+    "source_locator": "p39 表2 仅词头；原刊许可 p36",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/ojtt.2024.131004",
+    "zh_source_word_forms": "进站口"
+  },
+  {
+    "card_id": "CN-PAX-07",
+    "zh_display": "安全检查通道",
+    "en_original": "",
+    "explanation": "铁路客运安全检查语境中的通道类设施。",
+    "distinction": "与检票口的概念不同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/2020/gz/202401/t20240104_3980681.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客运输安全检查管理办法》，2023-12-17；第21、39条。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第21、39条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAX-08",
+    "zh_display": "联运旅客换乘通道",
+    "en_original": "",
+    "explanation": "不同运输方式之间用于联运旅客换乘衔接的通道类设施。",
+    "distinction": "不是换乘站或固定换乘安排。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/2020/gz/202401/t20240104_3980681.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客运输安全检查管理办法》，2023-12-17；第26条。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第26条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAX-09",
+    "zh_display": "寄存处",
+    "en_original": "Luggage Deposit",
+    "explanation": "旅客暂存行李物品的服务场所。",
+    "distinction": "与行李托运不同；英文为作者标牌译法，非官方译名。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ml20200300000_25191252.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ml.2020.83046",
+        "url": "https://doi.org/10.12677/ml.2020.83046"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "吴文熠、于田田、姚夏晶：《纽马克翻译理论指导下公示语英译研究——以武汉市为例》，现代语言学 2020,8(3):340–345，2020-06-02；p344 §4.3。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。 原刊许可定位：p341。",
+    "source_region": "CN",
+    "source_locator": "p344 §4.3；原刊许可 p341",
+    "en_verification_status": "SOURCE_RESEARCH_WORD_FORM",
+    "source_publication_doi": "10.12677/ml.2020.83046",
+    "zh_source_word_forms": "寄存处"
+  },
+  {
+    "card_id": "CN-PAX-10",
+    "zh_display": "儿童优惠票",
+    "en_original": "",
+    "explanation": "铁路客运票务中的儿童优惠票种。",
+    "distinction": "与免费乘车儿童这一旅客类别不同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客运输规程》，2022-11-03；第12条。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第12条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAX-11",
+    "zh_display": "学生优惠票",
+    "en_original": "",
+    "explanation": "铁路客运票务中的学生优惠票种。",
+    "distinction": "与儿童优惠票、优待票不同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客运输规程》，2022-11-03；第14条。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第14条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAX-12",
+    "zh_display": "车票实名制管理",
+    "en_original": "",
+    "explanation": "将铁路车票与旅客身份相关联的管理制度概念。",
+    "distinction": "不等同电子客票这一票证形式。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客车票实名制管理办法》，2022-11-18；第3条及办法标题。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第3条及办法标题",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAX-13",
+    "zh_display": "车票挂失补办",
+    "en_original": "",
+    "explanation": "遗失铁路车票时涉及的挂失与补办业务类别。",
+    "distinction": "与遗失物品查找不同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客运输规程》，2022-11-03；第16条。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第16条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "交通运输部：《铁路旅客车票实名制管理办法》；第15条，原文不同语序旁证",
+        "url": "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html"
+      }
+    ],
+    "source_context_notice": "旁证仅限所列出处及词形，来源权利独立；不将两个来源拼称同源或官方译名。"
+  },
+  {
+    "card_id": "CN-PAX-14",
+    "zh_display": "铁路电子客票",
+    "en_original": "",
+    "explanation": "以电子形式记录的铁路客运车票。",
+    "distinction": "不等同购票应用或实名制管理。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ojtt20240100000_84508950.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ojtt.2024.131004",
+        "url": "https://doi.org/10.12677/ojtt.2024.131004"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "苗志鹏：《铁路客运站旅客流线与候车能力协同优化方案——以济南站为例》，交通技术 2024,13(1):35–42，2024-01-18；p37 §2.1。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。 原刊许可定位：p36。",
+    "source_region": "CN",
+    "source_locator": "p37 §2.1；原刊许可 p36",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/ojtt.2024.131004",
+    "zh_source_word_forms": "铁路电子客票"
+  },
+  {
+    "card_id": "CN-PAX-15",
+    "zh_display": "浮动票价机制",
+    "en_original": "dynamic pricing method",
+    "explanation": "研究中的可变票价机制概念。",
+    "distinction": "并非具体票价或收费承诺；英文是摘要语境对应，不是标准译名。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/OJTT20230500000_66147251.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ojtt.2023.125046",
+        "url": "https://doi.org/10.12677/ojtt.2023.125046"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "韩沛文：《国外铁路客票定价、营销机制经验与启示》，交通技术 2023,12(5):422–430，2023-09-22；p422 中英文摘要。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。 原刊许可定位：p423。",
+    "source_region": "CN",
+    "source_locator": "p422 中英文摘要；原刊许可 p423",
+    "en_verification_status": "SOURCE_RESEARCH_WORD_FORM",
+    "source_publication_doi": "10.12677/ojtt.2023.125046",
+    "zh_source_word_forms": "浮动票价机制"
+  },
+  {
+    "card_id": "CN-PAX-16",
+    "zh_display": "公益性运输服务",
+    "en_original": "",
+    "explanation": "铁路运输研究中着重满足公共出行需求与社会效益的服务。",
+    "distinction": "不等同免费运输或固定补贴。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ojtt_2760999.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ojtt.2026.153030",
+        "url": "https://doi.org/10.12677/ojtt.2026.153030"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "龚夏琳、陈韬：《政企合作下公交化列车补贴机制研究综述》，交通技术 2026,15(3):329–336，2026-05-22；p332 §3.2（2）。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。 原刊许可定位：p330。",
+    "source_region": "CN",
+    "source_locator": "p332 §3.2（2）；原刊许可 p330",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/ojtt.2026.153030",
+    "zh_source_word_forms": "公益性运输服务"
+  },
+  {
+    "card_id": "CN-PAX-17",
+    "zh_display": "免费乘车儿童",
+    "en_original": "",
+    "explanation": "铁路客运文书中的免费乘车儿童类别。",
+    "distinction": "是旅客类别而非儿童优惠票票种。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客运输规程》，2022-11-03；第13条（第12条为背景）。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第13条（第12条为背景）",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAX-18",
+    "zh_display": "春运",
+    "en_original": "",
+    "explanation": "春节前后集中出行需求相关的运输活动。",
+    "distinction": "是广义交通运输语境概念，非铁路独有。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ojtt20240100000_84508950.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ojtt.2024.131004",
+        "url": "https://doi.org/10.12677/ojtt.2024.131004"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "苗志鹏：《铁路客运站旅客流线与候车能力协同优化方案——以济南站为例》，交通技术 2024,13(1):35–42，2024-01-18；p36 §1。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。 原刊许可定位：p36。",
+    "source_region": "CN",
+    "source_locator": "p36 §1；原刊许可 p36",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/ojtt.2024.131004",
+    "zh_source_word_forms": "春运"
+  },
+  {
+    "card_id": "CN-PAX-19",
+    "zh_display": "优待票",
+    "en_original": "",
+    "explanation": "铁路客运文书中的优待乘车票种。",
+    "distinction": "与儿童优惠票、学生优惠票不同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客运输规程》，2022-11-03；第15、25条（第27条为背景）。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第15、25条（第27条为背景）",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAX-20",
+    "zh_display": "主动补票",
+    "en_original": "",
+    "explanation": "旅客主动补缴应付票款的票务行为类别。",
+    "distinction": "与遗失车票挂失补办不同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客运输规程》，2022-11-03；第26条第（一）项（第27条对照）。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第26条第（一）项（第27条对照）",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAX-21",
+    "zh_display": "旅游专列",
+    "en_original": "",
+    "explanation": "服务旅游出行需求的专门列车产品类别。",
+    "distinction": "不等同固定旅游专线。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202606/t20260609_966191.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "商务部、文化和旅游部、中国国家铁路集团有限公司、国家发展改革委、财政部、交通运输部、中国人民银行、国家铁路局：《关于促进铁路与旅游融合发展 扩大服务消费的若干措施》，2026-06-02；第（四）项。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第（四）项",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAX-22",
+    "zh_display": "团体票",
+    "en_original": "",
+    "explanation": "面向团体出行需求的铁路客票类别。",
+    "distinction": "与联程票及普通客票的分类角度不同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202606/t20260609_966191.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "商务部、文化和旅游部、中国国家铁路集团有限公司、国家发展改革委、财政部、交通运输部、中国人民银行、国家铁路局：《关于促进铁路与旅游融合发展 扩大服务消费的若干措施》，2026-06-02；第（十二）项。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第（十二）项",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAX-25",
+    "zh_display": "导盲犬",
+    "en_original": "",
+    "explanation": "辅助视力障碍人士出行的服务犬。",
+    "distinction": "非普通宠物类别；铁路旅客服务文书语境。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客运输规程》，2022-11-03；第22条；无障碍环境建设法第46条旁证。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第22条；无障碍环境建设法第46条旁证",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "全国人大常委会：《中华人民共和国无障碍环境建设法》；第46条",
+        "url": "https://wb.flk.npc.gov.cn/flfg/PDF/c845735d7d86448e9849051acbcb4aba.pdf"
+      }
+    ],
+    "source_context_notice": "旁证仅限所列出处及词形，来源权利独立；不将两个来源拼称同源或官方译名。"
+  },
+  {
+    "card_id": "CN-VEH-10",
+    "zh_display": "平车",
+    "en_original": "",
+    "explanation": "平坦载货平台为主要特征的一类铁路货车。",
+    "distinction": "与罐车、冷藏车属不同货车类别。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路货物运输规则》，2026-02-26；第38条第2项第2目。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第38条第2项第2目",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-VEH-11",
+    "zh_display": "罐车",
+    "en_original": "",
+    "explanation": "以罐式容器为特征的一类铁路货车。",
+    "distinction": "不等同罐式集装箱。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路货物运输规则》，2026-02-26；第27、29、31条。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第27、29、31条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-VEH-12",
+    "zh_display": "冷藏车",
+    "en_original": "",
+    "explanation": "与货物低温运输相关的一类铁路货车。",
+    "distinction": "车辆类别不同于鲜活、易腐货物属性或整个冷链服务。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路货物运输规则》，2026-02-26；第31、38条第2项第1目。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第31、38条第2项第1目",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-VEH-13",
+    "zh_display": "座车",
+    "en_original": "",
+    "explanation": "铁路客车历史目录中的坐乘车辆类别。",
+    "distinction": "与卧铺设施、席别或票种不同；仅历史文书语境。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/bumen/sbgls/201607/t20160722_328019.shtml"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国家铁路局：《铁路机车车辆设计制造维修进口许可实施细则（国铁设备监〔2014〕19号）》，2014-04-03；附件1历史客车分类 L421。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "附件1历史客车分类 L421",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "国家铁路局《铁路机车车辆目录》2024政策解读第三点：历史分类旁证",
+        "url": "https://zwfw.nra.gov.cn/art/2024/5/6/art_183_7604.html"
+      }
+    ],
+    "source_context_notice": "旁证仅限所列出处及词形，来源权利独立；不将两个来源拼称同源或官方译名。"
+  },
+  {
+    "card_id": "CN-VEH-14",
+    "zh_display": "邮政车",
+    "en_original": "",
+    "explanation": "铁路历史目录中与邮政邮件运输相关的车辆类别。",
+    "distinction": "区别一般行李及客货车辆；仅历史文书语境。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/bumen/sbgls/201607/t20160722_328019.shtml"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国家铁路局：《铁路机车车辆设计制造维修进口许可实施细则（国铁设备监〔2014〕19号）》，2014-04-03；附件1历史客车分类 L426。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "附件1历史客车分类 L426",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "国家铁路局《铁路机车车辆目录》2024政策解读第三点：历史分类旁证",
+        "url": "https://zwfw.nra.gov.cn/art/2024/5/6/art_183_7604.html"
+      }
+    ],
+    "source_context_notice": "旁证仅限所列出处及词形，来源权利独立；不将两个来源拼称同源或官方译名。"
+  },
+  {
+    "card_id": "CN-VEH-15",
+    "zh_display": "底架",
+    "en_original": "",
+    "explanation": "车辆车体下部的框架类部件。",
+    "distinction": "不等同车体或转向架整体；原刊国外案例。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ms20240800000_53645393.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ms.2024.148131",
+        "url": "https://doi.org/10.12677/ms.2024.148131"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "王军民、曹文祥、蔡程程、王宇：《碳纤维增强复合材料在轨道交通车辆上的应用与展望》，材料科学 2024,14(8):1169–1177，2024-08-26；p1172/L100；p1170/L41–43许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p1172/L100；p1170/L41–43许可",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/ms.2024.148131",
+    "zh_source_word_forms": "底架"
+  },
+  {
+    "card_id": "CN-VEH-16",
+    "zh_display": "侧墙",
+    "en_original": "",
+    "explanation": "车辆车身两侧的围护部件类别。",
+    "distinction": "与端墙、车顶不同；原刊国外案例。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ms20240800000_53645393.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ms.2024.148131",
+        "url": "https://doi.org/10.12677/ms.2024.148131"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "王军民、曹文祥、蔡程程、王宇：《碳纤维增强复合材料在轨道交通车辆上的应用与展望》，材料科学 2024,14(8):1169–1177，2024-08-26；p1172/L100；p1170/L41–43许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p1172/L100；p1170/L41–43许可",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/ms.2024.148131",
+    "zh_source_word_forms": "侧墙"
+  },
+  {
+    "card_id": "CN-VEH-17",
+    "zh_display": "端墙",
+    "en_original": "",
+    "explanation": "车辆车身端部的围护部件类别。",
+    "distinction": "与侧墙不同；原刊国外案例。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ms20240800000_53645393.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ms.2024.148131",
+        "url": "https://doi.org/10.12677/ms.2024.148131"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "王军民、曹文祥、蔡程程、王宇：《碳纤维增强复合材料在轨道交通车辆上的应用与展望》，材料科学 2024,14(8):1169–1177，2024-08-26；p1172/L100；p1170/L41–43许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p1172/L100；p1170/L41–43许可",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/ms.2024.148131",
+    "zh_source_word_forms": "端墙"
+  },
+  {
+    "card_id": "CN-VEH-18",
+    "zh_display": "车顶",
+    "en_original": "",
+    "explanation": "车辆车身顶部的围护部件类别。",
+    "distinction": "不同于车体总成；原刊国外案例。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ms20240800000_53645393.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ms.2024.148131",
+        "url": "https://doi.org/10.12677/ms.2024.148131"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "王军民、曹文祥、蔡程程、王宇：《碳纤维增强复合材料在轨道交通车辆上的应用与展望》，材料科学 2024,14(8):1169–1177，2024-08-26；p1172/L100；p1170/L41–43许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p1172/L100；p1170/L41–43许可",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/ms.2024.148131",
+    "zh_source_word_forms": "车顶"
+  },
+  {
+    "card_id": "CN-VEH-19",
+    "zh_display": "车门",
+    "en_original": "",
+    "explanation": "车辆中与出入相关的门类部件。",
+    "distinction": "与车窗类别不同；原刊高速磁浮研究。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ijm20210400000_27642775.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ijm.2021.104029",
+        "url": "https://doi.org/10.12677/ijm.2021.104029"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "杜迎春、张芯茹、李奎、梅元贵：《基于乘客压力舒适性的单线高速磁浮交通隧道净空面积初步研究》，力学研究 2021,10(4):294–304，2021-12-31；p296/L90；p295/L48–50许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p296/L90；p295/L48–50许可",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/ijm.2021.104029",
+    "zh_source_word_forms": "车门",
+    "source_context_links": [
+      {
+        "label": "交通运输部铁路货物运输规则第39条第4项；中文同词旁证",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+      }
+    ],
+    "source_context_notice": "旁证仅限所列出处及词形，来源权利独立；不将两个来源拼称同源或官方译名。"
+  },
+  {
+    "card_id": "CN-VEH-20",
+    "zh_display": "车窗",
+    "en_original": "",
+    "explanation": "车辆中的窗类部件。",
+    "distinction": "与车门类别不同；原刊高速磁浮研究。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ijm20210400000_27642775.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ijm.2021.104029",
+        "url": "https://doi.org/10.12677/ijm.2021.104029"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "杜迎春、张芯茹、李奎、梅元贵：《基于乘客压力舒适性的单线高速磁浮交通隧道净空面积初步研究》，力学研究 2021,10(4):294–304，2021-12-31；p296/L90；p295/L48–50许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p296/L90；p295/L48–50许可",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/ijm.2021.104029",
+    "zh_source_word_forms": "车窗",
+    "source_context_links": [
+      {
+        "label": "交通运输部铁路货物运输规则第39条第4项；中文同词旁证",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+      }
+    ],
+    "source_context_notice": "旁证仅限所列出处及词形，来源权利独立；不将两个来源拼称同源或官方译名。"
+  },
+  {
+    "card_id": "CN-VEH-21",
+    "zh_display": "卧铺",
+    "en_original": "",
+    "explanation": "客运车辆中供旅客躺卧休息的设施。",
+    "distinction": "区别座车类别或票种。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/2020/jigou/ysfws/202401/t20240112_3981845.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部等六单位：《关于进一步加强适老化无障碍出行服务工作的通知（交运函〔2024〕20号）》，2024-01-12；二、（二）L102。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "二、（二）L102",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-VEH-22",
+    "zh_display": "轮椅坐席",
+    "en_original": "",
+    "explanation": "客运车辆中面向轮椅旅客的席位设施类别。",
+    "distinction": "与普通座席和一般无障碍设施总类不同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/2020/jigou/ysfws/202401/t20240112_3981845.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部等六单位：《关于进一步加强适老化无障碍出行服务工作的通知（交运函〔2024〕20号）》，2024-01-12；二、（二）L102。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "二、（二）L102",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-VEH-23",
+    "zh_display": "行李架（中文编辑拟称）",
+    "en_original": "luggage rack",
+    "explanation": "供旅客放置行李的架类设施。",
+    "distinction": "与行李物品本身或座位不同；英文为国际客运车辆研究实际单数词形。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊英文词形；中文编辑拟称，中文词形有独立报道旁证，非同源或官方译名。",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://www.mdpi.com/2673-7590/5/3/98"
+      },
+      {
+        "label": "DOI 10.3390/futuretransp5030098",
+        "url": "https://doi.org/10.3390/futuretransp5030098"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "Martin Bučko、Dalibor Barta、Alyona Lovska、Miroslav Blatnický、Ján Dižo、Mykhailo Pavliuchenkov：《An Innovative Design of a Rail Vehicle for Modern Passenger Railway Transport》，Future Transportation 2025,5(3):98，2025-08-01；第7节 L529；L918许可。原刊作者版权所有，MDPI出版，CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "INTL",
+    "source_locator": "第7节 L529；L918许可",
+    "en_verification_status": "SOURCE_RESEARCH_WORD_FORM",
+    "source_publication_doi": "10.3390/futuretransp5030098",
+    "source_context_links": [
+      {
+        "label": "王洲《返程高峰开启 探访春运保畅》交通运输部门户转载，2025-02-05；中文词形旁证",
+        "url": "https://www.mot.gov.cn/zhuanti/2025chunyun/chunyunbaodao/202502/t20250205_4163676.html"
+      }
+    ],
+    "source_context_notice": "旁证仅限所列出处及词形，来源权利独立；不将两个来源拼称同源或官方译名。"
+  },
+  {
+    "card_id": "CN-VEH-24",
+    "zh_display": "空调装置",
+    "en_original": "",
+    "explanation": "与车内空气环境调节相关的设备类别。",
+    "distinction": "区别车体、信息系统或服务备品；高速磁浮研究语境。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ijm20210400000_27642775.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ijm.2021.104029",
+        "url": "https://doi.org/10.12677/ijm.2021.104029"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "杜迎春、张芯茹、李奎、梅元贵：《基于乘客压力舒适性的单线高速磁浮交通隧道净空面积初步研究》，力学研究 2021,10(4):294–304，2021-12-31；p296/L90；p295/L48–50许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p296/L90；p295/L48–50许可",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/ijm.2021.104029",
+    "zh_source_word_forms": "空调装置"
+  },
+  {
+    "card_id": "CN-VEH-25",
+    "zh_display": "磁浮列车",
+    "en_original": "Maglev Train",
+    "explanation": "磁浮轨道交通中的列车类别。",
+    "distinction": "与传统轮轨列车类别不同；原刊中低速研究语境。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ojtt20200600000_14999101.pdf#page=2"
+      },
+      {
+        "label": "DOI 10.12677/ojtt.2020.96054",
+        "url": "https://doi.org/10.12677/ojtt.2020.96054"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "李晨阳、杨新斌：《中低速磁浮列车悬浮电磁铁电磁分析》，交通技术 2020,9(6):445–454，2020-11-17；p445/L16–17、p446/L32–33关键词；p446/L34–36许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p445/L16–17、p446/L32–33关键词；p446/L34–36许可",
+    "en_verification_status": "SOURCE_RESEARCH_WORD_FORM",
+    "source_publication_doi": "10.12677/ojtt.2020.96054",
+    "zh_source_word_forms": "磁浮列车"
+  },
+  {
+    "card_id": "CN-VEH-26",
+    "zh_display": "地铁车辆",
+    "en_original": "Metro Vehicle",
+    "explanation": "服务地铁客运的轨道车辆类别。",
+    "distinction": "不是地铁系统本身。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ojtt20210500000_25402938.pdf#page=2"
+      },
+      {
+        "label": "DOI 10.12677/ojtt.2021.105037",
+        "url": "https://doi.org/10.12677/ojtt.2021.105037"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "刘东坡、穆晓军、肖权益：《地铁车辆径向转向架导向原理及导向性能研究》，交通技术 2021,10(5):322–330，2021-09-06；p322/L18–19、p323/L36–37关键词；p323/L38–40许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p322/L18–19、p323/L36–37关键词；p323/L38–40许可",
+    "en_verification_status": "SOURCE_RESEARCH_WORD_FORM",
+    "source_publication_doi": "10.12677/ojtt.2021.105037",
+    "zh_source_word_forms": "地铁车辆"
+  },
+  {
+    "card_id": "CN-VEH-27",
+    "zh_display": "有轨电车",
+    "en_original": "Tram",
+    "explanation": "城市轨道交通的一类电车。",
+    "distinction": "与地铁车辆概念不同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/MET20230500000_33511429.pdf#page=2"
+      },
+      {
+        "label": "DOI 10.12677/met.2023.125047",
+        "url": "https://doi.org/10.12677/met.2023.125047"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "严国希、王木子、安博洋、崔大宾：《100%低地板有轨电车新型复轨器强度分析》，机械工程与技术 2023,12(5):420–429，2023-10-08；p420/L21–22、p421/L49–50关键词；p421/L51–53许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p420/L21–22、p421/L49–50关键词；p421/L51–53许可",
+    "en_verification_status": "SOURCE_RESEARCH_WORD_FORM",
+    "source_publication_doi": "10.12677/met.2023.125047",
+    "zh_source_word_forms": "有轨电车"
+  },
+  {
+    "card_id": "CN-VEH-28",
+    "zh_display": "座椅",
+    "en_original": "seats",
+    "explanation": "客运车辆中供旅客坐乘的座具。",
+    "distinction": "与座车这一车辆类别不同；保留原刊复数词形。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/OJTT20220200000_56372329.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ojtt.2022.112007",
+        "url": "https://doi.org/10.12677/ojtt.2022.112007"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "刘辰、向泽锐、庞世俊、支锦亦、陈洪涛：《基于快速疏散仿真的地铁车内旅客界面布局评估研究》，交通技术 2022,11(2):74–89，2022-02-28；p74/L20–23、p75/L49/53/55摘要；p75/L61–63许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p74/L20–23、p75/L49/53/55摘要；p75/L61–63许可",
+    "en_verification_status": "SOURCE_RESEARCH_WORD_FORM",
+    "source_publication_doi": "10.12677/ojtt.2022.112007",
+    "zh_source_word_forms": "座椅"
+  },
+  {
+    "card_id": "CN-VEH-29",
+    "zh_display": "扶手",
+    "en_original": "",
+    "explanation": "供旅客手部扶持的设施。",
+    "distinction": "与座椅、行李架不同；非铁路独占词形。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/OJTT20220200000_56372329.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ojtt.2022.112007",
+        "url": "https://doi.org/10.12677/ojtt.2022.112007"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "刘辰、向泽锐、庞世俊、支锦亦、陈洪涛：《基于快速疏散仿真的地铁车内旅客界面布局评估研究》，交通技术 2022,11(2):74–89，2022-02-28；p81/L258；p75/L61–63许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p81/L258；p75/L61–63许可",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/ojtt.2022.112007",
+    "zh_source_word_forms": "扶手"
+  },
+  {
+    "card_id": "CN-VEH-30",
+    "zh_display": "盥洗室",
+    "en_original": "",
+    "explanation": "旅客列车中用于日常盥洗的空间类别。",
+    "distinction": "与全部厕所或卫生间概念不自动等同；原文书语境。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://www.nra.gov.cn/jglz/ysjg/fgys/202105/t20210519_198813.shtml"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国家铁路局：《铁路客运站车厕所服务质量监督管理办法（国铁运输监〔2018〕27号）》，2018-03-20；第二条第二段。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第二条第二段",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-VEH-31",
+    "zh_display": "乘坐舒适性",
+    "en_original": "Ride Comfort",
+    "explanation": "旅客乘坐车辆时感受的舒适程度。",
+    "distinction": "与特定环境因素舒适性不等同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/hjce_2752215.pdf#page=2"
+      },
+      {
+        "label": "DOI 10.12677/hjce.2025.145126",
+        "url": "https://doi.org/10.12677/hjce.2025.145126"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "李同宽、张玄一、赵衍刚：《地铁预制轨道结构体系乘坐舒适性可靠度评估》，土木工程 2025,14(5):1177–1186，2025-05-31；p1177/L18–19、p1178/L40–41关键词；p1178/L42–44许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p1177/L18–19、p1178/L40–41关键词；p1178/L42–44许可",
+    "en_verification_status": "SOURCE_RESEARCH_WORD_FORM",
+    "source_publication_doi": "10.12677/hjce.2025.145126",
+    "zh_source_word_forms": "乘坐舒适性"
+  },
+  {
+    "card_id": "CN-VEH-32",
+    "zh_display": "乘客压力舒适性",
+    "en_original": "Passenger Pressure Comfort",
+    "explanation": "旅客对乘车气压环境的舒适感受。",
+    "distinction": "是乘车舒适性的一个侧面；原刊高速磁浮语境。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ijm20210400000_27642775.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ijm.2021.104029",
+        "url": "https://doi.org/10.12677/ijm.2021.104029"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "杜迎春、张芯茹、李奎、梅元贵：《基于乘客压力舒适性的单线高速磁浮交通隧道净空面积初步研究》，力学研究 2021,10(4):294–304，2021-12-31；p294/L6、L24–25题名；p295/L49–51许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p294/L6、L24–25题名；p295/L49–51许可",
+    "en_verification_status": "SOURCE_RESEARCH_WORD_FORM",
+    "source_publication_doi": "10.12677/ijm.2021.104029",
+    "zh_source_word_forms": "乘客压力舒适性"
+  },
+  {
+    "card_id": "CN-VEH-33",
+    "zh_display": "热舒适",
+    "en_original": "Thermal Comfort",
+    "explanation": "人对周围温热环境的舒适感受。",
+    "distinction": "列车车厢是应用之一；不等同空调设备。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/hjce_2752688.pdf"
+      },
+      {
+        "label": "DOI 10.12677/hjce.2026.158204",
+        "url": "https://doi.org/10.12677/hjce.2026.158204"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "宋恒赛、赵春雨、付旭：《复杂热环境下辐射板供暖传热机制与应用综述》，土木工程 2026,15(8):92–101，2026-08-12；p92/L18、p93/L39–40关键词；p93/L41–43许可；p96/L155–159列车应用。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p92/L18、p93/L39–40关键词；p93/L41–43许可；p96/L155–159列车应用",
+    "en_verification_status": "SOURCE_RESEARCH_WORD_FORM",
+    "source_publication_doi": "10.12677/hjce.2026.158204",
+    "zh_source_word_forms": "热舒适"
+  },
+  {
+    "card_id": "CN-VEH-34",
+    "zh_display": "列车内空气质量",
+    "en_original": "air quality inside the train",
+    "explanation": "反映列车内部空气环境状况的概念。",
+    "distinction": "不等同检测、调控设备或乘坐舒适性。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/jsta2025132_12960423.pdf"
+      },
+      {
+        "label": "DOI 10.12677/jsta.2025.132009",
+        "url": "https://doi.org/10.12677/jsta.2025.132009"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "周森、张梓劲、郭倩茹、刘梦星：《列车车厢空气质量环境智能检测和调控系统》，传感器技术与应用 2025,13(2):67–76，2025-03-07；p67/L12、L27双语摘要；p68/L36–38许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p67/L12、L27双语摘要；p68/L36–38许可",
+    "en_verification_status": "SOURCE_RESEARCH_WORD_FORM",
+    "source_publication_doi": "10.12677/jsta.2025.132009",
+    "zh_source_word_forms": "列车内空气质量"
+  },
+  {
+    "card_id": "CN-BT2-01",
+    "zh_display": "公跨铁立交桥",
+    "en_original": "",
+    "explanation": "道路从铁路上方跨越的立体交叉桥梁类别。",
+    "distinction": "与铁路道路两用桥分类不同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202607/t20260710_4209314.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路建设工程竣工验收管理办法（交通运输部令2026年第12号）》，2026-06-22；第18条第2项。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第18条第2项",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-BT2-02",
+    "zh_display": "铁路、道路两用桥",
+    "en_original": "",
+    "explanation": "同时服务铁路和道路交通的桥梁类别。",
+    "distinction": "与立交桥分类角度不同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=364"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国务院：《铁路安全管理条例（国务院令639号）》，2013-08-17；第27、40、92条。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第27、40、92条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-BT2-03",
+    "zh_display": "铁路悬索桥",
+    "en_original": "",
+    "explanation": "供铁路交通的一类悬索桥。",
+    "distinction": "与斜拉桥类别不同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/hjce_2752571.pdf"
+      },
+      {
+        "label": "DOI 10.12677/hjce.2026.154093",
+        "url": "https://doi.org/10.12677/hjce.2026.154093"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "杨文博、陈宁：《千米级斜拉桥在各类环境荷载作用下的梁端变位特征》，土木工程 2026,15(4):189–201，2026-04-20；p190/PDF2 L65；p190 L44–46许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p190/PDF2 L65；p190 L44–46许可",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/hjce.2026.154093",
+    "zh_source_word_forms": "铁路悬索桥"
+  },
+  {
+    "card_id": "CN-BT2-04",
+    "zh_display": "框架桥",
+    "en_original": "",
+    "explanation": "按框架形式归类的一类桥梁。",
+    "distinction": "与梁式桥分类描述有所区别。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/hjce20241310_92751976.pdf"
+      },
+      {
+        "label": "DOI 10.12677/hjce.2024.1310205",
+        "url": "https://doi.org/10.12677/hjce.2024.1310205"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "甘生俊、唐梅：《铁路桥梁建造技术全流程施工工艺智能化升级改造研究》，土木工程 2024,13(10):1879–1886，2024-10-22；p1881/PDF3 L72；p1880/PDF2 L44–46许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p1881/PDF3 L72；p1880/PDF2 L44–46许可",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/hjce.2024.1310205",
+    "zh_source_word_forms": "框架桥"
+  },
+  {
+    "card_id": "CN-BT2-05",
+    "zh_display": "岩溶隧道",
+    "en_original": "Karst Tunnel",
+    "explanation": "岩溶环境中的隧道类别。",
+    "distinction": "与按地形分类的山岭隧道不等同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/hjce20190700000_90192185.pdf"
+      },
+      {
+        "label": "DOI 10.12677/hjce.2019.87144",
+        "url": "https://doi.org/10.12677/hjce.2019.87144"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "闫明超：《岩溶大断面隧道开挖施工参数比选及现场实测分析》，土木工程 2019,8(7):1237–1244，2019-09-27；p1237/PDF1 L18–19、p1238/PDF2 L34–35关键词；L36–38许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p1237/PDF1 L18–19、p1238/PDF2 L34–35关键词；L36–38许可",
+    "en_verification_status": "SOURCE_RESEARCH_WORD_FORM",
+    "source_publication_doi": "10.12677/hjce.2019.87144",
+    "zh_source_word_forms": "岩溶隧道"
+  },
+  {
+    "card_id": "CN-BT2-06",
+    "zh_display": "特大桥",
+    "en_original": "",
+    "explanation": "按规模归类的大型桥梁名称。",
+    "distinction": "与按结构归类的桥型不同；历史文书词形。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://jtt.hunan.gov.cn/jtt/jjzdgz/aqsc/zcfg_2/gdjt/202103/t20210330_15136080.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "原铁道部：《铁路技术管理规程（原铁道部令第29号，历史词形）》，2006-10-25；第20条第1项 L179。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第20条第1项 L179",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "司法部历史规章索引：发布日期旁证",
+        "url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/200703/t20070320_144322.html"
+      }
+    ],
+    "source_context_notice": "旁证仅限所列出处及词形，来源权利独立；不将两个来源拼称同源或官方译名。"
+  },
+  {
+    "card_id": "CN-BT2-07",
+    "zh_display": "明洞",
+    "en_original": "",
+    "explanation": "地表附近形成覆盖式洞体的一类隧道相关构筑物。",
+    "distinction": "不等同隧道总称；历史文书词形。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式原文",
+        "url": "https://jtt.hunan.gov.cn/jtt/jjzdgz/aqsc/zcfg_2/gdjt/202103/t20210330_15136080.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "原铁道部：《铁路技术管理规程（原铁道部令第29号，历史词形）》，2006-10-25；第376条第6项 L5431。正式文书原词形依据中国著作权法第五条第一项；不扩及技术标准、新闻、第三方素材或网站其他内容，不判断现行效力。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "第376条第6项 L5431",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "司法部历史规章索引：发布日期旁证",
+        "url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/200703/t20070320_144322.html"
+      }
+    ],
+    "source_context_notice": "旁证仅限所列出处及词形，来源权利独立；不将两个来源拼称同源或官方译名。"
+  },
+  {
+    "card_id": "CN-BT2-08",
+    "zh_display": "单线隧道",
+    "en_original": "Single-Line Tunnel",
+    "explanation": "供单条铁路线路通过的一类隧道。",
+    "distinction": "与按长度或环境分类不同。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ojtt20180300000_17198871.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ojtt.2018.73016",
+        "url": "https://doi.org/10.12677/ojtt.2018.73016"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "杨军、李人宪：《单线隧道缓冲结构参数的优化》，交通技术 2018,7(3):129–139，2018-05-17；p129/PDF1 L3–4、L20–21双语题名；p130/PDF2 L35–37许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p129/PDF1 L3–4、L20–21双语题名；p130/PDF2 L35–37许可",
+    "en_verification_status": "SOURCE_RESEARCH_WORD_FORM",
+    "source_publication_doi": "10.12677/ojtt.2018.73016",
+    "zh_source_word_forms": "单线隧道"
+  },
+  {
+    "card_id": "CN-BT2-09",
+    "zh_display": "水下隧道",
+    "en_original": "",
+    "explanation": "水域下方的隧道类别。",
+    "distinction": "与按长度或线路数分类不互斥。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ojtt_2760920.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ojtt.2025.145061",
+        "url": "https://doi.org/10.12677/ojtt.2025.145061"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "龙浩宇、钱勇进、杨亦文：《泥水盾构工程尾水处理利用技术研究综述》，交通技术 2025,14(5):617–623，2025-09-04；p618/PDF2 L49、L64；L45–47许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p618/PDF2 L49、L64；L45–47许可",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/ojtt.2025.145061",
+    "zh_source_word_forms": "水下隧道"
+  },
+  {
+    "card_id": "CN-BT2-10",
+    "zh_display": "特长隧道",
+    "en_original": "",
+    "explanation": "按长度归类的较长隧道名称。",
+    "distinction": "区别按环境的分类方式。",
+    "scope": "一般铁路术语参考；非官方审定术语、标准正文或实际业务、设计、维修、运行及安全依据。",
+    "zh_name_basis": "原刊实际中文词形；非审定术语及官方译名",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊",
+        "url": "https://pdf.hanspub.org/ojtt2025131_72810190.pdf"
+      },
+      {
+        "label": "DOI 10.12677/ojtt.2025.131007",
+        "url": "https://doi.org/10.12677/ojtt.2025.131007"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "张泽东：《山区高速列车通过大坡度长大隧道车外压力波动影响》，交通技术 2025,13(1):69–83，2025-03-26；p69/L11、13，p70/PDF2 L55；L49–51许可。原刊版权署名为作者及 Hans Publishers Inc.（以原页面为准），CC BY 4.0。本项目保留词形、出处与权利说明，独立撰写浅释、辨析；未转录原文正文、图表或技术要求。",
+    "source_region": "CN",
+    "source_locator": "p69/L11、13，p70/PDF2 L55；L49–51许可",
+    "en_verification_status": "UNVERIFIED_RESEARCH_ENGLISH",
+    "source_publication_doi": "10.12677/ojtt.2025.131007",
+    "zh_source_word_forms": "特长隧道"
+  }
+]

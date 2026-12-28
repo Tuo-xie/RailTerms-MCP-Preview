@@ -1,0 +1,138 @@
+"""Optional offline introductory knowledge-card example. SPDX-License-Identifier: Apache-2.0"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+from typing import Any
+
+DIGEST = "299761f2e2a2b66b5bc4afca6c167e128d353cb10a3051c6aec3b99c654a5d13"
+NOTICE = "仅供一般教育。非审定术语、标准定义或现场业务依据；中英文不一定可互换。"
+FILENAME = "KNOWLEDGE-CARDS.md"
+
+
+def _rows(section: str, count: int, width: int) -> list[list[str]]:
+    rows = [[cell.strip() for cell in line.strip("|").split("|")]
+            for line in section.splitlines() if line.startswith("| ")]
+    if len(rows) != count + 2 or any(len(r) != width for r in rows):
+        raise ValueError("教育卡表结构不符合固定版本")
+    return rows[2:]
+
+
+def _links(text: str) -> list[dict[str, str]]:
+    # These are literal links in the hash-pinned local Markdown; never opened.
+    return [{"label": label, "url": url}
+            for label, url in re.findall(r"\[([^\]]+)\]\((https://[^\s)]+)\)", text)]
+
+
+def _card(card_id: str, zh: str, en: str, explanation: str, distinction: str,
+          scope: str, name_basis: str, license_id: str, attribution: str,
+          source: str) -> dict[str, Any]:
+    links = _links(source)
+    license_links = [link["url"] for link in links if link["url"].startswith("https://creativecommons.org/")
+                     and "legalcode" not in link["url"]]
+    if len(set(license_links)) != 1:
+        raise ValueError("教育卡许可链接缺失或冲突")
+    return {"card_id": card_id, "zh_display": zh, "en_original": en,
+            "explanation": explanation, "distinction": distinction, "scope": scope,
+            "zh_name_basis": name_basis, "source_license": license_id,
+            "source_links": links, "license_url": license_links[0], "attribution_and_changes": attribution}
+
+
+def load_cards() -> list[dict[str, Any]]:
+    # Universal-newline read: same UTF-8/LF pin as the existing metadata example.
+    text = Path(__file__).with_name(FILENAME).read_text(encoding="utf-8")
+    if hashlib.sha256(text.encode()).hexdigest() != DIGEST:
+        raise ValueError("教育知识卡校验失败，请检查随附的 KNOWLEDGE-CARDS.md")
+    parts = re.split(r"^## [123]\. .*\n", text, flags=re.M)
+    if len(parts) != 4:
+        raise ValueError("教育卡章节结构不符合固定版本")
+    _, general, research, statistics = parts
+    cards = []
+    general_attribution = general.split("**来源与许可：**", 1)[1].strip()
+    for label, explanation, distinction, source in _rows(general, 7, 4):
+        zh, en = label.split(" · ", 1)
+        card_id = re.search(r"\bQ\d+\b", source).group()
+        basis = ("中文编辑拟称；来源无中文站点标题" if "中文编辑拟称" in zh
+                 else "中文站点标题（非审定译名）")
+        if "繁简转换" in distinction:
+            basis += "；繁简转换"
+        cards.append(_card(card_id, zh, en, explanation, distinction,
+                           "一般教育概念；社区结构化数据，非专业审定", basis,
+                           "CC0-1.0", general_attribution, source + "\n" + general_attribution))
+
+    attribution = research.split("**来源、署名与改动（CC BY 4.0）：**", 1)[1].strip()
+    source_lines = [line for line in attribution.splitlines() if line.startswith("- ")]
+    if len(source_lines) != 2:
+        raise ValueError("研究卡归属条数错误")
+    common = attribution.split("\n\n")[-1]
+    for (label, explanation, distinction), source in zip(_rows(research, 2, 3), source_lines):
+        zh, en = label.split(" · ", 1)
+        card_id = re.search(r"https://doi.org/([^\s)]+)", source).group(1)
+        credit = source + "\n\n" + common
+        cards.append(_card(card_id, zh, en, explanation, distinction,
+                           "论文作者用语/研究背景；非普遍中英对译或规范定义",
+                           "原刊中文关键词", "CC-BY-4.0", credit, credit))
+
+    stats_body = statistics.split("\n---\n", 1)[0]
+    stats_scope, attribution = stats_body.split("**来源、署名与修改（CC BY 3.0 IGO）：**", 1)
+    scope = next(line for line in stats_scope.splitlines() if line.startswith("示例为"))
+    credit = attribution.strip()
+    for zh, en_locator, combined in _rows(stats_scope, 2, 3):
+        en, card_id, page = en_locator.rsplit("，", 2)
+        # The pinned rows explicitly distinguish the unit from a different indicator.
+        sentences = re.split(r"(?<=。)", combined)
+        if len(sentences) < 3 or not sentences[-2]:
+            raise ValueError("统计单位卡区别字段缺失")
+        distinction = sentences[-2]
+        explanation = "".join(sentences[:-2])
+        card = _card(card_id, zh, en, explanation, distinction, scope,
+                     "跨来源中文教学单位名；非国际出版物正式中译",
+                     "CC-BY-3.0-IGO", credit, credit)
+        card["source_locator"] = f"{card_id}，{page}"
+        cards.append(card)
+    if len(cards) != 11 or len({c["card_id"] for c in cards}) != 11:
+        raise ValueError("教育知识卡数量或编号错误")
+    return cards
+
+
+def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
+    key = query.strip().casefold()
+    hits = []
+    for card in cards:
+        # Bare editorial display name is a convenience, not another translation/alias.
+        fields = (card["card_id"], card["zh_display"], card["en_original"],
+                  card["zh_display"].removesuffix("（中文编辑拟称）"))
+        if key and any(key == value.casefold() for value in fields):
+            hits.append(card)
+    return {"status": ("AMBIGUOUS" if len(hits) > 1 else "EDUCATION_CARD" if hits else "NOT_FOUND"),
+            "notice": NOTICE + (" 同名候选请按来源编号另查，不自动选择。" if len(hits) > 1 else ""),
+            "items": hits}
+
+
+def main():
+    parser = argparse.ArgumentParser(description="离线查询11张铁路入门知识卡", allow_abbrev=False)
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--lookup", metavar="QUERY")
+    modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")
+    args = parser.parse_args()
+    cards = load_cards()
+
+    def lookup_education_card(query: str) -> dict[str, Any]:
+        """按完整来源 ID、中文教学显示名或英文原词形查教育卡；不生成解释或推断同义。"""
+        return lookup_cards(cards, query)
+
+    if args.lookup is not None:
+        print(json.dumps(lookup_education_card(args.lookup), ensure_ascii=False, indent=2))
+        return
+    from mcp.server.fastmcp import FastMCP
+    from mcp.types import ToolAnnotations
+
+    server = FastMCP("RailTerms Education Cards", log_level="WARNING")
+    server.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,
+                                             openWorldHint=False, idempotentHint=True))(lookup_education_card)
+    server.run(transport="stdio")
+
+
+if __name__ == "__main__":
+    main()

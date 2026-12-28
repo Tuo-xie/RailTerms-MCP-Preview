@@ -2,9 +2,9 @@
 
 先读[铁路入门知识卡](KNOWLEDGE-CARDS.md)，可查看 11 项通俗概念与区别、原始来源和各自许可；非审定术语，随源码阅读，不包含在 Python 安装包。
 
-补充阅读：[第二组 20 张知识卡](KNOWLEDGE-CARDS-2.md)，共 31 张教育卡。第二组目前仅供阅读，尚未接入下述查询示例。
+补充阅读：[第二组 20 张知识卡](KNOWLEDGE-CARDS-2.md)，共 31 张教育卡。两组均可通过下述独立查询示例读取。
 
-## 查询 11 张铁路入门知识卡（独立可选）
+## 查询 31 张铁路入门知识卡（独立可选）
 
 从源码目录用 Python 3.11 或以上按完整词形查询；返回通俗解释、区别、名称/语境限制、来源链接及完整归属说明。不需要网络或新增依赖。
 
@@ -12,11 +12,13 @@
 python examples/education/card_demo.py --lookup 人公里
 python examples/education/card_demo.py --lookup "passenger train"
 python examples/education/card_demo.py --lookup Q830565
+python examples/education/card_demo.py --lookup "10.12677/sd.2020.101002"
+python examples/education/card_demo.py --lookup "10.12677/sd.2020.101002#keyword-2"
 ```
 
 明确启用独立 MCP 客户端时，使用 Python 解释器和脚本绝对路径，附 `--stdio`；唯一只读工具 `lookup_education_card`，示例输入 `{"query":"A.V-06"}`。不改变默认五工具、原 `lookup_metadata` 或安装包。移除此独立进程即可关闭。
 
-只匹配完整来源 ID（QID、论文 DOI、国际统计条目编号）、中文教学显示名或英文原词形，不自动选择同名候选；空白、任意长句、简称或未命中均无解释。两个中文编辑拟称保留可见标记，研究和统计单位仍有语境限制。数据唯一来源是随附的固定摘要 `KNOWLEDGE-CARDS.md`；校验失败拒绝启动，不能指定其他文件。每次返回的上游归属和许可保留原卡说明，软件 Apache-2.0 不改变其权利。
+只匹配完整卡片 ID（QID、论文 DOI 加原刊关键词顺序 `#keyword-N`、国际统计条目编号）、裸论文 DOI、中文教学显示名或英文原词形。旧裸 DOI 仍可查询；同一篇论文有多个词形时返回 `AMBIGUOUS` 和全部卡片，不自动选择，再按唯一卡片 ID 查询即可。空白、任意长句、简称或未命中均无解释。四个中文编辑拟称保留可见标记，研究和统计单位仍有语境限制。数据唯一来源是随附的两个固定摘要 `KNOWLEDGE-CARDS.md` 和 `KNOWLEDGE-CARDS-2.md`；任一文件缺失或校验失败拒绝启动，不能指定其他文件。每次返回的上游归属和许可保留原卡说明，软件 Apache-2.0 不改变其权利。
 
 真实 SDK 验收：`python examples/education/check_cards.py`（使用现有 MCP 依赖）。
 

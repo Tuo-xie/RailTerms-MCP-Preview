@@ -804,7 +804,7 @@ def _extended_cards(filename=EXTENDED_FILENAME, digest=EXTENDED_DIGEST, count=58
 
 
 SUPPLEMENT_FILE = "ENGLISH-RESEARCH-EVIDENCE.json"
-SUPPLEMENT_SHA = "3d890de213d7b70f983b581411d8693903ad8ca095ca9f9ce754e9194d8de70e"
+SUPPLEMENT_SHA = "24da9f7addc0624b18f9b166ec78757f167aa49827c0b6646af2977c37e7227b"
 NEW_FILE = "KNOWLEDGE-CARDS-17-EXTENDED.json"
 NEW_SHA = "1c85f0a85e74def3fb6411ec33046a9a723c43a322521c36c25a8338c03b8790"
 
@@ -816,7 +816,7 @@ def _research_evidence(cards):
     if hashlib.sha256(raw).hexdigest() != SUPPLEMENT_SHA:
         raise ValueError("研究英文补证校验失败")
     rows = json.loads(raw, object_pairs_hook=_unique_json_pairs)
-    if not isinstance(rows, list) or len(rows) != 8:
+    if not isinstance(rows, list) or len(rows) != 9:
         raise ValueError("研究英文补证数量错误")
     by_id = {c["card_id"]:c for c in cards}
     seen = set()
@@ -849,7 +849,7 @@ def _research_evidence(cards):
         if index: forms.add(key)
         card["independent_research_english"] = row
         seen.add(row["card_id"])
-    if sum(c.get("independent_research_english",{}).get("recommended_index",False) for c in cards)!=6:
+    if sum(c.get("independent_research_english",{}).get("recommended_index",False) for c in cards)!=7:
         raise ValueError("研究英文索引数量错误")
 
 def research_english_form(card):
@@ -927,6 +927,9 @@ def load_cards() -> list[dict[str, Any]]:
     cards += _extended_cards("KNOWLEDGE-CARDS-18-EXTENDED.json","3f2f794fa63bd966803ffd174530c9b9aab658731380b5d38423e01044f1502e",15)
     if len(cards)!=378 or len({c["card_id"] for c in cards})!=378:
         raise ValueError("全部知识卡数量或编号错误")
+    cards += _extended_cards("KNOWLEDGE-CARDS-19-EXTENDED.json","e5b253f8e6c8cdc2c96e70031adc13deda28e59ff61affc613722623d7f2918d",17)
+    if len(cards)!=395 or len({c["card_id"] for c in cards})!=395:
+        raise ValueError("全部知识卡数量或编号错误")
     _research_evidence(cards)
     return cards
 
@@ -951,7 +954,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询378张铁路术语参考卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询395张铁路术语参考卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")

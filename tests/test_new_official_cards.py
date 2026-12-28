@@ -16,12 +16,12 @@ class NewOfficialCardsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.cards=card_demo.load_cards()
-        cls.new=cls.cards[363:]
+        cls.new=cls.cards[363:378]
         cls.by_id={c["card_id"]:c for c in cls.new}
         cls.navigator=nav.Navigator(cls.cards)
 
     def test_count_and_distinct_word_forms(self):
-        self.assertEqual(len(self.cards),378)
+        self.assertEqual(len(self.cards),395)
         self.assertEqual(len(self.by_id),15)
         self.assertEqual(Counter(c["card_id"].split("-")[1] for c in self.new),{"PUB":6,"STAT2":4,"GREEN2":2,"LINE2":3})
         seen={nav.norm(v) for c in self.cards[:363] for _,v in nav.forms(c)}
@@ -61,6 +61,6 @@ class NewOfficialCardsTests(unittest.TestCase):
         self.assertIn("财务发票语境不同",self.by_id["CN-PUB-05"]["distinction"])
         self.assertIn("不直接代表某种正式认证", self.by_id["CN-GREEN2-01"]["distinction"])
         self.assertIn("不确认为当前统计口径",self.by_id["CN-STAT2-01"]["attribution_and_changes"])
-        self.assertEqual(sum("independent_research_english" in c for c in self.cards),8)
+        self.assertEqual(sum("independent_research_english" in c for c in self.cards),9)
 
 if __name__=="__main__":unittest.main()

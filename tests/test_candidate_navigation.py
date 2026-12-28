@@ -99,7 +99,7 @@ class CandidateTests(unittest.TestCase):
         self.check("", "NOT_FOUND")
         self.check("铁"*1001,"INVALID_QUERY")
     def test_exact_is_unchanged(self):
-        self.assertEqual(len(self.cards),378)
+        self.assertEqual(len(self.cards),395)
         self.assertEqual(card_demo.lookup_cards(self.cards,"轨道电路")["status"],"EDUCATION_CARD")
         self.assertEqual(card_demo.lookup_cards(self.cards,"我想了解轨道电路")["status"],"NOT_FOUND")
     def test_actual_cli(self):
@@ -335,8 +335,8 @@ class CandidateTests(unittest.TestCase):
             rejected()
 
     def test_new_325_scope_count(self):
-        self.assertEqual(len(self.cards),378)
-        self.assertEqual(len({c["card_id"] for c in self.cards}),378)
+        self.assertEqual(len(self.cards),395)
+        self.assertEqual(len({c["card_id"] for c in self.cards}),395)
 
     def test_actual_stdio_sdk(self):
         from mcp import ClientSession,StdioServerParameters
@@ -374,7 +374,7 @@ class CandidateTests(unittest.TestCase):
                             data=hit.structuredContent or json.loads(hit.content[0].text)
                             if "result" in data:data=data["result"]
                             self.assertEqual(data["status"],"LEXICAL_CANDIDATE")
-                            self.assertEqual(data["data_commit"],"0de0785c18c14fd51d17fa911020d0a5c5e6a97c")
+                            self.assertEqual(data["data_commit"],"bfd0b4ac06c0a713872b254dfd081979f8a5cd50")
                             self.assertEqual([i["card_id"] for i in data["items"]],[card["card_id"]])
                             self.assertNotIn("explanation",data["items"][0])
                         noeu=await session.call_tool("find_education_candidates",{"query":card["en_original"],"rail_context":True})
@@ -390,7 +390,7 @@ class CandidateTests(unittest.TestCase):
                             data=hit.structuredContent or json.loads(hit.content[0].text)
                             if "result" in data:data=data["result"]
                             self.assertEqual(data["status"],"LEXICAL_CANDIDATE")
-                            self.assertEqual(data["data_commit"],"0de0785c18c14fd51d17fa911020d0a5c5e6a97c")
+                            self.assertEqual(data["data_commit"],"bfd0b4ac06c0a713872b254dfd081979f8a5cd50")
                             self.assertEqual([i["card_id"] for i in data["items"]],[card["card_id"]])
                             self.assertEqual(data["items"][0]["source_region"],"CN")
                             self.assertNotIn("explanation",data["items"][0])

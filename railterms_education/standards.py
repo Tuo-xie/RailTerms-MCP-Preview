@@ -33,7 +33,7 @@ HOSTS = {"std.sacinfo.org.cn", "std.samr.gov.cn", "openstd.samr.gov.cn", "source
          "www.beijing.gov.cn", "www.mohurd.gov.cn", "www.yuxi.gov.cn", "zwfw.nra.gov.cn", "edu.sh.gov.cn", "www.ndls.org.cn"}
 ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}", re.ASCII)
 # Pinned after all reviewed metadata batches are present; no arbitrary input path.
-DATA_SHA256 = "eecee075d4c271ac8631b96fab110433ce08dcb21bd5263365092e5105e1b6d9"
+DATA_SHA256 = "14b990e34debc14bfed5f0c35aa302c05f86af9f03ce9f767b9b6cb59d88f021"
 RESOURCE = "standard_references.json"
 
 

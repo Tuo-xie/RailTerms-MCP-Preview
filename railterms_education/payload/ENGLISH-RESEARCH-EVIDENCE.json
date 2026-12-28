@@ -198,5 +198,30 @@
     "scope": "区域综合物流需求统计，非铁路限定，不能证明铁路法规统计专名的英文；仅弱线索。不得输出原研究预测值、公式或统计合规指导。",
     "changes": "只补记研究英文词形及出处与独立限定说明；不改变原卡解释、许可、中文官方出处或原官方英译空值；新编说明CC BY4.0。",
     "notice": "仅范围受限研究线索，不作为英译或检索词；原卡英文与权利不变。"
+  },
+  {
+    "card_id": "CN-CORE-06",
+    "zh_display": "道床",
+    "baseline_en_original": "",
+    "baseline_source_license": "CC-BY-4.0",
+    "independent_research_en": "ballast-bed",
+    "decision": "VERIFIED_RESEARCH_CONTEXTUAL_FORM",
+    "recommended_index": true,
+    "source": {
+      "authors": "王猛、戚志刚、赵文博",
+      "title": "基于劣化趋势模型的轨道病害识别方法研究",
+      "journal": "交通技术 2023,12(6):532–542",
+      "published": "2023-11-29",
+      "doi": "10.12677/ojtt.2023.126058",
+      "url": "https://pdf.hanspub.org/ojtt20230600000_61692177.pdf",
+      "word_form_locator": "p532 L14/16/18 中文；p533 L36/40/44 英文；L40独立名词词形 ballast-bed",
+      "source_license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_locator": "p533 L49–51",
+      "rights_holder": "2023 author(s) and Hans Publishers Inc."
+    },
+    "scope": "有砟铁路研究上下文中的实际词形；不外推所有轨道类型、工程构造、参数或官方译名。",
+    "changes": "仅附加研究英文词形、出处、权利与限定；原卡英文、解释和许可不变；新编说明CC BY4.0。",
+    "notice": "独立学术出处；非官方审定译名。原卡英文与原卡权利不变。"
   }
 ]

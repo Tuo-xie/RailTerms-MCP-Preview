@@ -1,18 +1,18 @@
-# RailTerms-MCP（无数据技术预览 `v0.1.0-preview.1`）
+# RailTerms-MCP（技术预览 `v0.1.0-preview.1`）
 
 [English](README.en.md)
 
 **RailTerms-MCP** 是一个本地离线运行的标准目录与生命周期查询 MCP（Model Context Protocol）服务端框架。
 
 > **重要边界与许可声明**
-> - **当前版本**：技术预览版 `v0.1.0-preview.1`（Python 包版本 `0.1.0a1`），采用 **Apache License 2.0** 开源（见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)）。
+> - **当前版本**：技术预览版 `v0.1.0-preview.1`（Python 包版本 `0.1.0a1`），代码和项目文档采用 **Apache License 2.0** 开源（见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)）。
 > - **无内置真实标准数据**：本预览版**不包含**任何真实国家/行业标准目录、标准条文或术语草稿。默认启动为空目录模式，您可通过 `--catalog` 加载受信任的本地 `catalog-v1` JSON 文件，或使用仓库附带的虚构样例 [examples/fictional.json](examples/fictional.json) 进行功能体验。
 > - **使用边界**：仅供软件开发测试、文献辅助核查与学习演示，**严禁用于现场行车、施工、验收或任何安全关键决策**。
 > - **数据与隐私**：服务端本地离线运行，不主动联网、不解析外部链接；若接入连接云端大模型的 MCP 客户端，您的提问与工具返回结果会被客户端发送到对应模型服务商。
 
 ---
 
-[可选教育示例](examples/education/README.md)可在源码目录按 QID、英文标签或中文站点标题离线查源。站点标题不作审定译名。0.1.0a1 安装包不含此示例。
+源码中的[可选教育示例](examples/education/README.md)含真实开放元数据，可分别查询 Wikidata 站点标题（CC0）和原刊双语关键词（CC BY 4.0）。两者均不作审定译名。0.1.0a1 安装包不含示例、真实标准或审定术语数据。
 
 ## 核心能力（五工具与生命周期引擎）
 

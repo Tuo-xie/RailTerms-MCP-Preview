@@ -48,6 +48,10 @@ python examples/education/card_demo.py --lookup 列车公里
 
 真实 SDK 验收：`python examples/education/check_cards.py`（使用现有 MCP 依赖）。
 
+## 自然问句中的已知词形（独立可选）
+
+[字面候选导航使用说明与独立验收](README-candidate-navigation.md)：可从含已知词形的自然问句返回卡片候选及来源，再按卡片 ID 使用精确查询。它仍不是语义问答，未启用时不改变默认或现有查询服务。
+
 ## 从站点标题回查 Wikidata
 
 这个独立示例只随源码工作目录使用。安装包与默认五个工具保持原样。在仓库根目录执行以下命令，比较两个相似的英文字段，观察返回的 QID、中文站点标题和固定版本链接。

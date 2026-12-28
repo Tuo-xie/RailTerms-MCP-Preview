@@ -10,8 +10,8 @@ import sys
 import unicodedata
 from typing import Any
 
-BASE_COMMIT = "8661953c76c4e58e4c307746a1bdae4b6293f851"
-DEMO_SHA = "c6e2e41b30a46b1ee2b97a8901e3ed9a4ed6ac769ceedb177166f238de8b1f38"
+BASE_COMMIT = "4dabae0d8ff3641a2c50d8e18b9521ce3576f9c5"
+DEMO_SHA = "49402233d57bc8afdcbf4037a8f1378c2996d7c043bef51cfdac785dbfe9dd25"
 NOTICE = "仅为公开教育知识卡的字面候选导航；不提供定义、业务判断、设计、操作、检修或现行法规解释。并非语义检索或审定对译。"
 SUFFIXES = ("（中文编辑拟称）", "（跨来源中文教学名）", "（中文教学限定）")
 MAX_QUERY = 1000
@@ -42,8 +42,8 @@ def load_fixed_cards() -> list[dict[str,Any]]:
     if Path(card_demo.__file__).resolve()!=demo.resolve():
         raise ValueError("card_demo 路径不匹配")
     cards=card_demo.load_cards()
-    if len(cards)!=172 or len({c["card_id"] for c in cards})!=172:
-        raise ValueError("固定数据应为172个唯一卡片")
+    if len(cards)!=200 or len({c["card_id"] for c in cards})!=200:
+        raise ValueError("固定数据应为200个唯一卡片")
     return cards
 
 def forms(card: dict[str,Any]) -> list[tuple[str,str]]:
@@ -148,8 +148,8 @@ class Navigator:
         if len(groups)>MAX_ITEMS:
             return self.result("CLARIFY","候选过多，请拆分问题；不截断。")
         if ((china and any(self.cards[c].get("source_region")=="GB" for c in groups)) or
-            (gb and any(self.cards[c]["scope"].startswith("中国原刊") for c in groups)) or
-            (eu and any(self.cards[c].get("source_region")=="GB" or self.cards[c]["scope"].startswith("中国原刊") for c in groups))):
+            (gb and any((self.cards[c].get("source_region")=="CN" or self.cards[c]["scope"].startswith("中国原刊")) for c in groups)) or
+            (eu and any(self.cards[c].get("source_region")=="GB" or (self.cards[c].get("source_region")=="CN" or self.cards[c]["scope"].startswith("中国原刊")) for c in groups))):
             return self.result("CLARIFY","明确地区与候选来源语境不一致，须先确认地区。")
         # Rank evidence strength then longer full literal; stable first mention
         # and ID for ties. No numeric probabilities or auto-choice.
@@ -161,7 +161,7 @@ class Navigator:
         for cid in ordered:
             c=self.cards[cid]
             item={k:c[k] for k in ("card_id","zh_display","en_original","scope","zh_name_basis","source_license","source_links","license_url","attribution_and_changes")}
-            for k in ("source_region","source_doi","source_locator","zh_source_original","en_source_expansion","en_source_abbreviation","zh_name_source_links","zh_name_source_notice"):
+            for k in ("source_region","source_doi","source_locator","zh_source_original","en_source_expansion","en_source_abbreviation","zh_name_source_links","zh_name_source_notice","en_verification_status","concept_evidence"):
                 if k in c:item[k]=c[k]
             item["matches"]=groups[cid]
             item["evidence_label"]=min((h["evidence"] for h in groups[cid]),key=strength.get)
@@ -185,7 +185,7 @@ def main() -> int:
         else:print(json.dumps({"status":"DATA_ERROR","reason":str(e),"items":[]},ensure_ascii=False))
         return 2
     def find_education_candidates(query: str,rail_context: bool=False)->dict[str,Any]:
-        """字面导航172张公开教育卡。rail_context仅在调用者明确铁路教育背景时设true；欧盟卡仅在问题明确包含欧盟/EU/European Union时纳入；返回候选及来源，非定义/专业/操作答案。"""
+        """字面导航200张公开教育卡。rail_context仅在调用者明确铁路教育背景时设true；欧盟卡仅在问题明确包含欧盟/EU/European Union时纳入；返回候选及来源，非定义/专业/操作答案。"""
         return nav.search(query,rail_context)
     if args.find is not None:
         print(json.dumps(find_education_candidates(args.find,args.rail_context),ensure_ascii=False,indent=2))

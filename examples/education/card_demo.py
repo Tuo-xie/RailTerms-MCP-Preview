@@ -27,6 +27,10 @@ NINTH_FILENAME = "KNOWLEDGE-CARDS-9-EU.md"
 NINTH_DIGEST = "fe86be17d651152d9355635a11032932867fb80ea28c9d082c5b3cc2c9bf4cb9"
 TENTH_FILENAME = "KNOWLEDGE-CARDS-10.md"
 TENTH_DIGEST = "35f6ac90fd08460c4b8463a468eddd98ea36e7aa7044f5c3ae1bf40cfe6f9d81"
+ELEVENTH_FILENAME = "KNOWLEDGE-CARDS-11-CN.md"
+ELEVENTH_DIGEST = "7316db3c533c852cd855d99283b11846dd108d7acf9c20209b26784603d3b02f"
+CN_LEGAL_LABEL = "PRC Copyright Law Article 5(1) official legal-document exclusion"
+CN_LEGAL_URL = "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
 EU_REUSE_LABEL = "EUR-Lex legal-document reuse"
 EU_REUSE_URL = "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
 OGL_URL = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
@@ -56,6 +60,8 @@ def _card(card_id: str, zh: str, en: str, explanation: str, distinction: str,
         license_links = [link["url"] for link in links if link["url"] == OGL_URL]
     if license_id == EU_REUSE_LABEL:
         license_links = [link["url"] for link in links if link["url"] == EU_REUSE_URL]
+    if license_id == CN_LEGAL_LABEL:
+        license_links = [link["url"] for link in links if link["url"] == CN_LEGAL_URL]
     if len(set(license_links)) != 1:
         raise ValueError("教育卡许可链接缺失或冲突")
     return {"card_id": card_id, "zh_display": zh, "en_original": en,
@@ -447,6 +453,41 @@ def _tenth_research_cards(document: str) -> list[dict[str, Any]]:
     return cards
 
 
+def _cn_legal_cards(section: str) -> list[dict[str, Any]]:
+    attribution = section.split("**原始正式文书及权利依据：**", 1)[1].split("[教育示例]", 1)[0].strip()
+    source_lines = [line for line in attribution.splitlines() if line.startswith("- ")]
+    if len(source_lines) != 3:
+        raise ValueError("中国正式文书归属数量错误")
+    common = next(line for line in attribution.splitlines() if line.startswith("上游来源权利依据："))
+    by_url = {_links(line)[0]["url"]: line for line in source_lines}
+    if len(by_url) != 3:
+        raise ValueError("中国正式文书归属冲突")
+    expected_ids = ({f"CN-F-{i:02}" for i in (1, *range(3, 14))}
+                    | {f"CN-P-{i:02}" for i in range(1, 13)}
+                    | {f"CN-L-{i}" for i in range(1, 5)})
+    explicit = {"CN-P-10", *(f"CN-L-{i}" for i in range(1, 5))}
+    cards = []
+    for cid, zh, en, explanation, distinction, source in _rows(section, 28, 6):
+        links = _links(source)
+        if en != "—" or cid not in expected_ids or len(links) != 1 or links[0]["url"] not in by_url:
+            raise ValueError("中国正式文书词形或原文定位异常")
+        expected_ids.remove(cid)
+        credit = by_url[links[0]["url"]] + "\n\n" + common
+        basis = ("正式文书原中文词形；文书明确概念关系，独立教育简释" if cid in explicit
+                 else "正式文书实际中文词形；独立教育简释，非声称法条定义")
+        scope = ("中国大陆正式铁路法律文书原公布版本语境；仅一般教育，非审定术语、现行权益、法律意见或办理操作依据")
+        card = _card(cid, zh, "", explanation, distinction, scope, basis,
+                     CN_LEGAL_LABEL, credit, source + "\n" + credit)
+        card["source_region"] = "CN"
+        card["source_locator"] = source
+        card["en_verification_status"] = "UNVERIFIED_OFFICIAL_ENGLISH"
+        card["concept_evidence"] = "EXPLICIT_DOCUMENT_CONCEPT_RELATION" if cid in explicit else "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+        cards.append(card)
+    if expected_ids:
+        raise ValueError("中国正式文书卡编号缺失")
+    return cards
+
+
 def load_cards() -> list[dict[str, Any]]:
     _, general, research, statistics = _read_fixed(FILENAME, DIGEST)
     _, travel, rail, second_research = _read_fixed(SECOND_FILENAME, SECOND_DIGEST)
@@ -497,7 +538,9 @@ def load_cards() -> list[dict[str, Any]]:
     cards += _eu_governance_cards(ninth)
     tenth, = _read_fixed(TENTH_FILENAME, TENTH_DIGEST, sections=0)
     cards += _tenth_research_cards(tenth)
-    if len(cards) != 172 or len({c["card_id"] for c in cards}) != 172:
+    eleventh, = _read_fixed(ELEVENTH_FILENAME, ELEVENTH_DIGEST, sections=0)
+    cards += _cn_legal_cards(eleventh)
+    if len(cards) != 200 or len({c["card_id"] for c in cards}) != 200:
         raise ValueError("教育知识卡数量或编号错误")
     return cards
 
@@ -519,7 +562,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询172张铁路入门知识卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询200张铁路入门知识卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")
@@ -527,7 +570,7 @@ def main():
     cards = load_cards()
 
     def lookup_education_card(query: str) -> dict[str, Any]:
-        """按完整卡片ID、论文DOI、中文教学显示名、明确原刊中文或英文原词形或明确原刊展开词形/缩写查教育卡；不生成解释或推断同义。"""
+        """按完整卡片ID、论文DOI、中文教学显示名、正式文书原中文词形、明确原刊中文或英文原词形或明确原刊展开词形/缩写查教育卡；不生成解释或推断同义。"""
         return lookup_cards(cards, query)
 
     if args.lookup is not None:

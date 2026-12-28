@@ -19,12 +19,12 @@ from railterms_education.manifest import FILES, verify
 
 pkg=Path(railterms_education.__file__).resolve().parent
 assert pkg.is_relative_to(Path(sys.prefix).resolve())
-assert md.version("railterms-mcp-reference")=="0.1.4"
+assert md.version("railterms-mcp-reference")=="0.1.5"
 assert hashlib.sha256((pkg/"standard_references.json").read_bytes()).hexdigest()==DATA_SHA256
 verify(pkg/"payload")
-assert len(FILES)==18
+assert len(FILES)==20
 index=_load_index()
-assert len(index.by_id)==325 and len(index.records)==80 and sum(map(len,index.records.values()))==149
+assert len(index.by_id)==363 and len(index.records)==83 and sum(map(len,index.records.values()))==160
 bindir=Path(sys.executable).parent
 
 def decode(res):
@@ -56,7 +56,7 @@ async def main():
     r=await calls("railterms-standards","lookup_standard_references",q+extra)
     for query,answer in zip(extra,r[len(q):]):
         assert answer==index.lookup(query["query"]) and answer["status"]=="STANDARD_REFERENCES"
-    assert sum(len(x["items"]) for x in r[len(q):])==149
+    assert sum(len(x["items"]) for x in r[len(q):])==160
     assert r[0]["items"]==r[1]["items"] and r[0]["status"]=="STANDARD_REFERENCES"
     assert all(x["status_basis"]=="SNAPSHOT_ONLY" for x in r[0]["items"])
     assert any(x["amendments"] and x["status_as_of"]=="PARTIALLY_REVISED" for x in r[2]["items"])
@@ -83,6 +83,6 @@ async def main():
             script="from railterms_education.standards import main; main()"
             proc=subprocess.run([sys.executable,"-c",script,"--lookup","轨枕"],cwd=d,env={**os.environ,"PYTHONPATH":t},capture_output=True,text=True)
             assert proc.returncode==2 and not proc.stdout and "rejected" in proc.stderr
-    print(json.dumps({"standard_sdk_queries":len(r),"legacy_exact_sdk_queries":len(exact),"legacy_candidate_sdk_queries":len(nav),"tamper_rejections":2,"association_rows":149,"associated_cards":80,"unique_cards":325,"SDK":md.version("mcp"),"python":sys.version.split()[0]},ensure_ascii=False))
+    print(json.dumps({"standard_sdk_queries":len(r),"legacy_exact_sdk_queries":len(exact),"legacy_candidate_sdk_queries":len(nav),"tamper_rejections":2,"association_rows":160,"associated_cards":83,"unique_cards":363,"SDK":md.version("mcp"),"python":sys.version.split()[0]},ensure_ascii=False))
 
 if __name__=="__main__":asyncio.run(main())

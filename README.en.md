@@ -2,13 +2,13 @@
   <img src="assets/railterms-banner.svg" alt="RailTerms-MCP · Railway terminology reference" width="100%">
 </p>
 <p align="center">
-  <img src="assets/status.svg" alt="0.1.4 · 325 terms · Python 3.11+ · MCP stdio · Apache-2.0 code · CC BY 4.0 original explanations" width="900">
+  <img src="assets/status.svg" alt="0.1.5 · 363 terms · Python 3.11+ · MCP stdio · Apache-2.0 code · CC BY 4.0 original explanations" width="900">
 </p>
 <h1 align="center">RailTerms-MCP</h1>
 <p align="center">An open-source, independent railway terminology reference tool for the Chinese railway domain.</p>
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
-  <a href="releases/0.1.4/">Download</a> ·
+  <a href="releases/0.1.5/">Download</a> ·
   <a href="#mcp-integration">MCP integration</a> ·
   <a href="#data-and-licensing">Data &amp; licensing</a> ·
   <a href="README.md">中文</a>
@@ -24,14 +24,15 @@ RailTerms-MCP organizes Chinese railway terms into source-traceable reference ca
 | Candidate search | Match word forms with explicit railway and selected regional context |
 | Provenance | Original source, locator, source-specific rights and scope |
 | Offline reference | Local queries without network access after installing dependencies |
-| Standard references | 149 verified source associations across 80 term cards; separate version and check-date information |
+| Standard references | 160 verified source associations across 83 term cards; separate version and check-date information |
 | MCP integration | Three independent stdio services enabled by the client |
 
-The installable **0.1.4** reference package includes **325 terms**. Unverified English forms remain blank.
+The installable **0.1.5** reference package includes **363 terms**. Unverified English forms remain blank.
+Separate research-English evidence: six searchable source word forms and two scope-only, nonsearchable leads; no original English field or official translation claim is changed.
 
 ## Quick start
 
-**[Download and installation guide for 0.1.4](releases/0.1.4/)**
+**[Download and installation guide for 0.1.5](releases/0.1.5/)**
 
 1. Prepare Python 3.11 or newer.
 2. Download the wheel and SHA256SUMS and verify the file hash.
@@ -41,11 +42,11 @@ Linux example (from the download directory):
 
 ```bash
 python3 -m venv .venv-railterms
-.venv-railterms/bin/python -m pip install ./railterms_mcp_reference-0.1.4-py3-none-any.whl
+.venv-railterms/bin/python -m pip install ./railterms_mcp_reference-0.1.5-py3-none-any.whl
 .venv-railterms/bin/railterms-lookup --lookup "站厅"
 ```
 
-[Windows PowerShell instructions](releases/0.1.4/) · [Source build and full configuration](docs/INSTALL.md)
+[Windows PowerShell instructions](releases/0.1.5/) · [Source build and full configuration](docs/INSTALL.md)
 
 The archives were installed and queried on Linux / Python 3.12. Windows, macOS and GUI-client compatibility have not yet been verified on real systems. Installation requires available MCP SDK dependencies; the distribution has not been registered on PyPI.
 

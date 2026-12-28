@@ -752,16 +752,16 @@ def _unique_json_pairs(pairs):
     return obj
 
 
-def _extended_cards() -> list[dict[str, Any]]:
+def _extended_cards(filename=EXTENDED_FILENAME, digest=EXTENDED_DIGEST, count=58) -> list[dict[str, Any]]:
     """Strict fixed new records; existing 267 parser and objects remain intact."""
-    path = Path(__file__).with_name(EXTENDED_FILENAME)
+    path = Path(__file__).with_name(filename)
     if path.is_symlink() or not path.is_file():
-        raise ValueError(f"新增词卡资源缺失或非法文件: {EXTENDED_FILENAME}")
+        raise ValueError(f"新增词卡资源缺失或非法文件: {filename}")
     raw = path.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != EXTENDED_DIGEST:
-        raise ValueError(f"新增词卡资源校验失败: {EXTENDED_FILENAME}")
+    if hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError(f"新增词卡资源校验失败: {filename}")
     records = json.loads(raw, object_pairs_hook=_unique_json_pairs)
-    if not isinstance(records, list) or len(records) != 58:
+    if not isinstance(records, list) or len(records) != count:
         raise ValueError("新增词卡数量错误")
     required = {"card_id", "zh_display", "en_original", "explanation", "distinction", "scope",
                  "zh_name_basis", "source_license", "source_links", "license_url", "attribution_and_changes",
@@ -793,10 +793,67 @@ def _extended_cards() -> list[dict[str, Any]]:
                 raise ValueError("新增学术词形许可或来源字段冲突")
             if state != ("SOURCE_RESEARCH_WORD_FORM" if card["en_original"] else "UNVERIFIED_RESEARCH_ENGLISH"):
                 raise ValueError("新增学术英文缺失/证据状态冲突")
+        elif lic == "CC0-1.0":
+            if not card["en_original"] or state != "SOURCE_COMMUNITY_WORD_FORM" or card["license_url"] != "https://creativecommons.org/publicdomain/zero/1.0/" or "source_publication_doi" in card:
+                raise ValueError("新增社区词形许可或证据状态冲突")
         else:
             raise ValueError("新增词卡许可不在审核范围")
     return records
 
+
+
+SUPPLEMENT_FILE = "ENGLISH-RESEARCH-EVIDENCE.json"
+SUPPLEMENT_SHA = "3d890de213d7b70f983b581411d8693903ad8ca095ca9f9ce754e9194d8de70e"
+NEW_FILE = "KNOWLEDGE-CARDS-17-EXTENDED.json"
+NEW_SHA = "1c85f0a85e74def3fb6411ec33046a9a723c43a322521c36c25a8338c03b8790"
+
+def _research_evidence(cards):
+    path = Path(__file__).with_name(SUPPLEMENT_FILE)
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("研究英文补证资源缺失")
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != SUPPLEMENT_SHA:
+        raise ValueError("研究英文补证校验失败")
+    rows = json.loads(raw, object_pairs_hook=_unique_json_pairs)
+    if not isinstance(rows, list) or len(rows) != 8:
+        raise ValueError("研究英文补证数量错误")
+    by_id = {c["card_id"]:c for c in cards}
+    seen = set()
+    forms = {v.strip().casefold() for c in cards for v in (c["zh_display"], c["en_original"], c["card_id"], c.get("zh_source_original",""), c.get("zh_source_word_forms",""), c.get("en_source_expansion",""), c.get("en_source_abbreviation","")) if v}
+    decisions = {"VERIFIED_RESEARCH_KEYWORD", "VERIFIED_RESEARCH_CONTEXTUAL_FORM", "VERIFIED_RESEARCH_TITLE_FRAGMENT"}
+    required = {"card_id","zh_display","baseline_en_original","baseline_source_license","independent_research_en","decision","recommended_index","source","scope","changes","notice"}
+    src_fields = {"authors","title","journal","published","doi","url","word_form_locator","source_license","license_url","license_locator","rights_holder"}
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != required:
+            raise ValueError("研究英文补证字段错误")
+        if any(not isinstance(v,str) or not v.strip() for k,v in row.items() if k not in {"recommended_index","source","baseline_en_original"}):
+            raise ValueError("研究英文补证字段空缺")
+        card = by_id.get(row["card_id"])
+        index = row["recommended_index"]
+        source = row["source"]
+        if not card or row["card_id"] in seen or card["zh_display"] != row["zh_display"] or card["en_original"] != row["baseline_en_original"] or row["baseline_en_original"] != "" or card["source_license"] != row["baseline_source_license"]:
+            raise ValueError("研究英文补证原卡不一致")
+        if type(index) is not bool or (index and row["decision"] not in decisions) or (not index and row["decision"] != "RESEARCH_SCOPE_ONLY_DO_NOT_INDEX"):
+            raise ValueError("研究英文补证状态错误")
+        if not isinstance(source,dict) or set(source)!=src_fields or any(not isinstance(v,str) or not v.strip() for v in source.values()):
+            raise ValueError("研究英文补证出处缺失")
+        from urllib.parse import urlsplit
+        from datetime import date
+        if source["source_license"] != "CC-BY-4.0" or source["license_url"] != "https://creativecommons.org/licenses/by/4.0/" or urlsplit(source["url"]).scheme != "https" or urlsplit(source["url"]).netloc != "pdf.hanspub.org" or not source["doi"].startswith("10.12677/"):
+            raise ValueError("研究英文补证来源或权利错误")
+        date.fromisoformat(source["published"])
+        key = row["independent_research_en"].strip().casefold()
+        if index and key in forms:
+            raise ValueError("研究英文索引与既有词形冲突")
+        if index: forms.add(key)
+        card["independent_research_english"] = row
+        seen.add(row["card_id"])
+    if sum(c.get("independent_research_english",{}).get("recommended_index",False) for c in cards)!=6:
+        raise ValueError("研究英文索引数量错误")
+
+def research_english_form(card):
+    row = card.get("independent_research_english", {})
+    return row["independent_research_en"] if row.get("recommended_index") else ""
 
 def load_cards() -> list[dict[str, Any]]:
     _, general, research, statistics = _read_fixed(FILENAME, DIGEST)
@@ -863,6 +920,10 @@ def load_cards() -> list[dict[str, Any]]:
     cards += _extended_cards()
     if len(cards) != 325 or len({c["card_id"] for c in cards}) != 325:
         raise ValueError("全部知识卡数量或编号错误")
+    cards += _extended_cards(NEW_FILE,NEW_SHA,38)
+    if len(cards)!=363 or len({c["card_id"] for c in cards})!=363:
+        raise ValueError("全部知识卡数量或编号错误")
+    _research_evidence(cards)
     return cards
 
 
@@ -874,7 +935,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
         fields = (card["card_id"], card["zh_display"], card["en_original"],
                   card["zh_display"].removesuffix("（中文编辑拟称）").removesuffix("（跨来源中文教学名）").removesuffix("（中文教学限定）"),
                   card.get("source_doi", ""), card.get("en_source_expansion", ""),
-                  card.get("zh_source_original", ""), card.get("en_source_abbreviation", ""))
+                  card.get("zh_source_original", ""), card.get("en_source_abbreviation", ""), research_english_form(card))
         if key and any(key == value.casefold() for value in fields):
             hits.append(card)
     return {"status": ("AMBIGUOUS" if len(hits) > 1 else "EDUCATION_CARD" if hits else "NOT_FOUND"),
@@ -883,7 +944,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询325张铁路术语参考卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询363张铁路术语参考卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")
@@ -891,7 +952,7 @@ def main():
     cards = load_cards()
 
     def lookup_education_card(query: str) -> dict[str, Any]:
-        """按完整卡片ID、论文DOI、中文教学显示名、正式文书原中文词形、明确原刊中文或英文原词形或明确原刊展开词形/缩写查教育卡；不生成解释或推断同义。"""
+        """按完整卡片ID、论文DOI、中文教学显示名、正式文书原中文词形、明确原刊中文或英文原词形或明确原刊展开词形/缩写或已核独立研究英文词形查参考卡（研究补证不是官方审定英译）；不生成解释或推断同义。"""
         return lookup_cards(cards, query)
 
     if args.lookup is not None:

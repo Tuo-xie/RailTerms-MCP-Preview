@@ -20,10 +20,10 @@ SCRIPT = PAYLOAD / "card_demo.py"
 
 async def check():
     cards = load_cards()
-    assert len(cards) == len({c["card_id"] for c in cards}) == 325
+    assert len(cards) == len({c["card_id"] for c in cards}) == 363
     assert Counter(c["source_license"] for c in cards) == {
-        "CC0-1.0": 46, "CC-BY-4.0": 146, "CC-BY-3.0-IGO": 2, "OGL-UK-3.0": 16, "EUR-Lex legal-document reuse": 34,
-        "PRC Copyright Law Article 5(1) official legal-document exclusion": 81}
+        "CC0-1.0": 53, "CC-BY-4.0": 155, "CC-BY-3.0-IGO": 2, "OGL-UK-3.0": 16, "EUR-Lex legal-document reuse": 34,
+        "PRC Copyright Law Article 5(1) official legal-document exclusion": 103}
     assert all(c["explanation"] and c["distinction"] and c["source_links"]
                and c["scope"] and c["zh_name_basis"] and c["attribution_and_changes"] for c in cards)
     assert all("非" in c["scope"] or "不表示" in c["scope"] for c in cards)
@@ -497,7 +497,7 @@ async def check():
                 count += 1
         marked = [c for c in cards if c["zh_display"].endswith(
             ("（中文编辑拟称）", "（跨来源中文教学名）", "（中文教学限定）"))]
-        assert len(marked) == 91
+        assert len(marked) == 94
         for card in marked:
             bare = card["zh_display"].rsplit("（", 1)[0]
             r = await client.call_tool("lookup_education_card", {"query": bare})
@@ -551,7 +551,7 @@ async def check():
         for cid, original in tenth_limited.items():
             r = await client.call_tool("lookup_education_card", {"query": original})
             assert r.structuredContent["status"] == "EDUCATION_CARD" and r.structuredContent["items"] == [by_id[cid]]
-        for query in ("", "   ", "train", "pkm", "请介绍旅客列车", "../KNOWLEDGE-CARDS.md", "Q0", "https://example.org", "Q11837086", "candidate_id", "10.12677/sd.2020.101002#keyword-9", "Q10697785", "Q114646783", "Q7284235", "10.3390/math12243947#keyword-1", "ticket hall", "Q5695945", "Satisfaction", "Promoting Railway Instead of Road Transport", "10.12677/ojtt.2021.105035#term-promoting-railway-instead-of-road-transport", "Failed to call", "Operating expenditure", "Capital", "ORR", "GB-ORR-unknown", "https://www.orr.gov.uk/glossary", "英国铁路资本性支出", "请解释 CAPEX", "Passenger Flow Lines", "公交化", "Railway Heritage", "银发旅游列车购票资格", "Guidance", "Travel Service", "10.12677/ojtt.2024.131004#keyword-2", "适老化", "CTC", "AT", "AFC system", "Train Control", "铁路专用通信", "无线通信", "Interlocking Tables", "请解释轨道电路", "EU-2021-782", "EU-2018-643", "32021R0782", "32018R0643", eu_policy, "https://eur-lex.europa.eu/eli/reg/2021/782/oj?locale=en", "person with disabilities", "PRM", "train km", "through-ticket", "EU-2012-34", "EU-2007-1370", "32012L0034", "32007R1370", "https://eur-lex.europa.eu/eli/dir/2012/34/oj/eng", "https://eur-lex.europa.eu/eli/reg/2007/1370/oj", "direct award", "value", "general rule", "licence fee", "Empty Container Dispatching", "Dispatching", "dry port", "container train", "rail-truck intermodal terminal", "10.12677/mse.2026.152042#term-empty-container-dispatching", "最后一公里", "Urban Rail Transit", "请解释运输组织", "—", "unknown", "UNVERIFIED_OFFICIAL_ENGLISH", "https://ipc.court.gov.cn/zh-cn/news/view-6244.html", "https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/bmgz/202602/t20260226_350797.shtml", "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html", "https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/fl/202111/t20211111_261214.shtml", "CN-F-02", "铁路法", "UNVERIFIED_RESEARCH_ENGLISH", "SOURCE_RESEARCH_WORD_FORM", "CN-CORE-15", "ballastless track", "sleeper", "通信系统", "传输系统", "广播系统", "CN-INFO-11", "https://xxgk.mot.gov.cn/gz/202112/t20211224_3632837.html", "https://xxgk.mot.gov.cn/2020/jigou/fgs/202611/t20261116_4227791.html"):
+        for query in ("", "   ", "train", "pkm", "请介绍旅客列车", "../KNOWLEDGE-CARDS.md", "Q0", "https://example.org", "Q11837086", "candidate_id", "10.12677/sd.2020.101002#keyword-9", "Q10697785", "Q114646783", "Q7284235", "10.3390/math12243947#keyword-1", "ticket hall", "Q5695945", "Satisfaction", "Promoting Railway Instead of Road Transport", "10.12677/ojtt.2021.105035#term-promoting-railway-instead-of-road-transport", "Failed to call", "Operating expenditure", "Capital", "ORR", "GB-ORR-unknown", "https://www.orr.gov.uk/glossary", "英国铁路资本性支出", "请解释 CAPEX", "Passenger Flow Lines", "公交化", "银发旅游列车购票资格", "Guidance", "Travel Service", "10.12677/ojtt.2024.131004#keyword-2", "适老化", "CTC", "AT", "AFC system", "Train Control", "铁路专用通信", "无线通信", "Interlocking Tables", "请解释轨道电路", "EU-2021-782", "EU-2018-643", "32021R0782", "32018R0643", eu_policy, "https://eur-lex.europa.eu/eli/reg/2021/782/oj?locale=en", "person with disabilities", "PRM", "train km", "through-ticket", "EU-2012-34", "EU-2007-1370", "32012L0034", "32007R1370", "https://eur-lex.europa.eu/eli/dir/2012/34/oj/eng", "https://eur-lex.europa.eu/eli/reg/2007/1370/oj", "direct award", "value", "general rule", "licence fee", "Empty Container Dispatching", "Dispatching", "dry port", "container train", "rail-truck intermodal terminal", "10.12677/mse.2026.152042#term-empty-container-dispatching", "最后一公里", "Urban Rail Transit", "请解释运输组织", "—", "unknown", "UNVERIFIED_OFFICIAL_ENGLISH", "https://ipc.court.gov.cn/zh-cn/news/view-6244.html", "https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/bmgz/202602/t20260226_350797.shtml", "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html", "https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/fl/202111/t20211111_261214.shtml", "CN-F-02", "铁路法", "UNVERIFIED_RESEARCH_ENGLISH", "SOURCE_RESEARCH_WORD_FORM", "CN-CORE-15", "sleeper", "通信系统", "传输系统", "广播系统", "CN-INFO-11", "https://xxgk.mot.gov.cn/gz/202112/t20211224_3632837.html", "https://xxgk.mot.gov.cn/2020/jigou/fgs/202611/t20261116_4227791.html"):
             r = await client.call_tool("lookup_education_card", {"query": query})
             assert r.structuredContent == {"status": "NOT_FOUND", "notice": NOTICE, "items": []}
         r = await client.call_tool("write_file", {"path": "some.txt"})
@@ -587,8 +587,8 @@ async def check():
         for doi in {c["source_publication_doi"] for c in infra[:13]}:
             r = await client.call_tool("lookup_education_card", {"query": doi})
             assert r.structuredContent == lookup_cards(cards[:243], doi)
-    assert count == 870
-    print(f"Real SDK {init.protocolVersion}: 325 cards, {count} exact calls, 91 marked bare names (34 EU), 4 old expansions, 4 explicit acronym/full forms, 8 original Chinese forms, 48 DOI calls (18 conflicts), legacy misses")
+    assert count == 959
+    print(f"Real SDK {init.protocolVersion}: 363 cards, {count} exact calls, 94 marked bare names (34 EU), 4 old expansions, 4 explicit acronym/full forms, 8 original Chinese forms, 48 DOI calls (18 conflicts), legacy misses")
     # Independent same-label fixture tests conflict behavior, not the shipped card table.
     fixture = copy.deepcopy(cards[:2])
     fixture[1]["zh_display"] = fixture[0]["zh_display"]

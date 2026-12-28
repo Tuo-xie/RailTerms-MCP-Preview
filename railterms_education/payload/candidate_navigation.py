@@ -10,8 +10,8 @@ import sys
 import unicodedata
 from typing import Any
 
-BASE_COMMIT = "88ee087a168243127b891881ddb3ad846e94d8a6"
-DEMO_SHA = "e5f15a76414527664666f256931e73c9f3999db52e6ffab3ab0527170be14cdd"
+BASE_COMMIT = "a5ffb749a9d4a54bdcddb3fc5206832b2e9e06c7"
+DEMO_SHA = "d997e3205f9e04c7cc38673da4cf339b971587c068be6f782aee06a2ac70d6a8"
 NOTICE = "仅为公开教育知识卡的字面候选导航；不提供定义、业务判断、设计、操作、检修或现行法规解释。并非语义检索或审定对译。"
 SUFFIXES = ("（中文编辑拟称）", "（跨来源中文教学名）", "（中文教学限定）")
 MAX_QUERY = 1000
@@ -42,8 +42,8 @@ def load_fixed_cards() -> list[dict[str,Any]]:
     if Path(card_demo.__file__).resolve()!=demo.resolve():
         raise ValueError("card_demo 路径不匹配")
     cards=card_demo.load_cards()
-    if len(cards)!=325 or len({c["card_id"] for c in cards})!=325:
-        raise ValueError("固定数据应为325个唯一卡片")
+    if len(cards)!=363 or len({c["card_id"] for c in cards})!=363:
+        raise ValueError("固定数据应为363个唯一卡片")
     return cards
 
 def forms(card: dict[str,Any]) -> list[tuple[str,str]]:
@@ -53,7 +53,7 @@ def forms(card: dict[str,Any]) -> list[tuple[str,str]]:
     for k,v in (("zh_source_original",card.get("zh_source_original","")),("en_original",card["en_original"]),
                 ("en_source_expansion",card.get("en_source_expansion","")),
                 ("en_source_abbreviation",card.get("en_source_abbreviation","")),
-                ("zh_display",d),("zh_display_without_editorial_marker",bare)):
+                ("independent_research_english",card.get("independent_research_english",{}).get("independent_research_en","") if card.get("independent_research_english",{}).get("recommended_index") else ""),("zh_display",d),("zh_display_without_editorial_marker",bare)):
         if v and norm(v) not in seen:
             seen.add(norm(v));out.append((k,v))
     return out
@@ -161,7 +161,7 @@ class Navigator:
         for cid in ordered:
             c=self.cards[cid]
             item={k:c[k] for k in ("card_id","zh_display","en_original","scope","zh_name_basis","source_license","source_links","license_url","attribution_and_changes")}
-            for k in ("source_region","source_doi","source_locator","zh_source_original","en_source_expansion","en_source_abbreviation","zh_name_source_links","zh_name_source_notice","en_verification_status","concept_evidence","source_publication_doi","zh_source_word_forms","source_context_links","source_context_notice"):
+            for k in ("source_region","source_doi","source_locator","zh_source_original","en_source_expansion","en_source_abbreviation","zh_name_source_links","zh_name_source_notice","en_verification_status","concept_evidence","source_publication_doi","zh_source_word_forms","source_context_links","source_context_notice","independent_research_english"):
                 if k in c:item[k]=c[k]
             item["matches"]=groups[cid]
             item["evidence_label"]=min((h["evidence"] for h in groups[cid]),key=strength.get)
@@ -185,7 +185,7 @@ def main() -> int:
         else:print(json.dumps({"status":"DATA_ERROR","reason":str(e),"items":[]},ensure_ascii=False))
         return 2
     def find_education_candidates(query: str,rail_context: bool=False)->dict[str,Any]:
-        """字面导航325张公开教育卡。rail_context仅在调用者明确铁路教育背景时设true；欧盟卡仅在问题明确包含欧盟/EU/European Union时纳入；返回候选及来源，非定义/专业/操作答案。"""
+        """字面导航363张公开教育卡。rail_context仅在调用者明确铁路教育背景时设true；欧盟卡仅在问题明确包含欧盟/EU/European Union时纳入；返回候选及来源，非定义/专业/操作答案。"""
         return nav.search(query,rail_context)
     if args.find is not None:
         print(json.dumps(find_education_candidates(args.find,args.rail_context),ensure_ascii=False,indent=2))

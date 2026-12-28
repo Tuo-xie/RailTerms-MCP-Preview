@@ -2,8 +2,8 @@
 from pathlib import Path
 import hashlib
 
-SOURCE_COMMIT = "88ee087a168243127b891881ddb3ad846e94d8a6"
-DATA_COMMIT = "88ee087a168243127b891881ddb3ad846e94d8a6"
+SOURCE_COMMIT = "a5ffb749a9d4a54bdcddb3fc5206832b2e9e06c7"
+DATA_COMMIT = "a5ffb749a9d4a54bdcddb3fc5206832b2e9e06c7"
 FILES = {
     "KNOWLEDGE-CARDS-10.md": "35f6ac90fd08460c4b8463a468eddd98ea36e7aa7044f5c3ae1bf40cfe6f9d81",
     "KNOWLEDGE-CARDS-11-CN.md": "7316db3c533c852cd855d99283b11846dd108d7acf9c20209b26784603d3b02f",
@@ -21,8 +21,10 @@ FILES = {
     "KNOWLEDGE-CARDS-9-EU.md": "fe86be17d651152d9355635a11032932867fb80ea28c9d082c5b3cc2c9bf4cb9",
     "KNOWLEDGE-CARDS.md": "299761f2e2a2b66b5bc4afca6c167e128d353cb10a3051c6aec3b99c654a5d13",
     "KNOWLEDGE-CARDS-16-EXTENDED.json": "ace765fb05b2ed99a6291c14572505dd06c50f3f14822e51978e3d6b3fa59543",
-    "candidate_navigation.py": "070619d8fa8379bcf50bcc70d1a3331653f42b2343842ef148dcff19a56896b9",
-    "card_demo.py": "e5f15a76414527664666f256931e73c9f3999db52e6ffab3ab0527170be14cdd"
+    "KNOWLEDGE-CARDS-17-EXTENDED.json": "1c85f0a85e74def3fb6411ec33046a9a723c43a322521c36c25a8338c03b8790",
+    "ENGLISH-RESEARCH-EVIDENCE.json": "3d890de213d7b70f983b581411d8693903ad8ca095ca9f9ce754e9194d8de70e",
+    "candidate_navigation.py": "69baf75379fd04d34a204970d4163f755f04fe3b54f50ec5264756bcbbd68b6a",
+    "card_demo.py": "d997e3205f9e04c7cc38673da4cf339b971587c068be6f782aee06a2ac70d6a8"
 }
 def verify(directory: Path) -> None:
     # Raw byte digest pins the reviewed upstream snapshot, not arbitrary changed files.

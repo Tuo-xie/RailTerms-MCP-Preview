@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "railterms-mcp-reference"
-version = "0.1.4"
-description = "Independent railway terminology reference tool; 325 source-traceable terms and 149 standard/source references"
+version = "0.1.5"
+description = "Independent railway terminology reference tool; 363 source-traceable terms and 160 standard/source references"
 requires-python = ">=3.11"
 readme = "README.md"
 # The archive mixes software licenses, source-specific data licenses, and
@@ -42,5 +42,7 @@ include-package-data = false
   "KNOWLEDGE-CARDS-13-CN-INFO.md",
   "KNOWLEDGE-CARDS-14-CN-VEH-STAT.md",
   "KNOWLEDGE-CARDS-15-CN-INFRA-BT-LOG.md",
-  "KNOWLEDGE-CARDS-16-EXTENDED.json"
+  "KNOWLEDGE-CARDS-16-EXTENDED.json",
+  "KNOWLEDGE-CARDS-17-EXTENDED.json",
+  "ENGLISH-RESEARCH-EVIDENCE.json"
 ]

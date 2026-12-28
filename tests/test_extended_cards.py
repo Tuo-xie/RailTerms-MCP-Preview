@@ -9,7 +9,7 @@ import railterms_education
 
 P=Path(railterms_education.__file__).resolve().parent/"payload"
 cards=runpy.run_path(str(P/"card_demo.py"))["load_cards"]()
-new=cards[267:]
+new=cards[267:325]
 CC="https://creativecommons.org/licenses/by/4.0/"
 LEGAL="https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
 LEGAL_LABEL="PRC Copyright Law Article 5(1) official legal-document exclusion"
@@ -26,7 +26,7 @@ def forms(c):
 
 class ExtendedTests(unittest.TestCase):
     def test_count_and_unique_word_forms(self):
-        self.assertEqual(len(cards),325)
+        self.assertEqual(len(cards),363)
         self.assertEqual(len(new),58)
         old={f for c in cards[:267] for f in forms(c)}
         seen=set(old)

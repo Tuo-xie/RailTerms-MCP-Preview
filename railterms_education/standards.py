@@ -28,12 +28,12 @@ FIELDS = set(("term_id", "term_zh", "reference_code", "title", "kind", "relation
               "replaces", "amendments", "source_urls", "notes", "rights_basis"))
 AMENDMENT_FIELDS = {"announcement", "published", "effective", "source_urls"}
 AMENDMENT_EVENT_FIELDS = {"announcement", "date", "url"}
-HOSTS = {"std.samr.gov.cn", "openstd.samr.gov.cn", "source.nra.gov.cn", "www.nra.gov.cn",
+HOSTS = {"std.sacinfo.org.cn", "std.samr.gov.cn", "openstd.samr.gov.cn", "source.nra.gov.cn", "www.nra.gov.cn",
          "xxgk.mot.gov.cn", "www.mee.gov.cn", "jtw.beijing.gov.cn", "snamr.shaanxi.gov.cn",
          "www.beijing.gov.cn", "www.mohurd.gov.cn", "www.yuxi.gov.cn", "zwfw.nra.gov.cn", "edu.sh.gov.cn", "www.ndls.org.cn"}
 ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}", re.ASCII)
 # Pinned after all reviewed metadata batches are present; no arbitrary input path.
-DATA_SHA256 = "adadeb360dcbc119e8b858c77165ea847926a8128b63388753bd5c450c333550"
+DATA_SHA256 = "eecee075d4c271ac8631b96fab110433ce08dcb21bd5263365092e5105e1b6d9"
 RESOURCE = "standard_references.json"
 
 

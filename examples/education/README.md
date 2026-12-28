@@ -4,9 +4,9 @@
 
 补充阅读：[第二组 20 张知识卡](KNOWLEDGE-CARDS-2.md)，共 31 张教育卡。两组均可通过下述独立查询示例读取。
 
-再补充：[第三组 25 张知识卡](KNOWLEDGE-CARDS-3.md)，内容增至 56 张。第三组目前仅供阅读，前 31 张已经可查询。
+再补充：[第三组 25 张知识卡](KNOWLEDGE-CARDS-3.md)，内容增至 56 张。三组均可通过下述独立查询示例读取。
 
-## 查询 31 张铁路入门知识卡（独立可选）
+## 查询 56 张铁路入门知识卡（独立可选）
 
 从源码目录用 Python 3.11 或以上按完整词形查询；返回通俗解释、区别、名称/语境限制、来源链接及完整归属说明。不需要网络或新增依赖。
 
@@ -16,11 +16,13 @@ python examples/education/card_demo.py --lookup "passenger train"
 python examples/education/card_demo.py --lookup Q830565
 python examples/education/card_demo.py --lookup "10.12677/sd.2020.101002"
 python examples/education/card_demo.py --lookup "10.12677/sd.2020.101002#keyword-2"
+python examples/education/card_demo.py --lookup 铁路车站
+python examples/education/card_demo.py --lookup "10.3390/logistics5010011#term-supply-chain"
 ```
 
 明确启用独立 MCP 客户端时，使用 Python 解释器和脚本绝对路径，附 `--stdio`；唯一只读工具 `lookup_education_card`，示例输入 `{"query":"A.V-06"}`。不改变默认五工具、原 `lookup_metadata` 或安装包。移除此独立进程即可关闭。
 
-只匹配完整卡片 ID（QID、论文 DOI 加原刊关键词顺序 `#keyword-N`、国际统计条目编号）、裸论文 DOI、中文教学显示名或英文原词形。旧裸 DOI 仍可查询；同一篇论文有多个词形时返回 `AMBIGUOUS` 和全部卡片，不自动选择，再按唯一卡片 ID 查询即可。空白、任意长句、简称或未命中均无解释。四个中文编辑拟称保留可见标记，研究和统计单位仍有语境限制。数据唯一来源是随附的两个固定摘要 `KNOWLEDGE-CARDS.md` 和 `KNOWLEDGE-CARDS-2.md`；任一文件缺失或校验失败拒绝启动，不能指定其他文件。每次返回的上游归属和许可保留原卡说明，软件 Apache-2.0 不改变其权利。
+只匹配完整卡片 ID（QID、前两组论文 DOI 加原刊关键词顺序 `#keyword-N`、第三组论文 DOI 加原英文词形小写连字符标识 `#term-...`、国际统计条目编号）、裸论文 DOI、中文教学显示名或英文原词形。旧裸 DOI 仍可查询；同一篇论文有多个词形时返回 `AMBIGUOUS` 和全部卡片，不自动选择，再按唯一卡片 ID 查询即可。空白、任意长句、简称或未命中均无解释。中文编辑拟称与跨来源中文教学名保留可见标记，第三组研究条目保留原刊具体词形定位；中文旁证链接单列，原刊许可不覆盖旁证来源。研究和统计单位仍有语境限制。数据唯一来源是随附的三个固定摘要 `KNOWLEDGE-CARDS.md`、`KNOWLEDGE-CARDS-2.md`、`KNOWLEDGE-CARDS-3.md`；任一文件缺失或校验失败拒绝启动，不能指定其他文件。每次返回的上游归属和许可保留原卡说明，软件 Apache-2.0 不改变其权利。
 
 真实 SDK 验收：`python examples/education/check_cards.py`（使用现有 MCP 依赖）。
 

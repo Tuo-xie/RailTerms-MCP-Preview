@@ -11,6 +11,8 @@ NOTICE = "仅供一般教育。非审定术语、标准定义或现场业务依�
 FILENAME = "KNOWLEDGE-CARDS.md"
 SECOND_FILENAME = "KNOWLEDGE-CARDS-2.md"
 SECOND_DIGEST = "2051d2f029c99c9ffd85266bdd5749c9a572fad67d3b58963359fd914354a164"
+THIRD_FILENAME = "KNOWLEDGE-CARDS-3.md"
+THIRD_DIGEST = "ddeb01fdc8d76709e9fa3696b71c052598cd35d41451fa8021ebce20d3170dc2"
 
 
 def _rows(section: str, count: int, width: int) -> list[list[str]]:
@@ -41,13 +43,13 @@ def _card(card_id: str, zh: str, en: str, explanation: str, distinction: str,
             "source_links": links, "license_url": license_links[0], "attribution_and_changes": attribution}
 
 
-def _read_fixed(filename: str, digest: str) -> list[str]:
+def _read_fixed(filename: str, digest: str, sections: int = 3) -> list[str]:
     # Universal-newline read: same UTF-8/LF pin as the existing metadata example.
     text = Path(__file__).with_name(filename).read_text(encoding="utf-8")
     if hashlib.sha256(text.encode()).hexdigest() != digest:
         raise ValueError(f"教育知识卡校验失败，请检查随附的 {filename}")
     parts = re.split(r"^## [123]\. .*\n", text, flags=re.M)
-    if len(parts) != 4:
+    if len(parts) != sections + 1:
         raise ValueError("教育卡章节结构不符合固定版本")
     return parts
 
@@ -93,9 +95,47 @@ def _research_cards(section: str, count: int, heading: str,
     return cards
 
 
+def _third_research_cards(section: str) -> list[dict[str, Any]]:
+    attribution = section.split("**来源、署名与改动（第2组 CC BY 4.0）：**", 1)[1].strip()
+    source_lines = [line for line in attribution.splitlines() if line.startswith("- ")]
+    by_doi = {re.search(r"https://doi.org/([^\s)]+)", line).group(1): line
+              for line in source_lines}
+    if len(source_lines) != 4 or len(by_doi) != 4:
+        raise ValueError("第三组研究卡归属冲突")
+    common = "\n\n".join(part for part in attribution.split("\n\n") if not part.startswith("- "))
+    cards = []
+    for label, explanation, distinction, source in _rows(section, 11, 4):
+        zh, en = label.split(" · ", 1)
+        doi = re.search(r"https://doi.org/([^\s)]+)", source).group(1)
+        # Some words are from article text, not keywords. Use the literal English
+        # word form slug; never fabricate a keyword index or authorize equivalence.
+        slug = re.sub(r"[^a-z0-9]+", "-", en.casefold()).strip("-")
+        if not slug or doi not in by_doi:
+            raise ValueError("第三组研究卡词形或论文来源未定位")
+        if zh.endswith("（中文编辑拟称）"):
+            basis = "中文编辑拟称；不是原刊中文或获审定译名"
+        elif zh.endswith("（跨来源中文教学名）"):
+            basis = "跨来源中文教学名；不是原刊中文或获审定译名"
+        else:
+            raise ValueError("第三组研究卡中文来源标记缺失")
+        credit = by_doi[doi] + "\n\n" + common
+        card = _card(f"{doi}#term-{slug}", zh, en, explanation, distinction,
+                     "原刊英文词形与研究背景；非普遍中英对译或规范定义", basis,
+                     "CC-BY-4.0", credit, credit)
+        # Keep Chinese corroboration distinct from article licensing. Links are
+        # merely read from the pinned public Markdown and never fetched.
+        card["source_doi"] = doi
+        card["source_locator"] = source
+        card["zh_name_source_links"] = _links(distinction)
+        card["zh_name_source_notice"] = "中文词形旁证仅供定位；上游CC BY 4.0许可为原刊材料，不覆盖中文旁证来源。"
+        cards.append(card)
+    return cards
+
+
 def load_cards() -> list[dict[str, Any]]:
     _, general, research, statistics = _read_fixed(FILENAME, DIGEST)
     _, travel, rail, second_research = _read_fixed(SECOND_FILENAME, SECOND_DIGEST)
+    _, third_general, third_research = _read_fixed(THIRD_FILENAME, THIRD_DIGEST, sections=2)
     general_attribution = general.split("**来源与许可：**", 1)[1].strip()
     cards = _general_cards(general, 7, general_attribution)
     cards += _research_cards(research, 2, "**来源、署名与改动（CC BY 4.0）：**",
@@ -123,7 +163,10 @@ def load_cards() -> list[dict[str, Any]]:
     cards += _general_cards(rail, 10, second_credit)
     cards += _research_cards(second_research, 3, "**来源、署名与改动（第3组 CC BY 4.0）：**",
                              [(0, 1), (0, 2), (1, 2)])
-    if len(cards) != 31 or len({c["card_id"] for c in cards}) != 31:
+    third_credit = third_general.split("**来源与许可（第1组）：**", 1)[1].strip()
+    cards += _general_cards(third_general, 14, third_credit)
+    cards += _third_research_cards(third_research)
+    if len(cards) != 56 or len({c["card_id"] for c in cards}) != 56:
         raise ValueError("教育知识卡数量或编号错误")
     return cards
 
@@ -134,7 +177,8 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
     for card in cards:
         # Bare editorial display name is a convenience, not another translation/alias.
         fields = (card["card_id"], card["zh_display"], card["en_original"],
-                  card["zh_display"].removesuffix("（中文编辑拟称）"), card.get("source_doi", ""))
+                  card["zh_display"].removesuffix("（中文编辑拟称）").removesuffix("（跨来源中文教学名）"),
+                  card.get("source_doi", ""))
         if key and any(key == value.casefold() for value in fields):
             hits.append(card)
     return {"status": ("AMBIGUOUS" if len(hits) > 1 else "EDUCATION_CARD" if hits else "NOT_FOUND"),
@@ -143,7 +187,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询31张铁路入门知识卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询56张铁路入门知识卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")

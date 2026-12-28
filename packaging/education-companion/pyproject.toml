@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "railterms-mcp-education"
+version = "0.1.0a2"
+description = "Optional offline railway education companion; fixed 214-card preview candidate"
+requires-python = ">=3.11"
+readme = "README.md"
+# The archive mixes software licenses, source-specific data licenses, and
+# official-document exclusions/reuse conditions. No unreviewed SPDX expression.
+license-files = ["LICENSE", "NOTICE", "NOTICE.upstream", "RIGHTS.md"]
+dependencies = ["mcp>=1.12,<2"]
+
+[project.scripts]
+railterms-education-cards = "railterms_education.cli:cards"
+railterms-education-candidates = "railterms_education.cli:candidates"
+
+[tool.setuptools]
+packages = ["railterms_education", "railterms_education.payload"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+"railterms_education.payload" = [
+  "KNOWLEDGE-CARDS.md",
+  "KNOWLEDGE-CARDS-2.md",
+  "KNOWLEDGE-CARDS-3.md",
+  "KNOWLEDGE-CARDS-4.md",
+  "KNOWLEDGE-CARDS-5-GB.md",
+  "KNOWLEDGE-CARDS-6.md",
+  "KNOWLEDGE-CARDS-7.md",
+  "KNOWLEDGE-CARDS-8-EU.md",
+  "KNOWLEDGE-CARDS-9-EU.md",
+  "KNOWLEDGE-CARDS-10.md",
+  "KNOWLEDGE-CARDS-11-CN.md",
+  "KNOWLEDGE-CARDS-12-CN-CORE.md"
+]

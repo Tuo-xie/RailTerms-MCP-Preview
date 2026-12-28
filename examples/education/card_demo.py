@@ -25,6 +25,8 @@ EIGHTH_FILENAME = "KNOWLEDGE-CARDS-8-EU.md"
 EIGHTH_DIGEST = "7dd6970068e1f6eec0f78469c3e9291a7462042b66acc2e660bfd86445069abb"
 NINTH_FILENAME = "KNOWLEDGE-CARDS-9-EU.md"
 NINTH_DIGEST = "fe86be17d651152d9355635a11032932867fb80ea28c9d082c5b3cc2c9bf4cb9"
+TENTH_FILENAME = "KNOWLEDGE-CARDS-10.md"
+TENTH_DIGEST = "35f6ac90fd08460c4b8463a468eddd98ea36e7aa7044f5c3ae1bf40cfe6f9d81"
 EU_REUSE_LABEL = "EUR-Lex legal-document reuse"
 EU_REUSE_URL = "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
 OGL_URL = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
@@ -391,6 +393,60 @@ def _eu_governance_cards(document: str) -> list[dict[str, Any]]:
     return cards
 
 
+def _tenth_research_cards(document: str) -> list[dict[str, Any]]:
+    body, attribution = document.split("**来源、署名与改动（CC BY 4.0）：**", 1)
+    attribution = attribution.split("\n\n[教育示例]", 1)[0].strip()
+    source_lines = [line for line in attribution.splitlines() if line.startswith("- ")]
+    by_doi = {re.search(r"https://doi.org/([^\s)]+)", line).group(1): line
+              for line in source_lines}
+    if len(source_lines) != 11 or len(by_doi) != 11:
+        raise ValueError("第十组研究卡归属冲突")
+    common = "\n\n".join(part for part in attribution.split("\n\n") if not part.startswith("- "))
+    cards = []
+    for label, explanation, distinction, source in _rows(body, 17, 4):
+        zh, en = label.split(" · ", 1)
+        doi = re.search(r"https://doi.org/([^\s)]+)", source).group(1)
+        slug = re.sub(r"[^a-z0-9]+", "-", en.casefold()).strip("-")
+        if not slug or doi not in by_doi:
+            raise ValueError("第十组研究卡词形或论文来源未定位")
+        original = re.search(r"原刊中文词形：([^。]+)。", distinction)
+        limited = zh.endswith("（中文教学限定）")
+        editorial = zh.endswith("（中文编辑拟称）")
+        if limited and not original:
+            raise ValueError("第十组教学限定原词形缺失")
+        if editorial:
+            basis = "英文原刊词形；中文编辑拟称，非原刊中文或获审定译名"
+        elif limited:
+            basis = "中文教学限定；保留原刊中文词形，非原刊独立词头或审定译名"
+        elif "题名" in source or "标题" in source:
+            basis = "原刊同源中英文题名或关键词/摘要语境；非独立词典词头或审定译名"
+        elif "关键词" in source:
+            basis = "原刊同源中英文关键词；仅研究语境，非审定译名"
+        else:
+            raise ValueError("第十组研究卡中文词形依据缺失")
+        if "仅作来源定位" in distinction:
+            basis += "；英文题名变体仅作来源定位，非检索别名"
+        if doi == "10.1007/s40864-017-0058-0":
+            context = "中国原刊城际铁路交通可达性研究语境"
+        elif doi in {"10.12677/ojtt.2023.122014", "10.12677/mos.2025.149591", "10.12677/ojtt.2026.152027"}:
+            context = "中国原刊城市轨道交通或客运服务研究语境"
+        else:
+            context = "中国原刊铁路运输或物流研究语境"
+        credit = by_doi[doi] + "\n\n" + common
+        card = _card(f"{doi}#term-{slug}", zh, en, explanation, distinction,
+                     context + "；限各卡实际语境，非审定术语、规范定义、实际运营或技术操作依据",
+                     basis, "CC-BY-4.0", credit, credit)
+        card["source_region"] = "CN"
+        card["source_doi"] = doi
+        card["source_locator"] = source
+        if not editorial:
+            card["zh_source_original"] = original.group(1) if original else zh
+        cards.append(card)
+    if len({c["source_doi"] for c in cards}) != 11:
+        raise ValueError("第十组研究卡论文数量错误")
+    return cards
+
+
 def load_cards() -> list[dict[str, Any]]:
     _, general, research, statistics = _read_fixed(FILENAME, DIGEST)
     _, travel, rail, second_research = _read_fixed(SECOND_FILENAME, SECOND_DIGEST)
@@ -439,7 +495,9 @@ def load_cards() -> list[dict[str, Any]]:
     cards += _eu_cards(eu)
     ninth, = _read_fixed(NINTH_FILENAME, NINTH_DIGEST, sections=0)
     cards += _eu_governance_cards(ninth)
-    if len(cards) != 155 or len({c["card_id"] for c in cards}) != 155:
+    tenth, = _read_fixed(TENTH_FILENAME, TENTH_DIGEST, sections=0)
+    cards += _tenth_research_cards(tenth)
+    if len(cards) != 172 or len({c["card_id"] for c in cards}) != 172:
         raise ValueError("教育知识卡数量或编号错误")
     return cards
 
@@ -461,7 +519,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询155张铁路入门知识卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询172张铁路入门知识卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")

@@ -18,10 +18,10 @@ SCRIPT = Path(__file__).resolve().with_name("card_demo.py")
 
 async def check():
     cards = load_cards()
-    assert len(cards) == len({c["card_id"] for c in cards}) == 214
+    assert len(cards) == len({c["card_id"] for c in cards}) == 224
     assert Counter(c["source_license"] for c in cards) == {
-        "CC0-1.0": 46, "CC-BY-4.0": 88, "CC-BY-3.0-IGO": 2, "OGL-UK-3.0": 16, "EUR-Lex legal-document reuse": 34,
-        "PRC Copyright Law Article 5(1) official legal-document exclusion": 28}
+        "CC0-1.0": 46, "CC-BY-4.0": 92, "CC-BY-3.0-IGO": 2, "OGL-UK-3.0": 16, "EUR-Lex legal-document reuse": 34,
+        "PRC Copyright Law Article 5(1) official legal-document exclusion": 34}
     assert all(c["explanation"] and c["distinction"] and c["source_links"]
                and c["scope"] and c["zh_name_basis"] and c["attribution_and_changes"] for c in cards)
     assert all("非" in c["scope"] or "不表示" in c["scope"] for c in cards)
@@ -388,7 +388,7 @@ async def check():
         assert title in c["attribution_and_changes"] and version in c["attribution_and_changes"]
         assert "第" in c["source_locator"] and "条" in c["source_locator"]
         assert len({x["url"] for x in c["source_links"]}) == 2
-    core = cards[200:]
+    core = cards[200:214]
     assert len(core) == 14
     missing = {"CN-CORE-04", "CN-CORE-05", "CN-CORE-06", "CN-CORE-14"}
     assert {c["card_id"] for c in core if not c["en_original"]} == missing
@@ -411,6 +411,29 @@ async def check():
     assert by_id["CN-CORE-12"]["en_original"] == "Axle"
     assert by_id["CN-CORE-13"]["en_original"] == "Diesel Locomotive"
     assert "柴油动力研究语境" in by_id["CN-CORE-13"]["distinction"]
+    info = cards[214:]
+    assert len(info) == 10 and all(c["source_region"] == "CN" for c in info)
+    assert {c["card_id"] for c in info if c["en_original"]} == {"CN-INFO-01", "CN-INFO-02", "CN-INFO-04"}
+    info_dois = {"10.12677/hjwc.2020.105009", "10.12677/sd.2019.93042"}
+    assert {c["source_publication_doi"] for c in info[:4]} == info_dois
+    for c in info[:4]:
+        assert c["source_license"] == "CC-BY-4.0" and c["license_url"] == "https://creativecommons.org/licenses/by/4.0/"
+        assert c["en_verification_status"] == ("SOURCE_RESEARCH_WORD_FORM" if c["en_original"] else "UNVERIFIED_RESEARCH_ENGLISH")
+        assert "source_doi" not in c and "zh_source_original" not in c
+        assert c["source_publication_doi"] in c["source_locator"] and "Hans Publishers Inc." in c["attribution_and_changes"]
+        assert ("兰蓉" if c["card_id"] == "CN-INFO-04" else "林峰") in c["attribution_and_changes"]
+    assert {c["card_id"] for c in info if "中文教学限定" in c["zh_display"]} == {"CN-INFO-02","CN-INFO-04"}
+    assert {c["card_id"] for c in info if "source_context_links" in c} == {
+        "CN-INFO-03","CN-INFO-04","CN-INFO-05","CN-INFO-06","CN-INFO-10"}
+    official_versions = ("2018年第8号","2018年第8号","2022年第39号","2023年第5号","2022年第37号","2018年第8号")
+    for c, version in zip(info[4:], official_versions):
+        assert c["source_license"] == "PRC Copyright Law Article 5(1) official legal-document exclusion"
+        assert c["license_url"] == "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+        assert c["en_verification_status"] == "UNVERIFIED_OFFICIAL_ENGLISH" and not c["en_original"]
+        assert version in c["source_locator"] and version in c["attribution_and_changes"]
+        assert c["concept_evidence"] == "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+        if "source_context_links" in c:
+            assert "2026年第18号" in c["attribution_and_changes"] and "不判断现行效力" in c["source_context_notice"]
     count = 0
     params = StdioServerParameters(command=sys.executable, args=["-B", str(SCRIPT), "--stdio"])
     async with stdio_client(params) as streams, ClientSession(*streams) as client:
@@ -434,7 +457,7 @@ async def check():
                 count += 1
         marked = [c for c in cards if c["zh_display"].endswith(
             ("（中文编辑拟称）", "（跨来源中文教学名）", "（中文教学限定）"))]
-        assert len(marked) == 86
+        assert len(marked) == 88
         for card in marked:
             bare = card["zh_display"].rsplit("（", 1)[0]
             r = await client.call_tool("lookup_education_card", {"query": bare})
@@ -488,7 +511,7 @@ async def check():
         for cid, original in tenth_limited.items():
             r = await client.call_tool("lookup_education_card", {"query": original})
             assert r.structuredContent["status"] == "EDUCATION_CARD" and r.structuredContent["items"] == [by_id[cid]]
-        for query in ("", "   ", "train", "pkm", "请介绍旅客列车", "../KNOWLEDGE-CARDS.md", "Q0", "https://example.org", "Q11837086", "candidate_id", "10.12677/sd.2020.101002#keyword-9", "Q10697785", "Q114646783", "Q7284235", "10.3390/math12243947#keyword-1", "ticket hall", "Q5695945", "Satisfaction", "Promoting Railway Instead of Road Transport", "10.12677/ojtt.2021.105035#term-promoting-railway-instead-of-road-transport", "Failed to call", "Operating expenditure", "Capital", "ORR", "GB-ORR-unknown", "https://www.orr.gov.uk/glossary", "英国铁路资本性支出", "请解释 CAPEX", "Passenger Flow Lines", "公交化", "Railway Heritage", "银发旅游列车购票资格", "Guidance", "Travel Service", "10.12677/ojtt.2024.131004#keyword-2", "适老化", "CTC", "AT", "AFC system", "Train Control", "铁路专用通信", "无线通信", "Interlocking Tables", "请解释轨道电路", "EU-2021-782", "EU-2018-643", "32021R0782", "32018R0643", eu_policy, "https://eur-lex.europa.eu/eli/reg/2021/782/oj?locale=en", "person with disabilities", "PRM", "train km", "through-ticket", "EU-2012-34", "EU-2007-1370", "32012L0034", "32007R1370", "https://eur-lex.europa.eu/eli/dir/2012/34/oj/eng", "https://eur-lex.europa.eu/eli/reg/2007/1370/oj", "direct award", "value", "general rule", "licence fee", "Empty Container Dispatching", "Dispatching", "dry port", "container train", "rail-truck intermodal terminal", "10.12677/mse.2026.152042#term-empty-container-dispatching", "最后一公里", "Urban Rail Transit", "请解释运输组织", "—", "unknown", "UNVERIFIED_OFFICIAL_ENGLISH", "https://ipc.court.gov.cn/zh-cn/news/view-6244.html", "https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/bmgz/202602/t20260226_350797.shtml", "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html", "https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/fl/202111/t20211111_261214.shtml", "CN-F-02", "铁路法", "UNVERIFIED_RESEARCH_ENGLISH", "SOURCE_RESEARCH_WORD_FORM", "CN-CORE-15", "ballastless track", "sleeper"):
+        for query in ("", "   ", "train", "pkm", "请介绍旅客列车", "../KNOWLEDGE-CARDS.md", "Q0", "https://example.org", "Q11837086", "candidate_id", "10.12677/sd.2020.101002#keyword-9", "Q10697785", "Q114646783", "Q7284235", "10.3390/math12243947#keyword-1", "ticket hall", "Q5695945", "Satisfaction", "Promoting Railway Instead of Road Transport", "10.12677/ojtt.2021.105035#term-promoting-railway-instead-of-road-transport", "Failed to call", "Operating expenditure", "Capital", "ORR", "GB-ORR-unknown", "https://www.orr.gov.uk/glossary", "英国铁路资本性支出", "请解释 CAPEX", "Passenger Flow Lines", "公交化", "Railway Heritage", "银发旅游列车购票资格", "Guidance", "Travel Service", "10.12677/ojtt.2024.131004#keyword-2", "适老化", "CTC", "AT", "AFC system", "Train Control", "铁路专用通信", "无线通信", "Interlocking Tables", "请解释轨道电路", "EU-2021-782", "EU-2018-643", "32021R0782", "32018R0643", eu_policy, "https://eur-lex.europa.eu/eli/reg/2021/782/oj?locale=en", "person with disabilities", "PRM", "train km", "through-ticket", "EU-2012-34", "EU-2007-1370", "32012L0034", "32007R1370", "https://eur-lex.europa.eu/eli/dir/2012/34/oj/eng", "https://eur-lex.europa.eu/eli/reg/2007/1370/oj", "direct award", "value", "general rule", "licence fee", "Empty Container Dispatching", "Dispatching", "dry port", "container train", "rail-truck intermodal terminal", "10.12677/mse.2026.152042#term-empty-container-dispatching", "最后一公里", "Urban Rail Transit", "请解释运输组织", "—", "unknown", "UNVERIFIED_OFFICIAL_ENGLISH", "https://ipc.court.gov.cn/zh-cn/news/view-6244.html", "https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/bmgz/202602/t20260226_350797.shtml", "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html", "https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/fl/202111/t20211111_261214.shtml", "CN-F-02", "铁路法", "UNVERIFIED_RESEARCH_ENGLISH", "SOURCE_RESEARCH_WORD_FORM", "CN-CORE-15", "ballastless track", "sleeper", "通信系统", "传输系统", "广播系统", "CN-INFO-11", "https://xxgk.mot.gov.cn/gz/202112/t20211224_3632837.html", "https://xxgk.mot.gov.cn/2020/jigou/fgs/202611/t20261116_4227791.html"):
             r = await client.call_tool("lookup_education_card", {"query": query})
             assert r.structuredContent == {"status": "NOT_FOUND", "notice": NOTICE, "items": []}
         r = await client.call_tool("write_file", {"path": "some.txt"})
@@ -504,8 +527,14 @@ async def check():
             r = await client.call_tool("lookup_education_card", {"query": q})
             assert r.structuredContent["status"] == "EDUCATION_CARD"
             assert r.structuredContent["items"] == ([by_id["CN-CORE-04"]] if q == "无砟轨道" else [by_id["10.12677/ojtt.2022.116046#term-double-block-ballastless-track"]])
-    assert count == 610
-    print(f"Real SDK {init.protocolVersion}: 214 cards, {count} exact calls, 86 marked bare names (34 EU), 4 old expansions, 4 explicit acronym/full forms, 8 original Chinese forms, 48 DOI calls (18 conflicts), 87 misses")
+        for doi in info_dois:
+            r = await client.call_tool("lookup_education_card", {"query": doi})
+            assert r.structuredContent == lookup_cards(cards[:214], doi)
+        for q in ("无线通信系统", "地铁服务质量"):
+            r = await client.call_tool("lookup_education_card", {"query": q})
+            assert r.structuredContent == lookup_cards(cards[:214], q)
+    assert count == 633
+    print(f"Real SDK {init.protocolVersion}: 224 cards, {count} exact calls, 88 marked bare names (34 EU), 4 old expansions, 4 explicit acronym/full forms, 8 original Chinese forms, 48 DOI calls (18 conflicts), 93 misses")
     # Independent same-label fixture tests conflict behavior, not the shipped card table.
     fixture = copy.deepcopy(cards[:2])
     fixture[1]["zh_display"] = fixture[0]["zh_display"]
@@ -527,7 +556,7 @@ async def check():
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name)],
                              capture_output=True, text=True, timeout=10)
         assert run.returncode == 2 and "FileNotFoundError" not in run.stderr
-        filenames = ("KNOWLEDGE-CARDS.md", "KNOWLEDGE-CARDS-2.md", "KNOWLEDGE-CARDS-3.md", "KNOWLEDGE-CARDS-4.md", "KNOWLEDGE-CARDS-5-GB.md", "KNOWLEDGE-CARDS-6.md", "KNOWLEDGE-CARDS-7.md", "KNOWLEDGE-CARDS-8-EU.md", "KNOWLEDGE-CARDS-9-EU.md", "KNOWLEDGE-CARDS-10.md", "KNOWLEDGE-CARDS-11-CN.md", "KNOWLEDGE-CARDS-12-CN-CORE.md")
+        filenames = ("KNOWLEDGE-CARDS.md", "KNOWLEDGE-CARDS-2.md", "KNOWLEDGE-CARDS-3.md", "KNOWLEDGE-CARDS-4.md", "KNOWLEDGE-CARDS-5-GB.md", "KNOWLEDGE-CARDS-6.md", "KNOWLEDGE-CARDS-7.md", "KNOWLEDGE-CARDS-8-EU.md", "KNOWLEDGE-CARDS-9-EU.md", "KNOWLEDGE-CARDS-10.md", "KNOWLEDGE-CARDS-11-CN.md", "KNOWLEDGE-CARDS-12-CN-CORE.md", "KNOWLEDGE-CARDS-13-CN-INFO.md")
         shutil.copyfile(SCRIPT.with_name(filenames[0]), p / filenames[0])
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],
                              capture_output=True, text=True, timeout=20)
@@ -574,6 +603,10 @@ async def check():
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],
                              capture_output=True, text=True, timeout=20)
         assert run.returncode != 0 and filenames[11] in run.stderr and not run.stdout
+        shutil.copyfile(SCRIPT.with_name(filenames[11]), p / filenames[11])
+        run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],
+                             capture_output=True, text=True, timeout=20)
+        assert run.returncode != 0 and filenames[12] in run.stderr and not run.stdout
         # Also test absence of the very first pinned source.
         (p / filenames[0]).unlink()
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],

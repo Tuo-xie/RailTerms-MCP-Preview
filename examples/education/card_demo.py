@@ -31,6 +31,8 @@ ELEVENTH_FILENAME = "KNOWLEDGE-CARDS-11-CN.md"
 ELEVENTH_DIGEST = "7316db3c533c852cd855d99283b11846dd108d7acf9c20209b26784603d3b02f"
 TWELFTH_FILENAME = "KNOWLEDGE-CARDS-12-CN-CORE.md"
 TWELFTH_DIGEST = "2363706d11c2180964caa3fe8cc4c8a5142375b1278ab7360b3e5556e9272d9e"
+THIRTEENTH_FILENAME = "KNOWLEDGE-CARDS-13-CN-INFO.md"
+THIRTEENTH_DIGEST = "68e8c6a38d3be1c0ff6c546b0e9bc963b3716c0dfff39e835743d28ebadad4d4"
 CN_LEGAL_LABEL = "PRC Copyright Law Article 5(1) official legal-document exclusion"
 CN_LEGAL_URL = "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
 EU_REUSE_LABEL = "EUR-Lex legal-document reuse"
@@ -527,6 +529,73 @@ def _cn_core_cards(section: str) -> list[dict[str, Any]]:
     return cards
 
 
+def _cn_info_cards(section: str) -> list[dict[str, Any]]:
+    research, legal = section.split("## 二、中国大陆正式部门规章中文词形", 1)
+    research_table, research_credit = research.split("### 原刊、署名与许可", 1)
+    legal_table, legal_credit = legal.split("### 正式部门规章出处与独立权利说明", 1)
+    legal_credit = legal_credit.split("## 识读范围", 1)[0].strip()
+    research_lines = [line for line in research_credit.splitlines() if line.startswith("- ")]
+    by_doi = {re.search(r"https://doi.org/([^\s)]+)", line).group(1): line for line in research_lines}
+    research_common = "\n\n".join(part.strip() for part in research_credit.split("\n\n")
+                                   if part.strip() and not part.strip().startswith("- "))
+    legal_lines = [line for line in legal_credit.splitlines() if line.startswith("- ")]
+    primary = {_links(line)[0]["url"]: line for line in legal_lines if not line.startswith("- 词形交叉旁证")}
+    secondary = {_links(line)[0]["url"]: line for line in legal_lines if line.startswith("- 词形交叉旁证")}
+    legal_common = next(line for line in legal_credit.splitlines() if line.startswith("根据最高人民法院"))
+    if len(research_lines) != 2 or len(by_doi) != 2 or len(primary) != 4 or len(secondary) != 1:
+        raise ValueError("第十三组原刊或法律文书归属错误")
+    cards = []
+    expected = {f"CN-INFO-{i:02}" for i in range(1, 11)}
+    for cid, zh, en, explanation, distinction, source in _rows(research_table, 4, 6):
+        doi = re.search(r"https://doi.org/([^\s)]+)", source).group(1)
+        if cid not in expected or cid > "CN-INFO-04" or doi not in by_doi or (en == "—") != (cid == "CN-INFO-03"):
+            raise ValueError("第十三组研究词形或来源错误")
+        expected.remove(cid)
+        credit = by_doi[doi] + "\n\n" + research_common
+        scope = ("中国原刊城市轨道交通通信和信息服务研究语境" if cid != "CN-INFO-04" else
+                 "中国原刊中瑞铁路车站比较研究中的公共旅客信息传播语境")
+        scope += "；仅一般教育，非审定术语、官方译名、技术配置或运营操作依据"
+        basis = "原刊实际中文词形；" + ("中文教学限定，泛称原词仅定位" if "中文教学限定" in zh else "原词或原刊正文全称")
+        card = _card(cid, zh, "" if en == "—" else en, explanation, distinction, scope, basis,
+                     "CC-BY-4.0", credit, source + "\n" + credit)
+        card["source_region"] = "CN"
+        card["source_locator"] = source
+        card["source_publication_doi"] = doi
+        # The original generic words remain provenance, not indexed aliases.
+        card["zh_source_word_forms"] = re.search(r"原刊中文词形：([^。]+)", distinction).group(1)
+        card["en_verification_status"] = "UNVERIFIED_RESEARCH_ENGLISH" if en == "—" else "SOURCE_RESEARCH_WORD_FORM"
+        side = [link for link in _links(source) if not link["url"].startswith("https://doi.org/")]
+        if side:
+            card["source_context_links"] = side
+            card["source_context_notice"] = "2018年正式文书同词旁证；原刊CC BY许可不覆盖旁证，不判断现行效力或同义。"
+        cards.append(card)
+    for cid, zh, en, explanation, distinction, source in _rows(legal_table, 6, 6):
+        links = _links(source)
+        if cid not in expected or cid < "CN-INFO-05" or en != "—" or not links or links[0]["url"] not in primary:
+            raise ValueError("第十三组正式部门规章词形或定位错误")
+        expected.remove(cid)
+        side = links[1:]
+        if any(link["url"] not in secondary for link in side):
+            raise ValueError("第十三组后续版本旁证归属错误")
+        credit = primary[links[0]["url"]] + "\n\n" + "\n\n".join(secondary[link["url"]] for link in side)
+        credit += "\n\n" + legal_common
+        card = _card(cid, zh, "", explanation, distinction,
+                     "中国大陆正式部门规章原公布版本语境；仅一般教育，非审定术语、现行法律意见、实际服务承诺或操作依据",
+                     "正式文书实际中文词形；独立教育简释，不声称法条定义", CN_LEGAL_LABEL, credit,
+                     source + "\n" + credit)
+        card["source_region"] = "CN"
+        card["source_locator"] = source
+        card["en_verification_status"] = "UNVERIFIED_OFFICIAL_ENGLISH"
+        card["concept_evidence"] = "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+        if side:
+            card["source_context_links"] = side
+            card["source_context_notice"] = "2026年第18号同词旁证，不判断现行效力、义务或责任。"
+        cards.append(card)
+    if expected:
+        raise ValueError("第十三组卡编号缺失")
+    return cards
+
+
 def load_cards() -> list[dict[str, Any]]:
     _, general, research, statistics = _read_fixed(FILENAME, DIGEST)
     _, travel, rail, second_research = _read_fixed(SECOND_FILENAME, SECOND_DIGEST)
@@ -581,7 +650,9 @@ def load_cards() -> list[dict[str, Any]]:
     cards += _cn_legal_cards(eleventh)
     twelfth, = _read_fixed(TWELFTH_FILENAME, TWELFTH_DIGEST, sections=0)
     cards += _cn_core_cards(twelfth)
-    if len(cards) != 214 or len({c["card_id"] for c in cards}) != 214:
+    thirteenth, = _read_fixed(THIRTEENTH_FILENAME, THIRTEENTH_DIGEST, sections=0)
+    cards += _cn_info_cards(thirteenth)
+    if len(cards) != 224 or len({c["card_id"] for c in cards}) != 224:
         raise ValueError("教育知识卡数量或编号错误")
     return cards
 
@@ -603,7 +674,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询214张铁路入门知识卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询224张铁路入门知识卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")

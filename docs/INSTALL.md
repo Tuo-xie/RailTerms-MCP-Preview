@@ -1,22 +1,22 @@
-# RailTerms-MCP 0.1.1 安装与开发
-此版包含243条可追溯非官方术语卡。Python 3.11+；首次安装需可获取 MCP SDK 依赖。查询本地离线。未注册 PyPI。
+# RailTerms-MCP 0.1.2 安装与开发
+此版包含267条可追溯非官方术语卡。Python 3.11+；首次安装需可获取 MCP SDK 依赖。查询本地离线。未注册 PyPI。
 
 ## 安装
-下载 [0.1.1 发布归档](../releases/0.1.1/) 后核对 SHA256SUMS，并选择 wheel 或 sdist。
+下载 [0.1.2 发布归档](../releases/0.1.2/) 后核对 SHA256SUMS，并选择 wheel 或 sdist。
 
 Windows PowerShell:
 ```powershell
-Get-FileHash .\railterms_mcp_reference-0.1.1-py3-none-any.whl -Algorithm SHA256
+Get-FileHash .\railterms_mcp_reference-0.1.2-py3-none-any.whl -Algorithm SHA256
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install .\railterms_mcp_reference-0.1.1-py3-none-any.whl
+.\.venv\Scripts\python.exe -m pip install .\railterms_mcp_reference-0.1.2-py3-none-any.whl
 .\.venv\Scripts\railterms-lookup.exe --lookup 电力机车
 .\.venv\Scripts\railterms-candidates.exe --find "铁路术语：货物周转量"
 ```
 Linux/macOS:
 ```sh
-sha256sum railterms_mcp_reference-0.1.1-py3-none-any.whl
+sha256sum railterms_mcp_reference-0.1.2-py3-none-any.whl
 python3 -m venv .venv
-.venv/bin/python -m pip install ./railterms_mcp_reference-0.1.1-py3-none-any.whl
+.venv/bin/python -m pip install ./railterms_mcp_reference-0.1.2-py3-none-any.whl
 .venv/bin/railterms-lookup --lookup "Track Board"
 .venv/bin/railterms-candidates --find "铁路术语：货运总周转量"
 ```
@@ -34,4 +34,4 @@ python -m build
 python -B tests/check_cards.py
 python -B tests/test_candidate_navigation.py
 ```
-不需要先生成额外的空框架或旧配方。固定资源清单见 railterms_education/manifest.py；修改词卡、加载器或清单需重新进行来源核对与测试。开发回归结果不等于独立语义准确率或专业审批。0.1.1 仍是非官方参考工具，不构成现场安全、运营、施工或合规判断。Windows/macOS及图形客户端尚未实机验收；实际已验证平台为 Linux Python 3.12。
+不需要先生成额外的空框架或旧配方。固定资源清单见 railterms_education/manifest.py；修改词卡、加载器或清单需重新进行来源核对与测试。开发回归结果不等于独立语义准确率或专业审批。0.1.2 仍是非官方参考工具，不构成现场安全、运营、施工或合规判断。Windows/macOS及图形客户端尚未实机验收；实际已验证平台为 Linux Python 3.12。

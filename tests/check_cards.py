@@ -20,10 +20,10 @@ SCRIPT = PAYLOAD / "card_demo.py"
 
 async def check():
     cards = load_cards()
-    assert len(cards) == len({c["card_id"] for c in cards}) == 243
+    assert len(cards) == len({c["card_id"] for c in cards}) == 267
     assert Counter(c["source_license"] for c in cards) == {
-        "CC0-1.0": 46, "CC-BY-4.0": 101, "CC-BY-3.0-IGO": 2, "OGL-UK-3.0": 16, "EUR-Lex legal-document reuse": 34,
-        "PRC Copyright Law Article 5(1) official legal-document exclusion": 44}
+        "CC0-1.0": 46, "CC-BY-4.0": 114, "CC-BY-3.0-IGO": 2, "OGL-UK-3.0": 16, "EUR-Lex legal-document reuse": 34,
+        "PRC Copyright Law Article 5(1) official legal-document exclusion": 55}
     assert all(c["explanation"] and c["distinction"] and c["source_links"]
                and c["scope"] and c["zh_name_basis"] and c["attribution_and_changes"] for c in cards)
     assert all("非" in c["scope"] or "不表示" in c["scope"] for c in cards)
@@ -436,7 +436,7 @@ async def check():
         assert c["concept_evidence"] == "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
         if "source_context_links" in c:
             assert "2026年第18号" in c["attribution_and_changes"] and "不判断现行效力" in c["source_context_notice"]
-    new = cards[224:]
+    new = cards[224:243]
     assert len(new) == 19 and all(c["source_region"] == "CN" for c in new)
     assert sum(bool(c["en_original"]) for c in new) == 8
     assert len({c["source_publication_doi"] for c in new[:9]}) == 8
@@ -455,6 +455,25 @@ async def check():
     assert by_id["CN-VEH-04"]["en_original"] == "trailers"
     assert by_id["CN-VEH-02"]["en_original"] == "Multiple Unit Trains"
     assert by_id["CN-STAT-05"]["en_original"] == ""
+    infra = cards[243:]
+    assert len(infra) == 24
+    assert len({c["source_publication_doi"] for c in infra[:13]}) == 13
+    assert {c["en_verification_status"] for c in infra[:13]} == {"SOURCE_RESEARCH_WORD_FORM"}
+    assert {c["en_verification_status"] for c in infra[13:]} == {"UNVERIFIED_OFFICIAL_ENGLISH"}
+    assert sum(bool(c["en_original"]) for c in infra) == 13
+    for c in infra[:13]:
+        assert c["source_region"] == "CN" and c["source_license"] == "CC-BY-4.0"
+        assert c["license_url"] == "https://creativecommons.org/licenses/by/4.0/"
+        assert c["source_publication_doi"] in c["source_locator"] and "Hans Publishers Inc." in c["attribution_and_changes"]
+        assert "source_doi" not in c and "zh_source_original" not in c
+    for c in infra[13:]:
+        assert c["source_region"] == "CN" and c["source_license"] == "PRC Copyright Law Article 5(1) official legal-document exclusion"
+        assert c["license_url"] == "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+        assert c["concept_evidence"] == "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE" and c["en_original"] == ""
+    assert by_id["CN-INFRA-07"]["en_original"] == "Arrival-Departure Track"
+    assert by_id["CN-INFRA-08"]["en_original"] == "Rail Fastener System"
+    assert by_id["CN-BT-11"]["en_original"] == "arch crown"
+    assert "2024年" in by_id["CN-LOG-05"]["source_context_notice"]
     count = 0
     params = StdioServerParameters(command=sys.executable, args=["-B", str(SCRIPT), "--stdio"])
     async with stdio_client(params) as streams, ClientSession(*streams) as client:
@@ -561,8 +580,15 @@ async def check():
         for doi in {c["source_publication_doi"] for c in new[:9]}:
             r = await client.call_tool("lookup_education_card", {"query": doi})
             assert r.structuredContent == lookup_cards(cards[:224], doi)
-    assert count == 679
-    print(f"Real SDK {init.protocolVersion}: 243 cards, {count} exact calls, 90 marked bare names (34 EU), 4 old expansions, 4 explicit acronym/full forms, 8 original Chinese forms, 48 DOI calls (18 conflicts), 93 misses")
+        for query in ("Fastener System", "Arrival-Departure Tracks", "main beam", "vault", "bridge piers", "CN-INFRA-09", "CN-BT-12", "CN-LOG-06", "https://xzfg.moj.gov.cn/front/law/detail?LawID=364"):
+            r = await client.call_tool("lookup_education_card", {"query": query})
+            assert r.structuredContent == lookup_cards(cards[:243], query)
+            assert r.structuredContent["status"] == "NOT_FOUND"
+        for doi in {c["source_publication_doi"] for c in infra[:13]}:
+            r = await client.call_tool("lookup_education_card", {"query": doi})
+            assert r.structuredContent == lookup_cards(cards[:243], doi)
+    assert count == 740
+    print(f"Real SDK {init.protocolVersion}: 267 cards, {count} exact calls, 90 marked bare names (34 EU), 4 old expansions, 4 explicit acronym/full forms, 8 original Chinese forms, 48 DOI calls (18 conflicts), 93 misses")
     # Independent same-label fixture tests conflict behavior, not the shipped card table.
     fixture = copy.deepcopy(cards[:2])
     fixture[1]["zh_display"] = fixture[0]["zh_display"]
@@ -584,7 +610,7 @@ async def check():
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name)],
                              capture_output=True, text=True, timeout=10)
         assert run.returncode == 2 and "FileNotFoundError" not in run.stderr
-        filenames = ("KNOWLEDGE-CARDS.md", "KNOWLEDGE-CARDS-2.md", "KNOWLEDGE-CARDS-3.md", "KNOWLEDGE-CARDS-4.md", "KNOWLEDGE-CARDS-5-GB.md", "KNOWLEDGE-CARDS-6.md", "KNOWLEDGE-CARDS-7.md", "KNOWLEDGE-CARDS-8-EU.md", "KNOWLEDGE-CARDS-9-EU.md", "KNOWLEDGE-CARDS-10.md", "KNOWLEDGE-CARDS-11-CN.md", "KNOWLEDGE-CARDS-12-CN-CORE.md", "KNOWLEDGE-CARDS-13-CN-INFO.md", "KNOWLEDGE-CARDS-14-CN-VEH-STAT.md")
+        filenames = ("KNOWLEDGE-CARDS.md", "KNOWLEDGE-CARDS-2.md", "KNOWLEDGE-CARDS-3.md", "KNOWLEDGE-CARDS-4.md", "KNOWLEDGE-CARDS-5-GB.md", "KNOWLEDGE-CARDS-6.md", "KNOWLEDGE-CARDS-7.md", "KNOWLEDGE-CARDS-8-EU.md", "KNOWLEDGE-CARDS-9-EU.md", "KNOWLEDGE-CARDS-10.md", "KNOWLEDGE-CARDS-11-CN.md", "KNOWLEDGE-CARDS-12-CN-CORE.md", "KNOWLEDGE-CARDS-13-CN-INFO.md", "KNOWLEDGE-CARDS-14-CN-VEH-STAT.md", "KNOWLEDGE-CARDS-15-CN-INFRA-BT-LOG.md")
         shutil.copyfile(SCRIPT.with_name(filenames[0]), p / filenames[0])
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],
                              capture_output=True, text=True, timeout=20)
@@ -639,6 +665,10 @@ async def check():
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],
                              capture_output=True, text=True, timeout=20)
         assert run.returncode != 0 and filenames[13] in run.stderr and not run.stdout
+        shutil.copyfile(SCRIPT.with_name(filenames[13]), p / filenames[13])
+        run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],
+                             capture_output=True, text=True, timeout=20)
+        assert run.returncode != 0 and filenames[14] in run.stderr and not run.stdout
         # Also test absence of the very first pinned source.
         (p / filenames[0]).unlink()
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],

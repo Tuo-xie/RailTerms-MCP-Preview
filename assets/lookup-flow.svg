@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 225" role="img" aria-labelledby="t d">
+<title id="t">RailTerms lookup workflow</title><desc id="d">A query enters the MCP client, candidate lookup matches word forms, exact lookup retrieves the source card and restrictions.</desc>
+<rect width="1040" height="225" rx="18" fill="#102538"/>
+<text x="32" y="35" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="2" fill="#8bdad0">LOOKUP WORKFLOW</text>
+<g font-family="system-ui,Arial,sans-serif">
+ <g transform="translate(32 62)"><rect width="215" height="117" rx="12" fill="#1c364a" stroke="#416275"/><text x="14" y="27" font-size="13" fill="#73e2c9">01 · INPUT</text><text x="14" y="61" font-size="22" font-weight="650" fill="#edf5fa">MCP client</text><text x="14" y="88" font-size="13" fill="#bdd1da">Chinese / English term</text></g>
+ <g transform="translate(286 62)"><rect width="215" height="117" rx="12" fill="#1c364a" stroke="#416275"/><text x="14" y="27" font-size="13" fill="#73e2c9">02 · FIND</text><text x="14" y="61" font-size="22" font-weight="650" fill="#edf5fa">Candidates</text><text x="14" y="88" font-size="13" fill="#bdd1da">Lexical matching</text></g>
+ <g transform="translate(540 62)"><rect width="215" height="117" rx="12" fill="#1c364a" stroke="#416275"/><text x="14" y="27" font-size="13" fill="#73e2c9">03 · LOOK UP</text><text x="14" y="61" font-size="22" font-weight="650" fill="#edf5fa">Exact card</text><text x="14" y="88" font-size="13" fill="#bdd1da">Term / ID</text></g>
+ <g transform="translate(794 62)"><rect width="215" height="117" rx="12" fill="#153e46" stroke="#51c9b5"/><text x="14" y="27" font-size="13" fill="#73e2c9">04 · RETURN</text><text x="14" y="61" font-size="22" font-weight="650" fill="#edf5fa">Reference</text><text x="14" y="88" font-size="13" fill="#c6e2df">Source + scope + license</text></g>
+</g>
+<g stroke="#68cbb9" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M254 120H278M270 113L278 120L270 127M508 120H532M524 113L532 120L524 127M762 120H786M778 113L786 120L778 127"/></g>
+<text x="32" y="205" font-family="system-ui,Arial,sans-serif" font-size="12" fill="#a9c5d0">LOCAL · READ-ONLY · SOURCE-TRACEABLE · NO OPERATIONAL DECISIONS</text>
+</svg>

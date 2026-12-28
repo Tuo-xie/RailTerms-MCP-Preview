@@ -1,80 +1,94 @@
-# RailTerms-MCP (Data-Free Technical Preview `v0.1.0-preview.1`)
+<p align="center">
+  <img src="assets/railterms-banner.svg" alt="RailTerms-MCP · Railway terminology reference" width="100%">
+</p>
+<p align="center">
+  <img src="assets/status.svg" alt="0.1.0 · 224 terms · Python 3.11+ · MCP stdio · Apache-2.0 code · CC BY 4.0 original explanations" width="900">
+</p>
+<h1 align="center">RailTerms-MCP</h1>
+<p align="center">An open-source, independent railway terminology reference tool for the Chinese railway domain.</p>
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="releases/0.1.0/">Download</a> ·
+  <a href="#mcp-integration">MCP integration</a> ·
+  <a href="#data-and-licensing">Data &amp; licensing</a> ·
+  <a href="README.md">中文</a>
+</p>
 
-[中文说明](README.md)
+## Overview
 
-**RailTerms-MCP** is a local, offline Model Context Protocol (MCP) stdio server engine for querying structured standard-catalog metadata and historical lifecycle boundaries.
+RailTerms-MCP organizes Chinese railway terms into source-traceable reference cards, with verified English word forms where available, original explanations, distinctions, and source information. Read-only interfaces are available through the Model Context Protocol (MCP).
 
-> **Important Scope & License Notice**
-> - **Release**: Technical preview `v0.1.0-preview.1` (Python package version `0.1.0a1`), licensed under the **Apache License, Version 2.0** (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
-> - **No Bundled Real Standard Data**: This preview build contains **no** real national or industry standard catalogs, standard text, or terminology drafts. By default it starts with an empty catalog; supply your own trusted local `catalog-v1` JSON file via `--catalog`, or try the included fictional fixture [examples/fictional.json](examples/fictional.json).
-> - **Non-Operational Disclaimer**: Intended for software integration testing, research lookup helpers, and demonstrations only. **Do not use for railway operations, construction, acceptance, or safety-critical decisions.**
-> - **Privacy Boundary**: The local server runs offline and does not fetch external URLs. However, when connected to a cloud-backed MCP client, prompts and tool outputs may be transmitted to your model provider.
+| Feature | Description |
+| --- | --- |
+| Exact lookup | Look up a term or unique card ID |
+| Candidate search | Match word forms with explicit railway and selected regional context |
+| Provenance | Original source, locator, source-specific rights and scope |
+| Offline reference | Local queries without network access after installing dependencies |
+| MCP integration | Two independent stdio services enabled by the client |
 
----
+The installable **0.1.0** reference package includes **224 terms**. Unverified English forms remain blank.
 
-## Exposed MCP Tools (5 Read-Only Tools)
+## Quick start
 
-| Tool | Purpose | Empty Default Mode | With `--catalog <json>` |
-| --- | --- | --- | --- |
-| `get_source` | Look up catalog source metadata by ID, versioned code, or exact title | `NO_CATALOG` | Returns record metadata (`verified_at`, `snapshot_status`); duplicate titles return `AMBIGUOUS` |
-| `check_standard` | Evaluate historical status as of an ISO-8601 date (`as_of`) | `NO_CATALOG` | Returns pre-effective, active, repealed (with successor), or `UNKNOWN` (`stale: true` after `verified_at`) |
-| `search_terms` | Term lookup interface (no terms bundled in data-free preview) | `NOT_FOUND` | `NOT_FOUND` |
-| `get_term` | Exact term lookup interface (no terms bundled in data-free preview) | `NOT_FOUND` | `NOT_FOUND` |
-| `compare_terms` | Side-by-side term comparison interface (no terms bundled) | `NOT_FOUND` | `NOT_FOUND` |
+**[Download and installation guide for 0.1.0](https://github.com/Tuo-xie/RailTerms-MCP-Preview/tree/42e6b02b414c5492fe831bb3483bcad79c3ff0b3/releases/0.1.0/)**
 
----
+1. Prepare Python 3.11 or newer.
+2. Download the wheel and SHA256SUMS and verify the file hash.
+3. Install and run a lookup in an isolated virtual environment.
 
-## Installation (Python 3.11+)
+Linux example (from the download directory):
 
-Install from source or a Release wheel in an isolated virtual environment (initial install requires access to `mcp>=1.12,<2` dependencies):
-
-### Linux / macOS
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install .
-.venv/bin/python -m railterms --version
+```bash
+python3 -m venv .venv-railterms
+.venv-railterms/bin/python -m pip install ./railterms_mcp_reference-0.1.0-py3-none-any.whl
+.venv-railterms/bin/railterms-education-cards --lookup "站厅"
 ```
 
-### Windows (PowerShell, no execution policy change required)
+[Windows PowerShell instructions](https://github.com/Tuo-xie/RailTerms-MCP-Preview/tree/42e6b02b414c5492fe831bb3483bcad79c3ff0b3/releases/0.1.0/) · [Source build and full configuration](https://github.com/Tuo-xie/RailTerms-MCP-Preview/tree/42e6b02b414c5492fe831bb3483bcad79c3ff0b3/packaging/education-companion/README.md)
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install .
-.\.venv\Scripts\python.exe -m railterms --version
-```
+The archives were installed and queried on Linux / Python 3.12. Windows, macOS and GUI-client compatibility have not yet been verified on real systems. Installation requires available MCP SDK dependencies; the distribution has not been registered on PyPI.
 
-### Self-Check & Tests
+## MCP integration
 
-```sh
-.venv/bin/python scripts/check_preview.py
-.venv/bin/python -m pip install '.[test]'
-.venv/bin/python -m pytest -q
-```
+![Lookup flow from the MCP client through candidate and exact-card queries](assets/lookup-flow.svg)
 
----
+| MCP tool | Purpose |
+| --- | --- |
+| `find_education_candidates` | Return matching lexical candidates and sources |
+| `lookup_education_card` | Retrieve the exact term card, provenance and scope |
 
-## Running with the Fictional Fixture
-
-```sh
-# Empty catalog mode (waits on stdio for an MCP client)
-.venv/bin/python -m railterms
-
-# Load the fictional demo catalog (schema: catalog-v1, demo: true)
-.venv/bin/python -m railterms --catalog /absolute/path/to/examples/fictional.json
-```
-
-### Example MCP Client Configuration (JSON)
+Replace the command paths with the actual executable paths in your virtual environment:
 
 ```json
 {
   "mcpServers": {
-    "railterms": {
-      "command": "/absolute/path/to/.venv/bin/python",
-      "args": ["-m", "railterms", "--catalog", "/absolute/path/to/examples/fictional.json"]
+    "railterms-card": {
+      "command": "/absolute/venv/bin/railterms-education-cards",
+      "args": ["--stdio"]
+    },
+    "railterms-candidates": {
+      "command": "/absolute/venv/bin/railterms-education-candidates",
+      "args": ["--stdio"]
     }
   }
 }
 ```
 
-On Windows, point `command` to `C:\\path\\to\\.venv\\Scripts\\python.exe` (or use single-quoted literal paths in TOML configurations). Additional templates are available in [examples/mcp-configs/](examples/mcp-configs/).
+Historical command and tool names are retained for compatibility. The original framework package is not required. See the [complete configuration guide](https://github.com/Tuo-xie/RailTerms-MCP-Preview/tree/42e6b02b414c5492fe831bb3483bcad79c3ff0b3/packaging/education-companion/README.md).
+
+## Data and licensing
+
+- Code: [Apache-2.0](LICENSE).
+- Project-authored independent explanations and distinctions: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Upstream material retains source-specific rights and attribution. Consult the bundled ATTRIBUTION.md, NOTICE, RIGHTS.md and each card; the data do not all use Apache-2.0.
+- [Knowledge card sources](examples/education/) · [Rights map](packaging/education-companion/RIGHTS.md).
+
+**Scope:** This is an unofficial reference product, not an officially approved dictionary, current standard text or professional safety certification. Do not use it for railway operations, construction, maintenance, engineering acceptance, compliance or safety decisions. A cloud-connected client may transmit queries and results to its provider.
+
+## Development and feedback
+
+Report suggestions, source corrections or compatibility issues via [Issues](https://github.com/Tuo-xie/RailTerms-MCP-Preview/issues).
+
+[Build and verification guide](https://github.com/Tuo-xie/RailTerms-MCP-Preview/tree/42e6b02b414c5492fe831bb3483bcad79c3ff0b3/packaging/education-companion/README.md) · [Historical technical preview](https://github.com/Tuo-xie/RailTerms-MCP-Preview/blob/e1e127b0a8549b590b36089750bc981b97a74090/README.en.md)
+
+The historical framework is preserved in its fixed revision; the installable reference package is now the user-facing entry point.

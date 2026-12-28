@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 32" role="img" aria-label="Reference 0.1.0, 224 terms, Python 3.11 or later, MCP stdio, Apache-2.0 software, CC BY 4.0 original explanations">
+<g font-family="system-ui,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+<rect width="136" height="30" rx="7" fill="#0e766e"/><text x="68" y="20" fill="#fff">Reference 0.1.0</text>
+<rect x="145" width="106" height="30" rx="7" fill="#26465f"/><text x="198" y="20" fill="#fff">224 Terms</text>
+<rect x="260" width="120" height="30" rx="7" fill="#315b85"/><text x="320" y="20" fill="#fff">Python 3.11+</text>
+<rect x="389" width="108" height="30" rx="7" fill="#26465f"/><text x="443" y="20" fill="#fff">MCP stdio</text>
+<rect x="506" width="150" height="30" rx="7" fill="#34685e"/><text x="581" y="20" fill="#fff">Apache-2.0 Code</text>
+<rect x="665" width="235" height="30" rx="7" fill="#34685e"/><text x="782.5" y="20" fill="#fff">CC BY 4.0 Original Explanations</text>
+</g></svg>

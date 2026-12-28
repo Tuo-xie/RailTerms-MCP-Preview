@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 280" role="img" aria-labelledby="title desc">
+  <title id="title">RailTerms-MCP</title>
+  <desc id="desc">RailTerms project banner: an abstract railway track and three connected terminology nodes.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c1b2b"/><stop offset="1" stop-color="#142d3e"/></linearGradient>
+    <linearGradient id="line" x1="0" x2="1"><stop stop-color="#18a999"/><stop offset="1" stop-color="#66e4cc"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#9ec7d2" opacity=".08"/></pattern>
+  </defs>
+  <rect width="1120" height="280" rx="22" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1120" height="280" rx="22" fill="url(#grid)"/>
+  <path d="M47 43H94" stroke="#66e4cc" stroke-width="5" stroke-linecap="round"/>
+  <text x="47" y="78" font-family="system-ui,Arial,sans-serif" font-size="15" font-weight="600" letter-spacing="3" fill="#89d9cc">OPEN RAILWAY KNOWLEDGE</text>
+  <text x="43" y="151" font-family="system-ui,Arial,sans-serif" font-size="58" font-weight="750" fill="#f4f9fc">RailTerms<tspan fill="#66e4cc">-MCP</tspan></text>
+  <text x="47" y="202" font-family="system-ui,Arial,sans-serif" font-size="22" fill="#b9d0db">Railway terminology, traceable sources, local reference.</text>
+  <path d="M48 236H600" stroke="#8db6c5" opacity=".22"/>
+  <text x="48" y="257" font-family="system-ui,Arial,sans-serif" font-size="12" letter-spacing="1.1" fill="#91aebc">REFERENCE  /  OFFLINE LOOKUP  /  MCP STDIO</text>
+  <g transform="translate(743 32)" fill="none">
+    <rect width="318" height="216" rx="18" fill="#0b1b2a" stroke="#37596b" stroke-width="1.7"/>
+    <path d="M45 178L102 41M93 178L132 41" stroke="url(#line)" stroke-width="5.5" stroke-linecap="round"/>
+    <g stroke="#7dacb5" stroke-width="3.2" opacity=".8"><path d="M48 159H100M57 137H108M66 115H114M75 93H121M84 71H126M94 49H133"/></g>
+    <path d="M148 63H186L211 106H256M148 153H186L211 106" stroke="#6fc9bd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="148" cy="63" r="9" fill="#132f3e" stroke="#66e4cc" stroke-width="3"/>
+    <circle cx="148" cy="153" r="9" fill="#132f3e" stroke="#66e4cc" stroke-width="3"/>
+    <circle cx="211" cy="106" r="12" fill="#193e4b" stroke="#66e4cc" stroke-width="3"/>
+    <rect x="248" y="97" width="19" height="19" rx="4" fill="#66e4cc"/>
+    <path d="M171 181H272" stroke="#94bec8" opacity=".3"/>
+    <text x="171" y="199" fill="#a7c3ce" font-family="system-ui,Arial,sans-serif" font-size="10" letter-spacing="1.1">TRACE · CONNECT · LOOK UP</text>
+  </g>
+</svg>

@@ -13,6 +13,8 @@ SECOND_FILENAME = "KNOWLEDGE-CARDS-2.md"
 SECOND_DIGEST = "2051d2f029c99c9ffd85266bdd5749c9a572fad67d3b58963359fd914354a164"
 THIRD_FILENAME = "KNOWLEDGE-CARDS-3.md"
 THIRD_DIGEST = "ddeb01fdc8d76709e9fa3696b71c052598cd35d41451fa8021ebce20d3170dc2"
+FOURTH_FILENAME = "KNOWLEDGE-CARDS-4.md"
+FOURTH_DIGEST = "1322b82458d9e5373867470afd370b95bfc720f041a361fa04420e461f72ab98"
 
 
 def _rows(section: str, count: int, width: int) -> list[list[str]]:
@@ -132,10 +134,51 @@ def _third_research_cards(section: str) -> list[dict[str, Any]]:
     return cards
 
 
+def _fourth_research_cards(section: str) -> list[dict[str, Any]]:
+    # Supplemental evidence after the appendix is not a card and does not revise
+    # any earlier collection or get attributed to another paper.
+    body = section.split("\n### 既有卡补证（不另计）", 1)[0]
+    attribution = body.split("**来源、署名与改动（第2组 CC BY 4.0）：**", 1)[1].strip()
+    source_lines = [line for line in attribution.splitlines() if line.startswith("- ")]
+    by_doi = {re.search(r"https://doi.org/([^\s)]+)", line).group(1): line
+              for line in source_lines}
+    if len(source_lines) != 10 or len(by_doi) != 10:
+        raise ValueError("第四组研究卡归属冲突")
+    common = "\n\n".join(part for part in attribution.split("\n\n") if not part.startswith("- "))
+    cards = []
+    for label, explanation, distinction, source in _rows(body, 17, 4):
+        zh, en = label.split(" · ", 1)
+        doi = re.search(r"https://doi.org/([^\s)]+)", source).group(1)
+        slug = re.sub(r"[^a-z0-9]+", "-", en.casefold()).strip("-")
+        if not slug or doi not in by_doi:
+            raise ValueError("第四组研究卡词形或论文来源未定位")
+        if zh.endswith("（中文教学限定）"):
+            basis = "中文教学限定；同源研究题名/摘要语境，原刊关键词另列，不是原刊独立词头或审定译名"
+        elif "同源中英文题名对应" in distinction:
+            basis = "同源中英文题名及摘要语境；不是独立关键词或审定译名"
+        elif any(marker in distinction for marker in (
+                "不是独立关键词的配列", "同源中英文摘要对应", "同源双语摘要")):
+            basis = "同源中英文摘要上下文；不是独立词典词头或审定译名"
+        elif any(marker in distinction for marker in (
+                "同源关键词", "中英文关键词同序", "同一原刊中英文关键词")):
+            basis = "原刊同源中英文关键词；仅研究语境，非审定译名"
+        else:
+            raise ValueError("第四组研究卡中文词形依据缺失")
+        credit = by_doi[doi] + "\n\n" + common
+        card = _card(f"{doi}#term-{slug}", zh, en, explanation, distinction,
+                     "中国原刊中英文词形及研究背景；非普遍中英对译或规范定义",
+                     basis, "CC-BY-4.0", credit, credit)
+        card["source_doi"] = doi
+        card["source_locator"] = source
+        cards.append(card)
+    return cards
+
+
 def load_cards() -> list[dict[str, Any]]:
     _, general, research, statistics = _read_fixed(FILENAME, DIGEST)
     _, travel, rail, second_research = _read_fixed(SECOND_FILENAME, SECOND_DIGEST)
     _, third_general, third_research = _read_fixed(THIRD_FILENAME, THIRD_DIGEST, sections=2)
+    _, fourth_general, fourth_research = _read_fixed(FOURTH_FILENAME, FOURTH_DIGEST, sections=2)
     general_attribution = general.split("**来源与许可：**", 1)[1].strip()
     cards = _general_cards(general, 7, general_attribution)
     cards += _research_cards(research, 2, "**来源、署名与改动（CC BY 4.0）：**",
@@ -166,7 +209,10 @@ def load_cards() -> list[dict[str, Any]]:
     third_credit = third_general.split("**来源与许可（第1组）：**", 1)[1].strip()
     cards += _general_cards(third_general, 14, third_credit)
     cards += _third_research_cards(third_research)
-    if len(cards) != 56 or len({c["card_id"] for c in cards}) != 56:
+    fourth_credit = fourth_general.split("**来源与许可（第1组）：**", 1)[1].strip()
+    cards += _general_cards(fourth_general, 8, fourth_credit)
+    cards += _fourth_research_cards(fourth_research)
+    if len(cards) != 81 or len({c["card_id"] for c in cards}) != 81:
         raise ValueError("教育知识卡数量或编号错误")
     return cards
 
@@ -177,7 +223,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
     for card in cards:
         # Bare editorial display name is a convenience, not another translation/alias.
         fields = (card["card_id"], card["zh_display"], card["en_original"],
-                  card["zh_display"].removesuffix("（中文编辑拟称）").removesuffix("（跨来源中文教学名）"),
+                  card["zh_display"].removesuffix("（中文编辑拟称）").removesuffix("（跨来源中文教学名）").removesuffix("（中文教学限定）"),
                   card.get("source_doi", ""))
         if key and any(key == value.casefold() for value in fields):
             hits.append(card)
@@ -187,7 +233,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询56张铁路入门知识卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询81张铁路入门知识卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")

@@ -18,9 +18,9 @@ SCRIPT = Path(__file__).resolve().with_name("card_demo.py")
 
 async def check():
     cards = load_cards()
-    assert len(cards) == len({c["card_id"] for c in cards}) == 56
+    assert len(cards) == len({c["card_id"] for c in cards}) == 81
     assert Counter(c["source_license"] for c in cards) == {
-        "CC0-1.0": 38, "CC-BY-4.0": 16, "CC-BY-3.0-IGO": 2}
+        "CC0-1.0": 46, "CC-BY-4.0": 33, "CC-BY-3.0-IGO": 2}
     assert all(c["explanation"] and c["distinction"] and c["source_links"]
                and c["scope"] and c["zh_name_basis"] and c["attribution_and_changes"] for c in cards)
     assert all("非" in c["scope"] or "不表示" in c["scope"] for c in cards)
@@ -79,6 +79,39 @@ async def check():
     assert "中文编辑拟称" in by_id["Q687656"]["zh_display"]
     assert "繁简转换" in by_id["Q884259"]["zh_name_basis"]
     assert "繁简转换" in by_id["Q55488"]["zh_name_basis"]
+    fourth_research_sources = {
+        "10.12677/ojtt.2022.116046": ["double-block-ballastless-track", "subgrade"],
+        "10.12677/met.2023.123033": ["bogie", "bogie-frame"],
+        "10.12677/hjce.2025.1411279": ["lining-structure"],
+        "10.12677/ojtt.2014.34013": ["comprehensive-transportation-system", "integrated-transport-channel"],
+        "10.12677/mm.2020.101005": ["high-speed-rail-express"],
+        "10.12677/ojtt.2022.111001": ["freight-e-commerce"],
+        "10.12677/ojtt.2021.105035": ["rail-friendly-cargo"],
+        "10.12677/ojtt.2026.154039": ["smart-passenger-station", "digital-intelligent-service-blueprint"],
+        "10.12677/sd.2023.135160": ["user-satisfaction", "perceived-quality", "user-expectations", "perceived-value"],
+        "10.12677/mse.2019.83026": ["demand-oriented"],
+    }
+    fourth_authors = dict(zip(fourth_research_sources, (
+        "周小帆", "李方", "韩宗芳", "张晓利", "邢泽邦", "陈大为", "姚竹",
+        "侯习洪", "严金淼", "刘俊")))
+    all_dois = list(research_sources) + list(new_research_sources) + list(fourth_research_sources)
+    for doi, slugs in fourth_research_sources.items():
+        for slug in slugs:
+            card = by_id[f"{doi}#term-{slug}"]
+            assert card["source_doi"] == doi and doi in card["source_locator"]
+            assert fourth_authors[doi] in card["attribution_and_changes"]
+            assert all(other == doi or other not in card["attribution_and_changes"] for other in all_dois)
+            assert any(link["url"] == f"https://doi.org/{doi}" for link in card["source_links"])
+            assert "既有卡补证" not in card["attribution_and_changes"]
+            assert "Promoting Railway Instead of Road Transport" not in card["attribution_and_changes"]
+    assert "摘要上下文" in by_id["10.12677/ojtt.2022.116046#term-subgrade"]["zh_name_basis"]
+    assert "题名及摘要" in by_id["10.12677/met.2023.123033#term-bogie-frame"]["zh_name_basis"]
+    assert "关键词" in by_id["10.12677/hjce.2025.1411279#term-lining-structure"]["zh_name_basis"]
+    sat = by_id["10.12677/sd.2023.135160#term-user-satisfaction"]
+    assert "中文教学限定" in sat["zh_display"] and "关键词另列" in sat["zh_name_basis"]
+    assert "Satisfaction" in sat["distinction"] and sat["en_original"] == "User Satisfaction"
+    assert all("中文编辑拟称" in by_id[qid]["zh_name_basis"] for qid in ("Q15079401", "Q1771137", "Q1311958"))
+    assert all("繁简转换" in by_id[qid]["zh_name_basis"] for qid in ("Q633423", "Q1280719", "Q728937"))
     count = 0
     params = StdioServerParameters(command=sys.executable, args=["-B", str(SCRIPT), "--stdio"])
     async with stdio_client(params) as streams, ClientSession(*streams) as client:
@@ -101,8 +134,8 @@ async def check():
                 assert r.structuredContent["items"] == [card]
                 count += 1
         marked = [c for c in cards if c["zh_display"].endswith(
-            ("（中文编辑拟称）", "（跨来源中文教学名）"))]
-        assert len(marked) == 20
+            ("（中文编辑拟称）", "（跨来源中文教学名）", "（中文教学限定）"))]
+        assert len(marked) == 24
         for card in marked:
             bare = card["zh_display"].rsplit("（", 1)[0]
             r = await client.call_tool("lookup_education_card", {"query": bare})
@@ -119,12 +152,17 @@ async def check():
             assert r.structuredContent["status"] == "AMBIGUOUS"
             assert [item["card_id"] for item in r.structuredContent["items"]] == [
                 f"{doi}#term-{slug}" for slug in slugs]
-        for query in ("", "   ", "train", "pkm", "请介绍旅客列车", "../KNOWLEDGE-CARDS.md", "Q0", "https://example.org", "Q11837086", "candidate_id", "10.12677/sd.2020.101002#keyword-9", "Q10697785", "Q114646783", "Q7284235", "10.3390/math12243947#keyword-1", "ticket hall"):
+        for doi, slugs in fourth_research_sources.items():
+            r = await client.call_tool("lookup_education_card", {"query": doi})
+            assert r.structuredContent["status"] == ("AMBIGUOUS" if len(slugs)>1 else "EDUCATION_CARD")
+            assert [item["card_id"] for item in r.structuredContent["items"]] == [
+                f"{doi}#term-{slug}" for slug in slugs]
+        for query in ("", "   ", "train", "pkm", "请介绍旅客列车", "../KNOWLEDGE-CARDS.md", "Q0", "https://example.org", "Q11837086", "candidate_id", "10.12677/sd.2020.101002#keyword-9", "Q10697785", "Q114646783", "Q7284235", "10.3390/math12243947#keyword-1", "ticket hall", "Q5695945", "axle", "Satisfaction", "Promoting Railway Instead of Road Transport", "10.12677/ojtt.2021.105035#term-promoting-railway-instead-of-road-transport"):
             r = await client.call_tool("lookup_education_card", {"query": query})
             assert r.structuredContent == {"status": "NOT_FOUND", "notice": NOTICE, "items": []}
         r = await client.call_tool("write_file", {"path": "some.txt"})
         assert r.isError
-    print(f"Real SDK {init.protocolVersion}: 56 cards, {count} exact calls, 20 marked bare names, 7 DOI calls (6 conflicts), 16 misses")
+    print(f"Real SDK {init.protocolVersion}: 81 cards, {count} exact calls, 24 marked bare names, 17 DOI calls (11 conflicts), 21 misses")
     # Independent same-label fixture tests conflict behavior, not the shipped card table.
     fixture = copy.deepcopy(cards[:2])
     fixture[1]["zh_display"] = fixture[0]["zh_display"]
@@ -142,7 +180,7 @@ async def check():
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name)],
                              capture_output=True, text=True, timeout=10)
         assert run.returncode == 2 and "FileNotFoundError" not in run.stderr
-        filenames = ("KNOWLEDGE-CARDS.md", "KNOWLEDGE-CARDS-2.md", "KNOWLEDGE-CARDS-3.md")
+        filenames = ("KNOWLEDGE-CARDS.md", "KNOWLEDGE-CARDS-2.md", "KNOWLEDGE-CARDS-3.md", "KNOWLEDGE-CARDS-4.md")
         shutil.copyfile(SCRIPT.with_name(filenames[0]), p / filenames[0])
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],
                              capture_output=True, text=True, timeout=20)
@@ -152,6 +190,11 @@ async def check():
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],
                              capture_output=True, text=True, timeout=20)
         assert run.returncode != 0 and filenames[2] in run.stderr and not run.stdout
+        # The fourth required source must not be silently skipped either.
+        shutil.copyfile(SCRIPT.with_name(filenames[2]), p / filenames[2])
+        run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],
+                             capture_output=True, text=True, timeout=20)
+        assert run.returncode != 0 and filenames[3] in run.stderr and not run.stdout
         for name in filenames:
             for original in filenames:
                 shutil.copyfile(SCRIPT.with_name(original), p / original)

@@ -18,16 +18,36 @@ SCRIPT = Path(__file__).resolve().with_name("card_demo.py")
 
 async def check():
     cards = load_cards()
-    assert len(cards) == len({c["card_id"] for c in cards}) == 81
+    assert len(cards) == len({c["card_id"] for c in cards}) == 97
     assert Counter(c["source_license"] for c in cards) == {
-        "CC0-1.0": 46, "CC-BY-4.0": 33, "CC-BY-3.0-IGO": 2}
+        "CC0-1.0": 46, "CC-BY-4.0": 33, "CC-BY-3.0-IGO": 2, "OGL-UK-3.0": 16}
     assert all(c["explanation"] and c["distinction"] and c["source_links"]
                and c["scope"] and c["zh_name_basis"] and c["attribution_and_changes"] for c in cards)
     assert all("非" in c["scope"] or "不表示" in c["scope"] for c in cards)
     by_id = {c["card_id"]: c for c in cards}
     assert "谢明生" in by_id["10.12677/ojtt.2020.93016#keyword-1"]["attribution_and_changes"]
     assert "林锦屏" in by_id["10.12677/sd.2020.101002#keyword-1"]["attribution_and_changes"]
-    assert all(c["license_url"].startswith("https://creativecommons.org/") for c in cards)
+    assert all(c["license_url"].startswith("https://creativecommons.org/") for c in cards[:81])
+    gb = cards[81:]
+    expansions = {"CAPEX": "Capital expenditure", "OPEX": "Operating expense",
+                  "RAB": "Regulatory asset base", "PIDD": "Passenger information during disruption"}
+    assert len(gb) == 16 and all(c["source_region"] == "GB" for c in gb)
+    assert {c["en_original"]: c["en_source_expansion"] for c in gb if "en_source_expansion" in c} == expansions
+    for card in gb:
+        assert card["card_id"].startswith("GB-ORR-")
+        assert card["source_license"] == "OGL-UK-3.0"
+        assert card["license_url"] == "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+        assert "© Crown copyright 2026" in card["attribution_and_changes"]
+        assert "Contains public sector information licensed under the Open Government Licence v3.0." in card["attribution_and_changes"]
+        assert "Office of Rail and Road" in card["attribution_and_changes"]
+        assert "原许可不覆盖其他权利人材料" in card["attribution_and_changes"]
+        assert any(link["url"] == "https://www.orr.gov.uk/glossary" for link in card["source_links"])
+        assert "2026-12-28观察" in card["source_locator"]
+        assert "非ORR官方中译" in card["zh_name_basis"] and "中国大陆审定译名" in card["zh_name_basis"]
+        assert "英国ORR" in card["scope"] and "安全依据" in card["scope"]
+    assert by_id["GB-ORR-failed-to-calls"]["en_original"] == "Failed to calls"
+    assert "不常见语法" in by_id["GB-ORR-failed-to-calls"]["distinction"]
+    assert "道路条目" in by_id["GB-ORR-opex"]["distinction"]
     research_sources = {
         "10.12677/ojtt.2020.93016": ["空铁联运"],
         "10.12677/ojtt.2020.92010": ["枢纽车站", "客流特征"],
@@ -135,12 +155,16 @@ async def check():
                 count += 1
         marked = [c for c in cards if c["zh_display"].endswith(
             ("（中文编辑拟称）", "（跨来源中文教学名）", "（中文教学限定）"))]
-        assert len(marked) == 24
+        assert len(marked) == 40
         for card in marked:
             bare = card["zh_display"].rsplit("（", 1)[0]
             r = await client.call_tool("lookup_education_card", {"query": bare})
             assert r.structuredContent["status"] == "EDUCATION_CARD"
             assert r.structuredContent["items"] == [card]
+        for original, expansion in expansions.items():
+            r = await client.call_tool("lookup_education_card", {"query": " " + expansion.upper() + " "})
+            assert not r.isError and r.structuredContent["items"] == [next(c for c in gb if c["en_original"] == original)]
+            assert r.structuredContent["status"] == "EDUCATION_CARD"
         for doi, names in research_sources.items():
             r = await client.call_tool("lookup_education_card", {"query": " " + doi.upper() + " "})
             assert r.structuredContent["status"] == ("AMBIGUOUS" if len(names)>1 else "EDUCATION_CARD")
@@ -157,18 +181,22 @@ async def check():
             assert r.structuredContent["status"] == ("AMBIGUOUS" if len(slugs)>1 else "EDUCATION_CARD")
             assert [item["card_id"] for item in r.structuredContent["items"]] == [
                 f"{doi}#term-{slug}" for slug in slugs]
-        for query in ("", "   ", "train", "pkm", "请介绍旅客列车", "../KNOWLEDGE-CARDS.md", "Q0", "https://example.org", "Q11837086", "candidate_id", "10.12677/sd.2020.101002#keyword-9", "Q10697785", "Q114646783", "Q7284235", "10.3390/math12243947#keyword-1", "ticket hall", "Q5695945", "axle", "Satisfaction", "Promoting Railway Instead of Road Transport", "10.12677/ojtt.2021.105035#term-promoting-railway-instead-of-road-transport"):
+        for query in ("", "   ", "train", "pkm", "请介绍旅客列车", "../KNOWLEDGE-CARDS.md", "Q0", "https://example.org", "Q11837086", "candidate_id", "10.12677/sd.2020.101002#keyword-9", "Q10697785", "Q114646783", "Q7284235", "10.3390/math12243947#keyword-1", "ticket hall", "Q5695945", "axle", "Satisfaction", "Promoting Railway Instead of Road Transport", "10.12677/ojtt.2021.105035#term-promoting-railway-instead-of-road-transport", "Failed to call", "Operating expenditure", "Capital", "ORR", "GB-ORR-unknown", "https://www.orr.gov.uk/glossary", "英国铁路资本性支出", "请解释 CAPEX"):
             r = await client.call_tool("lookup_education_card", {"query": query})
             assert r.structuredContent == {"status": "NOT_FOUND", "notice": NOTICE, "items": []}
         r = await client.call_tool("write_file", {"path": "some.txt"})
         assert r.isError
-    print(f"Real SDK {init.protocolVersion}: 81 cards, {count} exact calls, 24 marked bare names, 17 DOI calls (11 conflicts), 21 misses")
+    print(f"Real SDK {init.protocolVersion}: 97 cards, {count} exact calls, 40 marked bare names, 4 expansions, 17 DOI calls (11 conflicts), 29 misses")
     # Independent same-label fixture tests conflict behavior, not the shipped card table.
     fixture = copy.deepcopy(cards[:2])
     fixture[1]["zh_display"] = fixture[0]["zh_display"]
     r = lookup_cards(fixture, fixture[0]["zh_display"])
     assert r["status"] == "AMBIGUOUS" and len(r["items"]) == 2
     assert lookup_cards(fixture, fixture[1]["card_id"])["items"] == [fixture[1]]
+    # Match an explicit source expansion colliding with another full label.
+    fixture = copy.deepcopy(gb[:2])
+    fixture[1]["en_original"] = fixture[0]["en_source_expansion"]
+    assert lookup_cards(fixture, fixture[0]["en_source_expansion"])["status"] == "AMBIGUOUS"
     # Exercise the exact CLI entry point without needing MCP imports at startup.
     run = subprocess.run([sys.executable, "-B", str(SCRIPT), "--lookup", "吨公里"],
                          capture_output=True, text=True, check=True, timeout=10)
@@ -180,7 +208,7 @@ async def check():
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name)],
                              capture_output=True, text=True, timeout=10)
         assert run.returncode == 2 and "FileNotFoundError" not in run.stderr
-        filenames = ("KNOWLEDGE-CARDS.md", "KNOWLEDGE-CARDS-2.md", "KNOWLEDGE-CARDS-3.md", "KNOWLEDGE-CARDS-4.md")
+        filenames = ("KNOWLEDGE-CARDS.md", "KNOWLEDGE-CARDS-2.md", "KNOWLEDGE-CARDS-3.md", "KNOWLEDGE-CARDS-4.md", "KNOWLEDGE-CARDS-5-GB.md")
         shutil.copyfile(SCRIPT.with_name(filenames[0]), p / filenames[0])
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],
                              capture_output=True, text=True, timeout=20)
@@ -195,6 +223,15 @@ async def check():
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],
                              capture_output=True, text=True, timeout=20)
         assert run.returncode != 0 and filenames[3] in run.stderr and not run.stdout
+        shutil.copyfile(SCRIPT.with_name(filenames[3]), p / filenames[3])
+        run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],
+                             capture_output=True, text=True, timeout=20)
+        assert run.returncode != 0 and filenames[4] in run.stderr and not run.stdout
+        # Also test absence of the very first pinned source.
+        (p / filenames[0]).unlink()
+        run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],
+                             capture_output=True, text=True, timeout=20)
+        assert run.returncode != 0 and filenames[0] in run.stderr and not run.stdout
         for name in filenames:
             for original in filenames:
                 shutil.copyfile(SCRIPT.with_name(original), p / original)

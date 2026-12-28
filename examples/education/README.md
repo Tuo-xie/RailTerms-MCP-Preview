@@ -8,9 +8,9 @@
 
 继续补充：[第四组 25 张知识卡](KNOWLEDGE-CARDS-4.md)，总计 81 张。四组均可通过下述独立查询示例读取。
 
-英国监管与铁路服务独立来源：[第五组 16 张知识卡](KNOWLEDGE-CARDS-5-GB.md)，总计 97 张。第五组目前仅供阅读，前 81 张已经可查询；英国地区词形不作为大陆专业标准。
+英国监管与铁路服务独立来源：[第五组 16 张知识卡](KNOWLEDGE-CARDS-5-GB.md)，总计 97 张。五组均可通过下述独立查询示例读取；英国地区词形不作为大陆专业标准。
 
-## 查询 81 张铁路入门知识卡（独立可选）
+## 查询 97 张铁路入门知识卡（独立可选）
 
 从源码目录用 Python 3.11 或以上按完整词形查询；返回通俗解释、区别、名称/语境限制、来源链接及完整归属说明。不需要网络或新增依赖。
 
@@ -24,11 +24,14 @@ python examples/education/card_demo.py --lookup 铁路车站
 python examples/education/card_demo.py --lookup "10.3390/logistics5010011#term-supply-chain"
 python examples/education/card_demo.py --lookup 轮对
 python examples/education/card_demo.py --lookup "10.12677/sd.2023.135160#term-user-satisfaction"
+python examples/education/card_demo.py --lookup CAPEX
+python examples/education/card_demo.py --lookup "Capital expenditure"
+python examples/education/card_demo.py --lookup GB-ORR-failed-to-calls
 ```
 
 明确启用独立 MCP 客户端时，使用 Python 解释器和脚本绝对路径，附 `--stdio`；唯一只读工具 `lookup_education_card`，示例输入 `{"query":"A.V-06"}`。不改变默认五工具、原 `lookup_metadata` 或安装包。移除此独立进程即可关闭。
 
-只匹配完整卡片 ID（QID、前两组论文 DOI 加原刊关键词顺序 `#keyword-N`、第三、四组论文 DOI 加原英文词形小写连字符标识 `#term-...`、国际统计条目编号）、裸论文 DOI、中文教学显示名或英文原词形。旧裸 DOI 仍可查询；同一篇论文有多个词形时返回 `AMBIGUOUS` 和全部卡片，不自动选择，再按唯一卡片 ID 查询即可。空白、任意长句、简称或未命中均无解释。中文编辑拟称、跨来源中文教学名与中文教学限定保留可见标记，第三、四组研究条目保留原刊具体词形定位和名称依据，不将原刊摘要/题名上下文伪作独立关键词；中文旁证链接单列，原刊许可不覆盖旁证来源。第四组既有卡补证仅供阅读，不新增卡或改写旧卡。研究和统计单位仍有语境限制。数据唯一来源是随附的四个固定摘要 `KNOWLEDGE-CARDS.md`、`KNOWLEDGE-CARDS-2.md`、`KNOWLEDGE-CARDS-3.md`、`KNOWLEDGE-CARDS-4.md`；任一文件缺失或校验失败拒绝启动，不能指定其他文件。每次返回的上游归属和许可保留原卡说明，软件 Apache-2.0 不改变其权利。
+只匹配完整卡片 ID（QID、前两组论文 DOI 加原刊关键词顺序 `#keyword-N`、第三、四组论文 DOI 加原英文词形小写连字符标识 `#term-...`、国际统计条目编号、英国来源 GB-ORR-英文词头小写连字符标识）、裸论文 DOI、中文教学显示名或英文原词形。旧裸 DOI 仍可查询；同一篇论文有多个词形时返回 `AMBIGUOUS` 和全部卡片，不自动选择，再按唯一卡片 ID 查询即可。空白、任意长句、未收录简称或未命中均无解释。第五组保留ORR原刊词头及明确提供的四个展开形式，按完整词形查同一卡；不推断一般同义。英国监管语境独立，中文均为编辑拟称，不是官方中译或大陆审定术语；保留 OGL UK 3.0、Crown copyright 2026、官方来源与改写说明。中文编辑拟称、跨来源中文教学名与中文教学限定保留可见标记，第三、四组研究条目保留原刊具体词形定位和名称依据，不将原刊摘要/题名上下文伪作独立关键词；中文旁证链接单列，原刊许可不覆盖旁证来源。第四组既有卡补证仅供阅读，不新增卡或改写旧卡。研究和统计单位仍有语境限制。数据唯一来源是随附的五个固定摘要 `KNOWLEDGE-CARDS.md`、`KNOWLEDGE-CARDS-2.md`、`KNOWLEDGE-CARDS-3.md`、`KNOWLEDGE-CARDS-4.md`、`KNOWLEDGE-CARDS-5-GB.md`；任一文件缺失或校验失败拒绝启动，不能指定其他文件。每次返回的上游归属和许可保留原卡说明，软件 Apache-2.0 不改变其权利。
 
 真实 SDK 验收：`python examples/education/check_cards.py`（使用现有 MCP 依赖）。
 

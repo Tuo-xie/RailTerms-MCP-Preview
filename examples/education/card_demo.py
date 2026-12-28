@@ -15,6 +15,9 @@ THIRD_FILENAME = "KNOWLEDGE-CARDS-3.md"
 THIRD_DIGEST = "ddeb01fdc8d76709e9fa3696b71c052598cd35d41451fa8021ebce20d3170dc2"
 FOURTH_FILENAME = "KNOWLEDGE-CARDS-4.md"
 FOURTH_DIGEST = "1322b82458d9e5373867470afd370b95bfc720f041a361fa04420e461f72ab98"
+FIFTH_FILENAME = "KNOWLEDGE-CARDS-5-GB.md"
+FIFTH_DIGEST = "ec9f9161db71286a476b7ebc58b4b99bfce917a6d564640114181789ae6c84d6"
+OGL_URL = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
 
 
 def _rows(section: str, count: int, width: int) -> list[list[str]]:
@@ -37,6 +40,8 @@ def _card(card_id: str, zh: str, en: str, explanation: str, distinction: str,
     links = _links(source)
     license_links = [link["url"] for link in links if link["url"].startswith("https://creativecommons.org/")
                      and "legalcode" not in link["url"]]
+    if license_id == "OGL-UK-3.0":
+        license_links = [link["url"] for link in links if link["url"] == OGL_URL]
     if len(set(license_links)) != 1:
         raise ValueError("教育卡许可链接缺失或冲突")
     return {"card_id": card_id, "zh_display": zh, "en_original": en,
@@ -174,6 +179,32 @@ def _fourth_research_cards(section: str) -> list[dict[str, Any]]:
     return cards
 
 
+def _gb_cards(section: str) -> list[dict[str, Any]]:
+    rows, attribution = section.split("**来源与许可（OGL 3.0）：**", 1)
+    credit = attribution.split("\n\n[教育示例]", 1)[0].strip()
+    if "© Crown copyright 2026" not in credit:
+        raise ValueError("英国来源署名缺失")
+    cards = []
+    for label, explanation, distinction, source in _rows(rows, 16, 4):
+        zh, en = label.split(" · ", 1)
+        slug = re.sub(r"[^a-z0-9]+", "-", en.casefold()).strip("-")
+        if not slug or not zh.endswith("（中文编辑拟称）"):
+            raise ValueError("英国卡词形或中文来源标记缺失")
+        expanded = re.search(r"原刊展开词形：([^；]+)", source)
+        card = _card(f"GB-ORR-{slug}", zh, en, explanation, distinction,
+                     "英国ORR监管/运输市场语境；非审定术语、法律、实际铁路运行或安全依据",
+                     "中文编辑拟称；非ORR官方中译或中国大陆审定译名",
+                     "OGL-UK-3.0", credit, credit + "\n" + source)
+        card["source_region"] = "GB"
+        card["source_locator"] = source
+        if expanded:
+            card["en_source_expansion"] = expanded.group(1)
+        cards.append(card)
+    if {c["en_original"] for c in cards if "en_source_expansion" in c} != {"CAPEX", "OPEX", "RAB", "PIDD"}:
+        raise ValueError("英国卡展开词形缺失或冲突")
+    return cards
+
+
 def load_cards() -> list[dict[str, Any]]:
     _, general, research, statistics = _read_fixed(FILENAME, DIGEST)
     _, travel, rail, second_research = _read_fixed(SECOND_FILENAME, SECOND_DIGEST)
@@ -212,7 +243,9 @@ def load_cards() -> list[dict[str, Any]]:
     fourth_credit = fourth_general.split("**来源与许可（第1组）：**", 1)[1].strip()
     cards += _general_cards(fourth_general, 8, fourth_credit)
     cards += _fourth_research_cards(fourth_research)
-    if len(cards) != 81 or len({c["card_id"] for c in cards}) != 81:
+    _, gb = _read_fixed(FIFTH_FILENAME, FIFTH_DIGEST, sections=1)
+    cards += _gb_cards(gb)
+    if len(cards) != 97 or len({c["card_id"] for c in cards}) != 97:
         raise ValueError("教育知识卡数量或编号错误")
     return cards
 
@@ -224,7 +257,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
         # Bare editorial display name is a convenience, not another translation/alias.
         fields = (card["card_id"], card["zh_display"], card["en_original"],
                   card["zh_display"].removesuffix("（中文编辑拟称）").removesuffix("（跨来源中文教学名）").removesuffix("（中文教学限定）"),
-                  card.get("source_doi", ""))
+                  card.get("source_doi", ""), card.get("en_source_expansion", ""))
         if key and any(key == value.casefold() for value in fields):
             hits.append(card)
     return {"status": ("AMBIGUOUS" if len(hits) > 1 else "EDUCATION_CARD" if hits else "NOT_FOUND"),
@@ -233,7 +266,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询81张铁路入门知识卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询97张铁路入门知识卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")
@@ -241,7 +274,7 @@ def main():
     cards = load_cards()
 
     def lookup_education_card(query: str) -> dict[str, Any]:
-        """按完整卡片ID、论文DOI、中文教学显示名或英文原词形查教育卡；不生成解释或推断同义。"""
+        """按完整卡片ID、论文DOI、中文教学显示名或英文原词形或明确原刊展开词形查教育卡；不生成解释或推断同义。"""
         return lookup_cards(cards, query)
 
     if args.lookup is not None:

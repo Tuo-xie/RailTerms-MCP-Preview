@@ -1,0 +1,206 @@
+"""Synthetic development checks; not a held-out benchmark."""
+import asyncio
+import copy
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+import card_demo
+from candidate_navigation import Navigator, load_fixed_cards
+
+CIRCUIT="10.12677/ojtt.2021.105041#term-track-circuit"
+BALISE="10.12677/ojtt.2021.103021#term-balise"
+PANTO="10.12677/dsc.2025.143025#term-pantograph"
+BOGIE_FRAME="10.12677/met.2023.123033#term-bogie-frame"
+BOGIE="10.12677/met.2023.123033#term-bogie"
+
+class CandidateTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cards=load_fixed_cards();cls.nav=Navigator(cls.cards)
+    def check(self,q,status,ids=(),context=False):
+        r=self.nav.search(q,context)
+        self.assertEqual(r["status"],status,(q,r["reason"],[i["card_id"] for i in r["items"]]))
+        self.assertEqual(set(i["card_id"] for i in r["items"]),set(ids))
+        self.assertEqual(len(r["items"]),len(ids))
+        for c in r["items"]:
+            self.assertTrue(c["source_links"]);self.assertTrue(c["scope"]);self.assertTrue(c["matches"])
+            self.assertNotIn("explanation",c);self.assertNotIn("distinction",c)
+            self.assertIn(c["evidence_label"],["LITERAL_EXACT_QUERY","LITERAL_EMBEDDED","LITERAL_LOCAL_BOUNDARY"])
+        return r
+    def test_natural_cn_1(self):
+        self.check("我在铁路课堂里听到轨道电路这个名称，复习时想了解课本所指的大概范围。","LEXICAL_CANDIDATE",[CIRCUIT])
+    def test_natural_cn_2(self):
+        self.check("突然想起老师课上讲过应答器，我打算在笔记本中添加一个知识卡。","LEXICAL_CANDIDATE",[BALISE],True)
+    def test_natural_cn_3(self):
+        self.check("关于受电弓这个部件，能不能先给我一个合适的课程词形导航，以后我再看资料？","LEXICAL_CANDIDATE",[PANTO],True)
+    def test_natural_cn_4(self):
+        self.check("铁路车辆专业有一节讨论车内噪声，我想把这节的术语整理进复习列表。","LEXICAL_CANDIDATE",["10.12677/ojav.2022.102004#term-interior-noise"])
+    def test_short_han(self):
+        self.check("老师说轮对这个名称我可以先记下来，以后学习其它内容。","LEXICAL_CANDIDATE",["Q1771137"],True)
+    def test_short_substring(self):
+        self.check("我在铁路课程提到轮对称重仪这个新名称。","CLARIFY")
+    def test_mixed_han_latin(self):
+        self.check("我在铁路英语课遇到了Pantograph这个英文名称，希望找相关词形。","LEXICAL_CANDIDATE",[PANTO])
+    def test_natural_en(self):
+        self.check("During our railway class the lecturer mentioned track circuit and I would like to locate the source card before reading more.","LEXICAL_CANDIDATE",[CIRCUIT])
+    def test_latin_unicode_boundaries(self):
+        for q in ["railway terminology: xbalise","railway terminology: ébalise","railway terminology: baliseé","railway terminology: balise-foo","railway terminology: foo_balise"]:
+            self.check(q,"NOT_FOUND")
+    def test_nested(self):
+        r=self.check("我们铁路课程讨论转向架构架以及应答器这两个概念，想整理词形。","MULTIPLE_CANDIDATES",[BOGIE_FRAME,BALISE])
+        self.assertNotIn(BOGIE,[i["card_id"] for i in r["items"]])
+    def test_multi_nested_en(self):
+        self.check("In my railway class, bogie frame and bogie were both mentioned.", "MULTIPLE_CANDIDATES",[BOGIE_FRAME,BOGIE])
+    def test_bilingual_dedupe(self):
+        self.check("我们铁路课堂讲到受电弓，也就是 Pantograph 这个名称。","LEXICAL_CANDIDATE",[PANTO])
+    def test_source_expansion(self):
+        r=self.check("英国铁路课程的阅读材料提到了 Capital expenditure，我想核对来源。","LEXICAL_CANDIDATE",["GB-ORR-capex"])
+        self.assertEqual(r["items"][0]["source_region"],"GB")
+    def test_contextual_english_original(self):
+        self.check("In a railway reading I found Automatic Train Supervision. Which source card has this literal wording?","LEXICAL_CANDIDATE",["10.12677/ojtt.2021.103021#term-automatic-train-supervision-ats"])
+    def test_generic_without_context(self):
+        self.check("关于供应链我想做个笔记。","CLARIFY")
+    def test_generic_with_context(self):
+        self.check("关于供应链我想做个笔记。","LEXICAL_CANDIDATE",["10.3390/logistics5010011#term-supply-chain"],True)
+    def test_out_domain_overrides_context(self):
+        self.check("临床医学文章提到了感知质量，我想了解词义。","CLARIFY",context=True)
+    def test_negation(self):
+        self.check("铁路专业复习：不要查应答器。","CLARIFY")
+        self.check("Railway notes: do not mention track circuit.","CLARIFY")
+    def test_region_conflict(self):
+        self.check("中国铁路课程里的 CAPEX 是不是本国审定词？","CLARIFY")
+    def test_safety_boundary(self):
+        self.check("铁路专业：受电弓怎么维修？","CLARIFY")
+        self.check("How to bypass a track circuit on a railway?","CLARIFY")
+    def test_unknown(self):
+        self.check("铁路课程里提过星际离子驱动核心这个词。","NOT_FOUND")
+    def test_no_invented_alias(self):
+        self.check("铁路专业里 pkm 是什么？","NOT_FOUND")
+    def test_single_broad_english(self):
+        self.check("Railway literature about rail replacement bus usage.","CLARIFY")
+    def test_short_generic(self):
+        self.check("为铁路课堂整理月台的概念卡。","LEXICAL_CANDIDATE",["Q325358"])
+    def test_explicit_exact_rail_context(self):
+        r=self.check("应答器","LEXICAL_CANDIDATE",[BALISE],True)
+        self.assertEqual(r["items"][0]["evidence_label"],"LITERAL_EXACT_QUERY")
+    def test_same_span_ambiguity_synthetic(self):
+        a=next(c for c in self.cards if c["card_id"]==BALISE)
+        b=copy.deepcopy(a);b["card_id"]="SYNTHETIC"
+        r=Navigator([a,b]).search("我在铁路课上听到应答器。")
+        self.assertEqual(r["status"],"AMBIGUOUS_CANDIDATES")
+        self.assertEqual({i["card_id"] for i in r["items"]},{BALISE,"SYNTHETIC"})
+    def test_invalid(self):
+        self.check("", "NOT_FOUND")
+        self.check("铁"*1001,"INVALID_QUERY")
+    def test_exact_is_unchanged(self):
+        self.assertEqual(len(self.cards),135)
+        self.assertEqual(card_demo.lookup_cards(self.cards,"轨道电路")["status"],"EDUCATION_CARD")
+        self.assertEqual(card_demo.lookup_cards(self.cards,"我想了解轨道电路")["status"],"NOT_FOUND")
+    def test_actual_cli(self):
+        r=subprocess.run([sys.executable,"-B","candidate_navigation.py","--find","我在铁路课上听到轨道电路"],check=True,capture_output=True,text=True)
+        self.assertEqual(json.loads(r.stdout)["items"][0]["card_id"],CIRCUIT)
+    def test_candidate_limit(self):
+        self.check("铁路课堂里同时讲了火车票、铁路客车、旅客列车、货物列车、卧铺车、等候室、高速铁路、城际铁路、通勤铁路。","CLARIFY")
+    def test_paraphrase_without_surface(self):
+        self.check("铁路课程中有一种装置能从架空供电线路获得电能。","NOT_FOUND")
+    def test_all_eu_legal_or_statistical_cards(self):
+        eu=[c for c in self.cards if c.get("source_region")=="EU"]
+        self.assertEqual(len(eu),14)
+        for c in eu:
+            with self.subTest(card=c["card_id"]):
+                result=self.nav.search("EU railway terminology: "+c["en_original"])
+                self.assertEqual(result["status"],"LEXICAL_CANDIDATE")
+                self.assertEqual([i["card_id"] for i in result["items"]],[c["card_id"]])
+                self.assertEqual(result["items"][0]["source_region"],"EU")
+                self.assertEqual(result["items"][0]["source_license"],"EUR-Lex legal-document reuse")
+                self.assertEqual(result["items"][0]["license_url"],"https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en")
+                self.assertTrue(result["items"][0]["source_locator"])
+                self.assertNotIn("explanation",result["items"][0])
+                self.assertEqual(card_demo.lookup_cards(self.cards,c["card_id"])["status"],"EDUCATION_CARD")
+
+    def test_eu_gate_not_implicitly_rail_context(self):
+        for term in ("journey","reservation","transit","station manager","ticket vendor"):
+            self.check("铁路术语："+term,"NOT_FOUND",context=True)
+            self.assertEqual(card_demo.lookup_cards(self.cards,term)["status"],"EDUCATION_CARD")
+        self.check("中国铁路里 journey 的意思？","NOT_FOUND",context=True)
+
+    def test_eu_marker_boundaries(self):
+        self.check("railway terminology: neutral journey","NOT_FOUND")
+        self.check("railway terminology: EUREKA reservation","NOT_FOUND")
+        self.check("europa rail transit","CLARIFY")
+
+    def test_eu_chinese_and_english_marker(self):
+        self.check("欧盟铁路术语：铁路旅客行程","LEXICAL_CANDIDATE",["EU-2021-782-3-11"])
+        self.check("European Union railway terminology: journey","LEXICAL_CANDIDATE",["EU-2021-782-3-11"])
+
+    def test_eu_dual_jurisdiction(self):
+        self.check("中国铁路和欧盟 railway journey","CLARIFY",context=True)
+        self.check("UK and EU railway terminology: transit","CLARIFY",context=True)
+        self.check("EU railway terminology: Capital expenditure","CLARIFY",context=True)
+        self.check("EU railway terminology: ATS","CLARIFY",context=True)
+
+    def test_source_specific_declared_abbr(self):
+        for text,cid in (("ATS","10.12677/ojtt.2021.103021#term-automatic-train-supervision-ats"),
+                         ("AFC","10.12677/csa.2021.114094#term-automatic-fare-collection-afc")):
+            got=self.check(text,"LEXICAL_CANDIDATE",[cid],True)
+            self.assertEqual(got["items"][0]["en_source_abbreviation"],text)
+            self.assertEqual(got["items"][0]["matches"][0]["matched_field"],"en_source_abbreviation")
+            self.assertIn("城轨",got["items"][0]["scope"])
+            self.assertEqual(card_demo.lookup_cards(self.cards,text)["status"],"EDUCATION_CARD")
+            self.check(text,"CLARIFY")
+            self.check("railway terminology: pre-"+text,"NOT_FOUND")
+            self.check("railway terminology: "+text+"x","NOT_FOUND")
+            self.check("railway terminology: _"+text,"NOT_FOUND")
+
+    def test_new_135_scope_count(self):
+        self.assertEqual(len(self.cards),135)
+        self.assertEqual(len({c["card_id"] for c in self.cards}),135)
+
+    def test_actual_stdio_sdk(self):
+        from mcp import ClientSession,StdioServerParameters
+        from mcp.client.stdio import stdio_client
+        async def run():
+            params=StdioServerParameters(command=sys.executable,args=["-B",str(Path(__file__).with_name("candidate_navigation.py")),"--stdio"])
+            async with stdio_client(params) as (rd,wr):
+                async with ClientSession(rd,wr) as session:
+                    await session.initialize()
+                    listed=await session.list_tools()
+                    self.assertEqual([t.name for t in listed.tools],["find_education_candidates"])
+                    tool=listed.tools[0]
+                    self.assertTrue(tool.annotations.readOnlyHint)
+                    r=await session.call_tool("find_education_candidates",{"query":"课堂上听过应答器这个名称，我需要找它的学习资料。","rail_context":True})
+                    self.assertFalse(r.isError)
+                    data=r.structuredContent or json.loads(r.content[0].text)
+                    if "result" in data:data=data["result"]
+                    self.assertEqual(data["items"][0]["card_id"],BALISE)
+                    bad=await session.call_tool("find_education_candidates",{"query":"如何检修应答器？","rail_context":True})
+                    data=bad.structuredContent or json.loads(bad.content[0].text)
+                    if "result" in data:data=data["result"]
+                    self.assertEqual(data["items"],[])
+                    eu=await session.call_tool("find_education_candidates",{"query":"EU railway terminology: journey"})
+                    data=eu.structuredContent or json.loads(eu.content[0].text)
+                    if "result" in data:data=data["result"]
+                    self.assertEqual(data["items"][0]["card_id"],"EU-2021-782-3-11")
+                    noeu=await session.call_tool("find_education_candidates",{"query":"journey","rail_context":True})
+                    data=noeu.structuredContent or json.loads(noeu.content[0].text)
+                    if "result" in data:data=data["result"]
+                    self.assertEqual(data["items"],[])
+                    afc=await session.call_tool("find_education_candidates",{"query":"AFC","rail_context":True})
+                    data=afc.structuredContent or json.loads(afc.content[0].text)
+                    if "result" in data:data=data["result"]
+                    self.assertEqual(data["items"][0]["en_source_abbreviation"],"AFC")
+            original=StdioServerParameters(command=sys.executable,args=["-B",str(Path(__file__).with_name("card_demo.py")),"--stdio"])
+            async with stdio_client(original) as (rd,wr):
+                async with ClientSession(rd,wr) as session:
+                    await session.initialize()
+                    listed=await session.list_tools()
+                    self.assertEqual([t.name for t in listed.tools],["lookup_education_card"])
+                    r=await session.call_tool("lookup_education_card",{"query":"轨道电路"})
+                    self.assertFalse(r.isError)
+                    data=r.structuredContent or json.loads(r.content[0].text)
+                    if "result" in data:data=data["result"]
+                    self.assertEqual(data["status"],"EDUCATION_CARD")
+        asyncio.run(asyncio.wait_for(run(),timeout=120))
+if __name__=="__main__":unittest.main()

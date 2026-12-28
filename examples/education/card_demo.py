@@ -23,6 +23,8 @@ SEVENTH_FILENAME = "KNOWLEDGE-CARDS-7.md"
 SEVENTH_DIGEST = "b64075d78a1c2ac689ed3411ef24c228433b259dd994b1e765e343fc4c01e583"
 EIGHTH_FILENAME = "KNOWLEDGE-CARDS-8-EU.md"
 EIGHTH_DIGEST = "7dd6970068e1f6eec0f78469c3e9291a7462042b66acc2e660bfd86445069abb"
+NINTH_FILENAME = "KNOWLEDGE-CARDS-9-EU.md"
+NINTH_DIGEST = "fe86be17d651152d9355635a11032932867fb80ea28c9d082c5b3cc2c9bf4cb9"
 EU_REUSE_LABEL = "EUR-Lex legal-document reuse"
 EU_REUSE_URL = "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
 OGL_URL = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
@@ -347,6 +349,48 @@ def _eu_cards(document: str) -> list[dict[str, Any]]:
     return cards
 
 
+def _eu_governance_cards(document: str) -> list[dict[str, Any]]:
+    body, attribution = document.split("**原始来源与再利用说明：**", 1)
+    attribution = attribution.split("\n\n[教育示例]", 1)[0].strip()
+    source_lines = [line for line in attribution.splitlines() if line.startswith("- ")]
+    if len(source_lines) != 2:
+        raise ValueError("欧盟治理原始文书归属数量错误")
+    by_prefix = {}
+    for prefix, celex in (("EU-2012-34-3-", "32012L0034"),
+                          ("EU-2007-1370-2-", "32007R1370")):
+        matching = [line for line in source_lines if f"CELEX {celex}" in line]
+        if len(matching) != 1:
+            raise ValueError("欧盟治理原始文书归属冲突")
+        by_prefix[prefix] = matching[0]
+    common = "\n\n".join(part for part in attribution.split("\n\n") if not part.startswith("- "))
+    cards = []
+    for card_id, label, explanation, distinction, source in _rows(body, 20, 5):
+        zh, en = label.split(" · ", 1)
+        matching = [prefix for prefix in by_prefix if card_id.startswith(prefix)]
+        if len(matching) != 1 or not zh.endswith("（中文编辑拟称）"):
+            raise ValueError("欧盟治理卡编号或中文来源标记错误")
+        prefix = matching[0]
+        item = card_id.removeprefix(prefix)
+        market = prefix == "EU-2012-34-3-"
+        locator = f"Article {3 if market else 2}({item}),"
+        if (not (item.isdecimal() if market else re.fullmatch(r"[a-z]", item))
+                or not source.startswith("[" + locator)):
+            raise ValueError("欧盟治理卡原始条款定位错误")
+        context = ("原始2012年欧盟铁路市场法律文书" if market else
+                   "原始2007年欧盟公共客运治理法律文书；涉及铁路、其他轨道及道路公共客运，非铁路专属")
+        credit = by_prefix[prefix] + "\n\n" + common
+        card = _card(card_id, zh, en, explanation, distinction,
+                     context + "；仅一般教育识读，非中国审定术语、现行法律意见、权利或运行合规依据",
+                     "中文编辑拟称；非欧盟官方中译或中国审定术语",
+                     EU_REUSE_LABEL, credit, credit + "\n" + source)
+        card["source_region"] = "EU"
+        card["source_locator"] = source
+        cards.append(card)
+    if sum(c["card_id"].startswith("EU-2012-34-3-") for c in cards) != 10:
+        raise ValueError("欧盟治理文书卡数量错误")
+    return cards
+
+
 def load_cards() -> list[dict[str, Any]]:
     _, general, research, statistics = _read_fixed(FILENAME, DIGEST)
     _, travel, rail, second_research = _read_fixed(SECOND_FILENAME, SECOND_DIGEST)
@@ -393,7 +437,9 @@ def load_cards() -> list[dict[str, Any]]:
     cards += _seventh_research_cards(seventh)
     eu, = _read_fixed(EIGHTH_FILENAME, EIGHTH_DIGEST, sections=0)
     cards += _eu_cards(eu)
-    if len(cards) != 135 or len({c["card_id"] for c in cards}) != 135:
+    ninth, = _read_fixed(NINTH_FILENAME, NINTH_DIGEST, sections=0)
+    cards += _eu_governance_cards(ninth)
+    if len(cards) != 155 or len({c["card_id"] for c in cards}) != 155:
         raise ValueError("教育知识卡数量或编号错误")
     return cards
 
@@ -415,7 +461,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询135张铁路入门知识卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询155张铁路入门知识卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")

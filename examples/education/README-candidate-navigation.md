@@ -1,10 +1,10 @@
-# 可选铁路教育知识卡字面候选导航（200卡）
+# 可选铁路教育知识卡字面候选导航（214卡）
 
-本示例是独立的候选导航，不是生产 MCP 的默认工具，也不是原精确教育知识卡服务的替代品。固定十一份公开数据源 commit 4dabae0d8ff3641a2c50d8e18b9521ce3576f9c5；随本次原子更新的 `card_demo.py` 另有固定SHA256（候选启动时校验），加载时验证十一份源文件，要求200张唯一教育卡。data_commit表示固定源数据基线，不是新loader的提交。
+本示例是独立的候选导航，不是生产 MCP 的默认工具，也不是原精确教育知识卡服务的替代品。固定十二份公开数据源 commit 464a159034467da051ccf66e8d5ebbe299106e43；随本次原子更新的 `card_demo.py` 另有固定SHA256（候选启动时校验），加载时验证十二份源文件，要求214张唯一教育卡。data_commit表示固定源数据基线，不是新loader的提交。
 
 ## 使用
 
-与现有 card_demo.py 及十份知识卡文档同目录保存 candidate_navigation.py。CLI 无额外依赖，Python 3.10+；MCP 方式要求已有兼容 MCP SDK，开发验证使用 Python 3.12.16、MCP 1.29.0。不要据此改变生产安装包或默认五工具。
+与现有 card_demo.py 及十二份知识卡文档同目录保存 candidate_navigation.py。CLI 无额外依赖，Python 3.11+；MCP 方式要求已有兼容 MCP SDK，开发验证使用 Python 3.12.16、MCP 1.29.0。不要据此改变生产安装包或默认五工具。
 
 ```shell
 cd examples/education
@@ -14,7 +14,7 @@ python -B candidate_navigation.py --find "欧盟铁路术语：journey"
 python -B candidate_navigation.py --stdio
 ```
 
-可选独立 stdio 服务只注册 `find_education_candidates(query: str, rail_context: bool=False)`，只读。rail_context 仅当调用者真实了解用户的问题在铁路教育语境时设 true，不能因希望获得结果而强制设 true。普通原词查询仍走独立 `python card_demo.py --lookup QUERY` 或原 exact stdio `lookup_education_card`。通过词头或卡片ID直接使用 exact 可查询全部200卡，不改变其规则。
+可选独立 stdio 服务只注册 `find_education_candidates(query: str, rail_context: bool=False)`，只读。rail_context 仅当调用者真实了解用户的问题在铁路教育语境时设 true，不能因希望获得结果而强制设 true。普通原词查询仍走独立 `python card_demo.py --lookup QUERY` 或原 exact stdio `lookup_education_card`。通过词头或卡片ID直接使用 exact 可查询全部214卡，不改变其规则。
 
 ## 关联词形与范围
 
@@ -30,4 +30,6 @@ python -B candidate_navigation.py --stdio
 
 若源文件版本改变，按固定版本重新验证校验值及全部相关测试，不自动放宽固定数据边界。本文不涉及独立文本相关实验，不增加其功能。
 
-200卡版本新增28张中国正式文书中文卡的字面候选导航；仅在铁路教育语境下纳入一般中文词形，明确英国/EU语境与中国来源冲突时澄清。未核官方英文为空并返回状态，不被检索为词形，不推断翻译或当前权益。该版本为自造开发回归及真实SDK验证，不是新独立盲测。
+历史200卡版本新增28张中国正式文书中文卡的字面候选导航；仅在铁路教育语境下纳入一般中文词形，明确英国/EU语境与中国来源冲突时澄清。未核官方英文为空并返回状态，不被检索为词形，不推断翻译或当前权益。该版本为自造开发回归及真实SDK验证，不是新独立盲测。
+
+214卡扩展14个中国原刊研究词形；10个原刊英文可导航，4个英文未核仍空，不索引状态或来源 DOI，旧来源 DOI 查询保持不变。双块式无砟轨道在同一字面跨度不重复返回无砟轨道总类，分别出现则分别列候选。车轴/Axle原未收录，现在是已核原刊研究词形。实际为自造开发与真实SDK回归，未做该版本新独立盲测。

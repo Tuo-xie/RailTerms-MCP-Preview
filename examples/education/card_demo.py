@@ -29,6 +29,8 @@ TENTH_FILENAME = "KNOWLEDGE-CARDS-10.md"
 TENTH_DIGEST = "35f6ac90fd08460c4b8463a468eddd98ea36e7aa7044f5c3ae1bf40cfe6f9d81"
 ELEVENTH_FILENAME = "KNOWLEDGE-CARDS-11-CN.md"
 ELEVENTH_DIGEST = "7316db3c533c852cd855d99283b11846dd108d7acf9c20209b26784603d3b02f"
+TWELFTH_FILENAME = "KNOWLEDGE-CARDS-12-CN-CORE.md"
+TWELFTH_DIGEST = "2363706d11c2180964caa3fe8cc4c8a5142375b1278ab7360b3e5556e9272d9e"
 CN_LEGAL_LABEL = "PRC Copyright Law Article 5(1) official legal-document exclusion"
 CN_LEGAL_URL = "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
 EU_REUSE_LABEL = "EUR-Lex legal-document reuse"
@@ -488,6 +490,43 @@ def _cn_legal_cards(section: str) -> list[dict[str, Any]]:
     return cards
 
 
+def _cn_core_cards(section: str) -> list[dict[str, Any]]:
+    table, attribution = section.split("## 原刊、署名与许可", 1)
+    attributed, _scope_note = attribution.split("## 识读范围", 1)
+    source_lines = [line for line in attributed.splitlines() if line.startswith("- ")]
+    by_doi = {re.search(r"https://doi.org/([^\s)]+)", line).group(1): line
+              for line in source_lines}
+    if len(source_lines) != 7 or len(by_doi) != 7:
+        raise ValueError("第十二组原刊归属缺失或冲突")
+    common = "\n\n".join(part.strip() for part in attributed.split("\n\n")
+                           if part.strip() and not part.strip().startswith("- "))
+    expected = {f"CN-CORE-{i:02}" for i in range(1, 15)}
+    missing = {"CN-CORE-04", "CN-CORE-05", "CN-CORE-06", "CN-CORE-14"}
+    cards = []
+    for cid, zh, en, explanation, distinction, source in _rows(table, 14, 6):
+        doi = re.search(r"https://doi.org/([^\s)]+)", source).group(1)
+        if cid not in expected or doi not in by_doi or (en == "—") != (cid in missing):
+            raise ValueError("第十二组编号、英文核验状态或原刊定位异常")
+        expected.remove(cid)
+        credit = by_doi[doi] + "\n\n" + common
+        verified = en != "—"
+        basis = ("原刊实际中文词形；同源原刊研究英文词形，非官方译名" if verified
+                 else "原刊实际中文词形；未核独立同源英文，不推断译名")
+        scope = ("中国原刊铁路、城市轨道交通及交通统计研究语境；仅一般教育，非审定术语、官方译名、运行安全、工程施工、维修或统计合规依据")
+        card = _card(cid, zh, en if verified else "", explanation, distinction, scope, basis,
+                     "CC-BY-4.0", credit, source + "\n" + credit)
+        card["source_region"] = "CN"
+        card["source_locator"] = source
+        # Source provenance only; do not broaden the older DOI index.
+        card["source_publication_doi"] = doi
+        card["en_verification_status"] = ("SOURCE_RESEARCH_WORD_FORM" if verified
+                                         else "UNVERIFIED_RESEARCH_ENGLISH")
+        cards.append(card)
+    if expected:
+        raise ValueError("第十二组卡编号缺失")
+    return cards
+
+
 def load_cards() -> list[dict[str, Any]]:
     _, general, research, statistics = _read_fixed(FILENAME, DIGEST)
     _, travel, rail, second_research = _read_fixed(SECOND_FILENAME, SECOND_DIGEST)
@@ -540,7 +579,9 @@ def load_cards() -> list[dict[str, Any]]:
     cards += _tenth_research_cards(tenth)
     eleventh, = _read_fixed(ELEVENTH_FILENAME, ELEVENTH_DIGEST, sections=0)
     cards += _cn_legal_cards(eleventh)
-    if len(cards) != 200 or len({c["card_id"] for c in cards}) != 200:
+    twelfth, = _read_fixed(TWELFTH_FILENAME, TWELFTH_DIGEST, sections=0)
+    cards += _cn_core_cards(twelfth)
+    if len(cards) != 214 or len({c["card_id"] for c in cards}) != 214:
         raise ValueError("教育知识卡数量或编号错误")
     return cards
 
@@ -562,7 +603,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询200张铁路入门知识卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询214张铁路入门知识卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")

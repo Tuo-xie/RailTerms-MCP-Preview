@@ -18,9 +18,9 @@ SCRIPT = Path(__file__).resolve().with_name("card_demo.py")
 
 async def check():
     cards = load_cards()
-    assert len(cards) == len({c["card_id"] for c in cards}) == 107
+    assert len(cards) == len({c["card_id"] for c in cards}) == 121
     assert Counter(c["source_license"] for c in cards) == {
-        "CC0-1.0": 46, "CC-BY-4.0": 43, "CC-BY-3.0-IGO": 2, "OGL-UK-3.0": 16}
+        "CC0-1.0": 46, "CC-BY-4.0": 57, "CC-BY-3.0-IGO": 2, "OGL-UK-3.0": 16}
     assert all(c["explanation"] and c["distinction"] and c["source_links"]
                and c["scope"] and c["zh_name_basis"] and c["attribution_and_changes"] for c in cards)
     assert all("非" in c["scope"] or "不表示" in c["scope"] for c in cards)
@@ -143,7 +143,7 @@ async def check():
         "10.12677/ass.2024.134317": (["railway-red-story"], "王雨"),
         "10.12677/sd.2026.164128": (["silver-tourism-train-policy"], "肖瑜溪"),
     }
-    sixth = cards[97:]
+    sixth = cards[97:107]
     assert len(sixth) == 10
     for doi, (slugs, author) in sixth_sources.items():
         for slug in slugs:
@@ -170,6 +170,62 @@ async def check():
     assert "非国铁客运规范" in by_id["10.12677/ar.2026.135295#term-age-friendly-services"]["distinction"]
     assert "不说明实时政策" in by_id["10.12677/sd.2026.164128#term-silver-tourism-train-policy"]["distinction"]
     assert "文化教育术语" in by_id["10.12677/ass.2024.134317#term-railway-red-story"]["distinction"]
+    seventh_sources = {
+        "10.12677/ojtt.2021.105041": (["track-circuit"], "骆晖"),
+        "10.12677/csa.2020.1010191": (["interlocking-table"], "方尉宇"),
+        "10.12677/ojtt.2021.103021": (["train-control-systems", "balise", "automatic-train-supervision-ats"], "林颖"),
+        "10.12677/hjwc.2020.105006": (["wireless-communication-system"], "杨波"),
+        "10.12677/aepe.2014.22004": (["traction-power-supply"], "付永鹏"),
+        "10.12677/aepe.2016.41001": (["electrified-railway", "power-quality"], "王金浩"),
+        "10.12677/dsc.2025.143025": (["pantograph"], "王雨"),
+        "10.12677/sea.2025.145095": (["overhead-contact-system-insulator"], "王雷"),
+        "10.12677/csa.2021.114094": (["automatic-fare-collection-afc"], "吴华"),
+        "10.12677/ojav.2022.102004": (["interior-noise"], "宋雷鸣"),
+        "10.12677/ojav.2023.114011": (["aerodynamic-noise"], "辛承华"),
+    }
+    seventh = cards[107:]
+    assert len(seventh) == 14
+    for doi, (slugs, author) in seventh_sources.items():
+        for slug in slugs:
+            card = by_id[f"{doi}#term-{slug}"]
+            assert card["source_doi"] == doi and doi in card["source_locator"]
+            assert author in card["attribution_and_changes"]
+            assert all(other == doi or other not in card["attribution_and_changes"]
+                       for other in all_dois + list(sixth_sources) + list(seventh_sources))
+            assert card["source_license"] == "CC-BY-4.0"
+            assert card["license_url"] == "https://creativecommons.org/licenses/by/4.0/"
+            assert "Hans Publishers Inc." in card["attribution_and_changes"]
+            assert "不能推及其他权利人内容" in card["attribution_and_changes"]
+            assert "现场安全依据" in card["scope"]
+            assert "印刷页" in card["source_locator"]
+            assert any(link["url"] == f"https://doi.org/{doi}" for link in card["source_links"])
+            assert card["zh_source_original"]
+    seventh_limited = {
+        "10.12677/hjwc.2020.105006#term-wireless-communication-system": "无线通信系统",
+        "10.12677/ojav.2022.102004#term-interior-noise": "车内噪声",
+        "10.12677/ojav.2023.114011#term-aerodynamic-noise": "气动噪声",
+        "10.12677/aepe.2016.41001#term-power-quality": "电能质量",
+    }
+    assert {c["card_id"]: c["zh_source_original"] for c in seventh
+            if "中文教学限定" in c["zh_display"]} == seventh_limited
+    for cid, original in seventh_limited.items():
+        assert original in by_id[cid]["distinction"] and "非原刊独立词头" in by_id[cid]["zh_name_basis"]
+    acronyms = {
+        "ATS": ("Automatic Train Supervision", "10.12677/ojtt.2021.103021#term-automatic-train-supervision-ats"),
+        "AFC": ("Automatic Fare Collection", "10.12677/csa.2021.114094#term-automatic-fare-collection-afc"),
+    }
+    assert {c["en_source_abbreviation"]: (c["en_source_expansion"], c["card_id"])
+            for c in seventh if "en_source_abbreviation" in c} == acronyms
+    for abbr, (full, cid) in acronyms.items():
+        assert by_id[cid]["en_original"] == f"{full} ({abbr})"
+        assert "城轨研究语境" in by_id[cid]["scope"]
+        assert "非国铁规范" in by_id[cid]["scope"]
+    assert "CTC" in by_id[acronyms["ATS"][1]]["distinction"]
+    assert "非国铁客运信息系统" in by_id[acronyms["AFC"][1]]["distinction"]
+    assert "正文明确双语" in by_id["10.12677/ojtt.2021.103021#term-balise"]["zh_name_basis"]
+    assert "城轨研究语境" in by_id["10.12677/ojtt.2021.103021#term-train-control-systems"]["scope"]
+    assert "非‘铁路专用通信’英译" in by_id["10.12677/hjwc.2020.105006#term-wireless-communication-system"]["distinction"]
+    assert "不是铁路专属物理概念" in by_id["10.12677/aepe.2016.41001#term-power-quality"]["distinction"]
     count = 0
     params = StdioServerParameters(command=sys.executable, args=["-B", str(SCRIPT), "--stdio"])
     async with stdio_client(params) as streams, ClientSession(*streams) as client:
@@ -193,7 +249,7 @@ async def check():
                 count += 1
         marked = [c for c in cards if c["zh_display"].endswith(
             ("（中文编辑拟称）", "（跨来源中文教学名）", "（中文教学限定）"))]
-        assert len(marked) == 42
+        assert len(marked) == 46
         for card in marked:
             bare = card["zh_display"].rsplit("（", 1)[0]
             r = await client.call_tool("lookup_education_card", {"query": bare})
@@ -227,12 +283,24 @@ async def check():
         for cid, original in limited.items():
             r = await client.call_tool("lookup_education_card", {"query": original})
             assert r.structuredContent["status"] == "EDUCATION_CARD" and r.structuredContent["items"] == [by_id[cid]]
-        for query in ("", "   ", "train", "pkm", "请介绍旅客列车", "../KNOWLEDGE-CARDS.md", "Q0", "https://example.org", "Q11837086", "candidate_id", "10.12677/sd.2020.101002#keyword-9", "Q10697785", "Q114646783", "Q7284235", "10.3390/math12243947#keyword-1", "ticket hall", "Q5695945", "axle", "Satisfaction", "Promoting Railway Instead of Road Transport", "10.12677/ojtt.2021.105035#term-promoting-railway-instead-of-road-transport", "Failed to call", "Operating expenditure", "Capital", "ORR", "GB-ORR-unknown", "https://www.orr.gov.uk/glossary", "英国铁路资本性支出", "请解释 CAPEX", "Passenger Flow Lines", "公交化", "Railway Heritage", "银发旅游列车购票资格", "Guidance", "Travel Service", "10.12677/ojtt.2024.131004#keyword-2", "适老化"):
+        for doi, (slugs, _) in seventh_sources.items():
+            r = await client.call_tool("lookup_education_card", {"query": doi})
+            assert r.structuredContent["status"] == ("AMBIGUOUS" if len(slugs)>1 else "EDUCATION_CARD")
+            assert [item["card_id"] for item in r.structuredContent["items"]] == [
+                f"{doi}#term-{slug}" for slug in slugs]
+        for cid, original in seventh_limited.items():
+            r = await client.call_tool("lookup_education_card", {"query": original})
+            assert r.structuredContent["status"] == "EDUCATION_CARD" and r.structuredContent["items"] == [by_id[cid]]
+        for abbr, (full, cid) in acronyms.items():
+            for query in (abbr, full):
+                r = await client.call_tool("lookup_education_card", {"query": " " + query.lower() + " "})
+                assert r.structuredContent["status"] == "EDUCATION_CARD" and r.structuredContent["items"] == [by_id[cid]]
+        for query in ("", "   ", "train", "pkm", "请介绍旅客列车", "../KNOWLEDGE-CARDS.md", "Q0", "https://example.org", "Q11837086", "candidate_id", "10.12677/sd.2020.101002#keyword-9", "Q10697785", "Q114646783", "Q7284235", "10.3390/math12243947#keyword-1", "ticket hall", "Q5695945", "axle", "Satisfaction", "Promoting Railway Instead of Road Transport", "10.12677/ojtt.2021.105035#term-promoting-railway-instead-of-road-transport", "Failed to call", "Operating expenditure", "Capital", "ORR", "GB-ORR-unknown", "https://www.orr.gov.uk/glossary", "英国铁路资本性支出", "请解释 CAPEX", "Passenger Flow Lines", "公交化", "Railway Heritage", "银发旅游列车购票资格", "Guidance", "Travel Service", "10.12677/ojtt.2024.131004#keyword-2", "适老化", "CTC", "AT", "AFC system", "Train Control", "铁路专用通信", "无线通信", "Interlocking Tables", "请解释轨道电路"):
             r = await client.call_tool("lookup_education_card", {"query": query})
             assert r.structuredContent == {"status": "NOT_FOUND", "notice": NOTICE, "items": []}
         r = await client.call_tool("write_file", {"path": "some.txt"})
         assert r.isError
-    print(f"Real SDK {init.protocolVersion}: 107 cards, {count} exact calls, 42 marked bare names, 4 expansions, 2 original Chinese forms, 26 DOI calls (12 conflicts), 37 misses")
+    print(f"Real SDK {init.protocolVersion}: 121 cards, {count} exact calls, 46 marked bare names, 4 old expansions, 4 explicit acronym/full forms, 6 original Chinese forms, 37 DOI calls (14 conflicts), 45 misses")
     # Independent same-label fixture tests conflict behavior, not the shipped card table.
     fixture = copy.deepcopy(cards[:2])
     fixture[1]["zh_display"] = fixture[0]["zh_display"]
@@ -254,7 +322,7 @@ async def check():
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name)],
                              capture_output=True, text=True, timeout=10)
         assert run.returncode == 2 and "FileNotFoundError" not in run.stderr
-        filenames = ("KNOWLEDGE-CARDS.md", "KNOWLEDGE-CARDS-2.md", "KNOWLEDGE-CARDS-3.md", "KNOWLEDGE-CARDS-4.md", "KNOWLEDGE-CARDS-5-GB.md", "KNOWLEDGE-CARDS-6.md")
+        filenames = ("KNOWLEDGE-CARDS.md", "KNOWLEDGE-CARDS-2.md", "KNOWLEDGE-CARDS-3.md", "KNOWLEDGE-CARDS-4.md", "KNOWLEDGE-CARDS-5-GB.md", "KNOWLEDGE-CARDS-6.md", "KNOWLEDGE-CARDS-7.md")
         shutil.copyfile(SCRIPT.with_name(filenames[0]), p / filenames[0])
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],
                              capture_output=True, text=True, timeout=20)
@@ -277,6 +345,10 @@ async def check():
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],
                              capture_output=True, text=True, timeout=20)
         assert run.returncode != 0 and filenames[5] in run.stderr and not run.stdout
+        shutil.copyfile(SCRIPT.with_name(filenames[5]), p / filenames[5])
+        run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],
+                             capture_output=True, text=True, timeout=20)
+        assert run.returncode != 0 and filenames[6] in run.stderr and not run.stdout
         # Also test absence of the very first pinned source.
         (p / filenames[0]).unlink()
         run = subprocess.run([sys.executable, "-B", str(p / SCRIPT.name), "--lookup", "人公里"],

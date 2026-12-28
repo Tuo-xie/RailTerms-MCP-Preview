@@ -19,6 +19,8 @@ FIFTH_FILENAME = "KNOWLEDGE-CARDS-5-GB.md"
 FIFTH_DIGEST = "ec9f9161db71286a476b7ebc58b4b99bfce917a6d564640114181789ae6c84d6"
 SIXTH_FILENAME = "KNOWLEDGE-CARDS-6.md"
 SIXTH_DIGEST = "786cca3d9b2d4450692446bd513436f7f071590f252bacc43235dd88abbfcb58"
+SEVENTH_FILENAME = "KNOWLEDGE-CARDS-7.md"
+SEVENTH_DIGEST = "b64075d78a1c2ac689ed3411ef24c228433b259dd994b1e765e343fc4c01e583"
 OGL_URL = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
 
 
@@ -245,6 +247,59 @@ def _sixth_research_cards(section: str) -> list[dict[str, Any]]:
     return cards
 
 
+def _seventh_research_cards(section: str) -> list[dict[str, Any]]:
+    body, attribution = section.split("**来源、署名与改动（CC BY 4.0）：**", 1)
+    attribution = attribution.split("\n\n[教育示例]", 1)[0].strip()
+    source_lines = [line for line in attribution.splitlines() if line.startswith("- ")]
+    by_doi = {re.search(r"https://doi.org/([^\s)]+)", line).group(1): line
+              for line in source_lines}
+    if len(source_lines) != 11 or len(by_doi) != 11:
+        raise ValueError("第七组研究卡归属冲突")
+    common = "\n\n".join(part for part in attribution.split("\n\n") if not part.startswith("- "))
+    cards = []
+    for label, explanation, distinction, source in _rows(body, 14, 4):
+        zh, en = label.split(" · ", 1)
+        doi = re.search(r"https://doi.org/([^\s)]+)", source).group(1)
+        slug = re.sub(r"[^a-z0-9]+", "-", en.casefold()).strip("-")
+        if not slug or doi not in by_doi:
+            raise ValueError("第七组研究卡词形或论文来源未定位")
+        original = re.search(r"原刊中文词形：([^。]+)。", distinction)
+        limited = zh.endswith("（中文教学限定）")
+        if limited and not original:
+            raise ValueError("第七组教学限定原词形缺失")
+        if limited:
+            basis = "中文教学限定；保留原刊中文词形，非原刊独立词头或审定译名"
+        elif "正文括号明确双语" in source:
+            basis = "原刊正文明确双语；仅研究语境，非审定译名"
+        elif "题名" in source:
+            basis = "原刊同源中英文题名或关键词；仅研究语境，非审定译名"
+        elif "关键词" in source:
+            basis = "原刊同源中英文关键词；仅研究语境，非审定译名"
+        else:
+            raise ValueError("第七组研究卡中文词形依据缺失")
+        scope = "中国原刊铁路或城市轨道交通研究；限各卡实际语境，非国铁规范、设计、运行或现场安全依据"
+        if "城轨研究语境" in distinction or "城轨" in distinction or "城市轨道交通" in zh or "城轨" in explanation:
+            scope += "；城轨研究语境"
+        credit = by_doi[doi] + "\n\n" + common
+        card = _card(f"{doi}#term-{slug}", zh, en, explanation, distinction, scope,
+                     basis, "CC-BY-4.0", credit, credit)
+        card["source_doi"] = doi
+        card["source_locator"] = source
+        card["zh_source_original"] = original.group(1) if original else zh
+        # Only explicitly parenthesized original acronym and full form are
+        # additional exact lookups, not inferred abbreviations or synonyms.
+        abbreviation = re.fullmatch(r"(.+) \(([A-Z]+)\)", en)
+        if abbreviation:
+            card["en_source_expansion"] = abbreviation.group(1)
+            card["en_source_abbreviation"] = abbreviation.group(2)
+        cards.append(card)
+    if len({c["source_doi"] for c in cards}) != 11:
+        raise ValueError("第七组研究卡论文数量错误")
+    if {c["en_source_abbreviation"] for c in cards if "en_source_abbreviation" in c} != {"ATS", "AFC"}:
+        raise ValueError("第七组原刊明确缩写错误")
+    return cards
+
+
 def load_cards() -> list[dict[str, Any]]:
     _, general, research, statistics = _read_fixed(FILENAME, DIGEST)
     _, travel, rail, second_research = _read_fixed(SECOND_FILENAME, SECOND_DIGEST)
@@ -287,7 +342,9 @@ def load_cards() -> list[dict[str, Any]]:
     cards += _gb_cards(gb)
     _, sixth = _read_fixed(SIXTH_FILENAME, SIXTH_DIGEST, sections=1)
     cards += _sixth_research_cards(sixth)
-    if len(cards) != 107 or len({c["card_id"] for c in cards}) != 107:
+    _, seventh = _read_fixed(SEVENTH_FILENAME, SEVENTH_DIGEST, sections=1)
+    cards += _seventh_research_cards(seventh)
+    if len(cards) != 121 or len({c["card_id"] for c in cards}) != 121:
         raise ValueError("教育知识卡数量或编号错误")
     return cards
 
@@ -300,7 +357,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
         fields = (card["card_id"], card["zh_display"], card["en_original"],
                   card["zh_display"].removesuffix("（中文编辑拟称）").removesuffix("（跨来源中文教学名）").removesuffix("（中文教学限定）"),
                   card.get("source_doi", ""), card.get("en_source_expansion", ""),
-                  card.get("zh_source_original", ""))
+                  card.get("zh_source_original", ""), card.get("en_source_abbreviation", ""))
         if key and any(key == value.casefold() for value in fields):
             hits.append(card)
     return {"status": ("AMBIGUOUS" if len(hits) > 1 else "EDUCATION_CARD" if hits else "NOT_FOUND"),
@@ -309,7 +366,7 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询107张铁路入门知识卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询121张铁路入门知识卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")
@@ -317,7 +374,7 @@ def main():
     cards = load_cards()
 
     def lookup_education_card(query: str) -> dict[str, Any]:
-        """按完整卡片ID、论文DOI、中文教学显示名、明确原刊中文或英文原词形或明确原刊展开词形查教育卡；不生成解释或推断同义。"""
+        """按完整卡片ID、论文DOI、中文教学显示名、明确原刊中文或英文原词形或明确原刊展开词形/缩写查教育卡；不生成解释或推断同义。"""
         return lookup_cards(cards, query)
 
     if args.lookup is not None:

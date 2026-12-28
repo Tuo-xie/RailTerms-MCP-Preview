@@ -12,6 +12,8 @@ UPSTREAM = {
     "NOTICE": "f90e6c94cb0f503c0b81e0a7d6b14bfec926f27b71dab35ed21e376f4c468b8a",
 }
 
+ATTRIBUTION_SHA256 = "febdc6b35e116bf5917ed840f9d4064e7f9242b6abe5d0d3ac90e587b903c6c6"
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
@@ -27,6 +29,9 @@ def main():
     for name,digest in UPSTREAM.items():
         if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Upstream licensing file changed: {name}")
+    attribution = source / "research" / "ATTRIBUTION.md"
+    if hashlib.sha256(attribution.read_bytes()).hexdigest() != ATTRIBUTION_SHA256:
+        raise ValueError("Upstream attribution file changed")
     out.mkdir(parents=True)
     pkg = out / "railterms_education"
     payload = pkg / "payload"
@@ -39,6 +44,7 @@ def main():
         shutil.copyfile(HERE / name, out / name)
     shutil.copyfile(ROOT / "LICENSE", out / "LICENSE")
     shutil.copyfile(ROOT / "NOTICE", out / "NOTICE.upstream")
+    shutil.copyfile(attribution, out / "ATTRIBUTION.md")
     verify(payload)
     print(f"Pinned education build staged at {out}")
 if __name__ == "__main__":

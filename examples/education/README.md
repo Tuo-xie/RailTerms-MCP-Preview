@@ -106,3 +106,5 @@ python examples/education/research/check.py
 
 - facts.tsv 来自 Wikidata contributors。各行 permalink 指向该项目的固定修订。直接选录项目编号、英文主标签和中文站点标题，保留修订号，生成链接并标注来源许可。依据 [Wikidata 许可政策](https://www.wikidata.org/wiki/Wikidata:Licensing)，上述结构化数据适用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)，可复制、修改、再分发，建议保留溯源信息。未包含维基百科正文、媒体、描述或外部页面。CC0 不保证准确性或第三方权利，不构成官方背书。
 - 本目录的 Python 示例、测试和本文按仓库 [Apache-2.0](../../LICENSE) 提供，保留 [NOTICE](../../NOTICE)。此软件许可不改变上游数据的权利状态。
+
+独立非官方术语参考工具的下载安装说明见 [packaging/education-companion](../../packaging/education-companion/README.md)，旧固定214条配方历史链接保持不变。

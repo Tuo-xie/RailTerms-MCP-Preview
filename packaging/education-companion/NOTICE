@@ -1,7 +1,8 @@
-RailTerms MCP Education companion — public-source technical-preview build recipe
+RailTerms MCP — independent non-official railway terminology reference tool
 Software: Apache License 2.0, derived from Tuo-xie/RailTerms-MCP-Preview.
+Project-authored independent explanatory wording and distinctions: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), copyright RailTerms-MCP contributors (Tuo-xie/RailTerms-MCP-Preview), for project-authored independent explanatory wording and distinctions only. Upstream research attribution is reproduced unchanged in ATTRIBUTION.md.
 Underlying content: see each included KNOWLEDGE-CARDS*.md for the complete original attribution, edits, scope, license URL, copyright and rights notes.
 Different data portions use CC0 1.0, CC BY 4.0, CC BY 3.0 IGO, OGL UK 3.0, EUR-Lex legal-document reuse, and PRC Copyright Law Article 5(1) official legal-document exclusion; Apache-2.0 is not a blanket license for this data.
 Original LICENSE and original upstream data-free NOTICE accompany this separate locally built education companion; that original NOTICE describes the base distribution only.
-Original scripts and public education card documents are copied without byte changes from the fixed educational preview revision a438e6e60a21a195f31bc6e312cee0ae2cc84632. Packaged entry points only invoke them with fixed resource integrity checks.
-Only for general education; no railway operational, engineering, legal, compliance or safety decision use. No private draft or standard data included. No formal distribution of installation archives or professional terminology approval is implied by this source build recipe. Source-specific rights and attribution remain applicable.
+Original scripts and public education card documents are copied without byte changes from the fixed educational preview revision e1e127b0a8549b590b36089750bc981b97a74090. Packaged entry points only invoke them with fixed resource integrity checks.
+For general terminology reference and learning; not official or professionally certified, and not for operational, engineering, legal, compliance or safety decisions. This use warning is not an additional restriction on otherwise permitted reuse. No private draft or standard data included. Distribution does not imply professional terminology approval. Source-specific rights and attribution remain applicable.

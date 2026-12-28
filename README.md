@@ -1,5 +1,8 @@
 # RailTerms-MCP（技术预览 `v0.1.0-preview.1`）
 
+> **RailTerms MCP 非官方铁路专业术语参考工具 0.1.0 已提供安装归档：** [下载 wheel / sdist 与校验文件](releases/0.1.0/) · [安装、查询与 MCP 接入](packaging/education-companion/README.md)。独立参考包 `railterms-mcp-reference` 内置 224 条来源可追溯的术语资料，可查中文、已核英文原词形、解释与出处；不是官方审定词典，不用于现场操作或安全决策。下方保留历史技术预览说明：原 `railterms-mcp` 默认五工具仍无术语库，与新参考包独立。
+
+
 [English](README.en.md)
 
 **RailTerms-MCP** 是一个本地离线运行的标准目录与生命周期查询 MCP（Model Context Protocol）服务端框架。

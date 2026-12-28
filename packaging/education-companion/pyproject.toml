@@ -3,14 +3,14 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "railterms-mcp-education"
-version = "0.1.0a2"
-description = "Optional offline railway education companion; fixed 214-card preview candidate"
+name = "railterms-mcp-reference"
+version = "0.1.0"
+description = "Independent railway terminology reference tool; 224 source-traceable terms"
 requires-python = ">=3.11"
 readme = "README.md"
 # The archive mixes software licenses, source-specific data licenses, and
 # official-document exclusions/reuse conditions. No unreviewed SPDX expression.
-license-files = ["LICENSE", "NOTICE", "NOTICE.upstream", "RIGHTS.md"]
+license-files = ["LICENSE", "NOTICE", "NOTICE.upstream", "RIGHTS.md", "ATTRIBUTION.md"]
 dependencies = ["mcp>=1.12,<2"]
 
 [project.scripts]
@@ -34,5 +34,6 @@ include-package-data = false
   "KNOWLEDGE-CARDS-9-EU.md",
   "KNOWLEDGE-CARDS-10.md",
   "KNOWLEDGE-CARDS-11-CN.md",
-  "KNOWLEDGE-CARDS-12-CN-CORE.md"
+  "KNOWLEDGE-CARDS-12-CN-CORE.md",
+  "KNOWLEDGE-CARDS-13-CN-INFO.md"
 ]

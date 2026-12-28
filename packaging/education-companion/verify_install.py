@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Public fixture installation acceptance for fixed 214-card companion; not a model benchmark."""
+"""Public fixture installation acceptance for fixed 224-card companion; not a model benchmark."""
 import argparse
 import asyncio
 import datetime
@@ -35,6 +35,9 @@ EXPECTED = [
  ("轨道车辆", "Rail Vehicle"), ("车轴", "Axle"), ("内燃机车", "Diesel Locomotive"),
  ("铁路客运量", "")
 ]
+INFO = [
+ ("城市轨道交通通信系统", "Communication System"), ("城市轨道交通传输系统（中文教学限定）", "Transmission System"), ("乘客信息系统", ""), ("铁路车站广播系统（中文教学限定）", "Broadcast System"), ("站厅", ""), ("城市轨道交通线网示意图", ""), ("无障碍通道", ""), ("助残设备", ""), ("服务备品", ""), ("运营服务质量承诺", "")
+]
 COMMON = ("card_id","zh_display","en_original","en_verification_status","source_links",
           "source_locator","source_license","license_url","scope","zh_name_basis",
           "attribution_and_changes","source_region","source_publication_doi")
@@ -50,13 +53,18 @@ def decode(res):
     return data
 
 def verify_new(item,cid,zh,en):
-    status="SOURCE_RESEARCH_WORD_FORM" if en else "UNVERIFIED_RESEARCH_ENGLISH"
+    official=cid.startswith("CN-INFO-") and int(cid[-2:])>=5
+    status="UNVERIFIED_OFFICIAL_ENGLISH" if official else ("SOURCE_RESEARCH_WORD_FORM" if en else "UNVERIFIED_RESEARCH_ENGLISH")
     assert item["card_id"]==cid and item["zh_display"]==zh and item["en_original"]==en
     assert item["en_verification_status"]==status and item["source_region"]=="CN"
-    assert item["source_license"]=="CC-BY-4.0"
+    if official:
+        assert "Article 5(1)" in item["source_license"], item["source_license"]
+    else:
+        assert item["source_license"]=="CC-BY-4.0"
     assert all(item[k] for k in ("source_links","source_locator","license_url",
-                                "attribution_and_changes","scope","zh_name_basis",
-                                "source_publication_doi"))
+                                "attribution_and_changes","scope","zh_name_basis"))
+    if not official:
+        assert item["source_publication_doi"]
 def same_fields(a,b):
     fields=set(a)&set(b)
     assert all(a[k]==b[k] for k in fields), sorted(k for k in fields if a[k]!=b[k])
@@ -85,8 +93,8 @@ async def execute(work,venv,pkg):
     assert set(n)=={"search_terms","get_term","compare_terms","get_source","check_standard"}
     assert [x["status"] for x in d]==["NOT_FOUND","NO_CATALOG"]
     queries_c=[]; queries_e=[]; casekeys=[]
-    for i,(zh,en) in enumerate(EXPECTED,1):
-        cid=f"CN-CORE-{i:02d}";casekeys.append((cid,zh,en,"zh"))
+    for cid,zh,en in [(f"CN-CORE-{i:02d}",z,e) for i,(z,e) in enumerate(EXPECTED,1)]+[(f"CN-INFO-{i:02d}",z,e) for i,(z,e) in enumerate(INFO,1)]:
+        casekeys.append((cid,zh,en,"zh"))
         queries_c.append((tool_c,{"query":"铁路术语："+zh,"rail_context":True}))
         queries_e.append((tool_e,{"query":zh}))
         if en:
@@ -113,7 +121,10 @@ async def execute(work,venv,pkg):
         a,b=cs[0],es[0]
         verify_new(a,cid,zh,en);verify_new(b,cid,zh,en)
         assert b["explanation"] and b["distinction"]
-        assert all(a[k]==b[k] for k in COMMON)
+        assert all(a.get(k)==b.get(k) for k in COMMON)
+        if cid.startswith("CN-INFO-"):
+            assert a.get("source_context_links")==b.get("source_context_links")
+            assert bool(a.get("source_context_links")) == (cid in {"CN-INFO-03","CN-INFO-04","CN-INFO-05","CN-INFO-06","CN-INFO-10"})
         same_fields(a,b)
         shared.append(len(COMMON))
     for i,cid in enumerate(("CN-F-03","EU-2021-782-3-5")):
@@ -127,8 +138,8 @@ async def execute(work,venv,pkg):
     assert not c[-1]["items"] and c[-1]["status"] in {"NOT_FOUND","CLARIFY"}
     assert all(r["status"]=="NOT_FOUND" and not r["items"] for r in x[-2:])
     meta={"source_commit":SOURCE_COMMIT,"data_commit":DATA_COMMIT,"default":base_meta,"candidate":cmeta,
-          "exact":xmeta,"total_sdk_calls":len(d)+len(c)+len(x),"new_CN_names_each_service":14,
-          "new_EN_forms_each_service":10,"new_blank_en_cards_each_service":4,
+          "exact":xmeta,"total_sdk_calls":len(d)+len(c)+len(x),"new_CN_names_each_service":10,"old_core_names_each_service":14,
+          "new_EN_forms_each_service":3,"old_core_EN_forms_each_service":10,"new_blank_en_cards_each_service":7,"old_core_blank_en_cards_each_service":4,
           "common_fields_each_core_case":min(shared),"old_CN_EU_match_both":2,
           "old_Wikidata_exact_match":1,"empty_or_placeholder_rejected":3,"tamper_rejections":[]}
     return meta
@@ -146,16 +157,16 @@ def main():
         parser.error("workdir must not exist")
     work.mkdir(parents=True)
     assert not (work/"pyproject.toml").exists() and not (work/".git").exists()
-    assert len(FILES)==14
+    assert len(FILES)==15
     verify(pkg/"payload")
     loader=runpy.run_path(str(pkg/"payload"/"card_demo.py"))
     allcards=loader["load_cards"]()
-    assert len(allcards)==214 and len({c["card_id"] for c in allcards})==214
+    assert len(allcards)==224 and len({c["card_id"] for c in allcards})==224
     results=asyncio.run(execute(work,venv,pkg))
     for resource,func,arg,delete in [
-      ("KNOWLEDGE-CARDS-12-CN-CORE.md","cards","--lookup",False),
+      ("KNOWLEDGE-CARDS-13-CN-INFO.md","cards","--lookup",False),
       ("candidate_navigation.py","candidates","--find",False),
-      ("KNOWLEDGE-CARDS-12-CN-CORE.md","candidates","--find",True),
+      ("KNOWLEDGE-CARDS-13-CN-INFO.md","candidates","--find",True),
       ("card_demo.py","cards","--lookup",True)]:
         with tempfile.TemporaryDirectory(prefix="tamper-",dir=work) as td:
             td=Path(td);copied=td/pkg.name;shutil.copytree(pkg,copied)
@@ -170,7 +181,7 @@ def main():
             results["tamper_rejections"].append(("missing:" if delete else "tamper:")+resource)
     verify(pkg/"payload")
     results.update({"SDK":md.version("mcp"),"python":sys.version.split()[0],"base_version":md.version("railterms-mcp"),
-                    "companion_version":md.version("railterms-mcp-education"),"fixed_resources":len(FILES),"unique_cards":len(allcards)})
+                    "companion_version":md.version("railterms-mcp-reference"),"fixed_resources":len(FILES),"unique_cards":len(allcards)})
     (work/"aggregate.json").write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(results,ensure_ascii=False))
 if __name__=="__main__":

@@ -20,10 +20,10 @@ SCRIPT = PAYLOAD / "card_demo.py"
 
 async def check():
     cards = load_cards()
-    assert len(cards) == len({c["card_id"] for c in cards}) == 480
+    assert len(cards) == len({c["card_id"] for c in cards}) == 497
     assert Counter(c["source_license"] for c in cards) == {
         "CC0-1.0": 53, "CC-BY-4.0": 164, "CC-BY-3.0-IGO": 2, "OGL-UK-3.0": 16, "EUR-Lex legal-document reuse": 34,
-        "PRC Copyright Law Article 5(1) official legal-document exclusion": 211}
+        "PRC Copyright Law Article 5(1) official legal-document exclusion": 228}
     assert all(c["explanation"] and c["distinction"] and c["source_links"]
                and c["scope"] and c["zh_name_basis"] and c["attribution_and_changes"] for c in cards)
     # Four later reviewed scopes use explicit negative wording rather than 非/不表示.
@@ -600,8 +600,8 @@ async def check():
         for doi in {c["source_publication_doi"] for c in infra[:13]}:
             r = await client.call_tool("lookup_education_card", {"query": doi})
             assert r.structuredContent == lookup_cards(cards[:243], doi)
-    assert count == 1197
-    print(f"Real SDK {init.protocolVersion}: 480 cards, {count} exact calls, 94 marked bare names (34 EU), 4 old expansions, 4 explicit acronym/full forms, 8 original Chinese forms, 48 DOI calls (18 conflicts), legacy misses")
+    assert count == 1231
+    print(f"Real SDK {init.protocolVersion}: 497 cards, {count} exact calls, 94 marked bare names (34 EU), 4 old expansions, 4 explicit acronym/full forms, 8 original Chinese forms, 48 DOI calls (18 conflicts), legacy misses")
     # Independent same-label fixture tests conflict behavior, not the shipped card table.
     fixture = copy.deepcopy(cards[:2])
     fixture[1]["zh_display"] = fixture[0]["zh_display"]

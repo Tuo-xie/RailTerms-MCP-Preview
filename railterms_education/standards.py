@@ -60,7 +60,7 @@ REVIEWED_PAGES = {
 }
 ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}", re.ASCII)
 # Pinned after all reviewed metadata batches are present; no arbitrary input path.
-DATA_SHA256 = "e01ae79ba22178f016e17df84e489df4c3235725661afe4a8660caeabbb75b6b"
+DATA_SHA256 = "33ac091cbfaf388c8e8f3bc09dc2ff25901fdd937ee5c4c15c4f2fd67b4923a0"
 RESOURCE = "standard_references.json"
 
 

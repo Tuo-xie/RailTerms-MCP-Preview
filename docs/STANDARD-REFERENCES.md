@@ -1,6 +1,6 @@
 # 标准及文书关联查询
 
-0.1.15 保留原有三项查询协议；480条术语卡中，302条已核官方出处关联覆盖198张卡（较0.1.14新增39条，原有263条关联保持不变）。标准题录、法规、政策及统计文书来源按各项核验记录整理；未复制标准正文、未认定官方释义，不推定开放授权。关联不是标准定义或适用性判断。
+0.1.16 保留原有三项查询协议；497条术语卡中，342条已核官方出处关联覆盖234张卡（较0.1.15新增40条，原有302条关联保持不变）。标准题录、法规、政策及统计文书来源按各项核验记录整理；未复制标准正文、未认定官方释义，不推定开放授权。关联不是标准定义或适用性判断。
 
 ## 使用
 
@@ -12,7 +12,7 @@ railterms-standards --stdio
 ```
 Windows PowerShell 使用对应虚拟环境的 `Scripts\railterms-standards.exe`，其余参数相同（Windows未实机验证）。
 
-MCP 服务独立于原两服务，客户端添加对应虚拟环境绝对命令路径及 `--stdio`。只提供只读工具 `lookup_standard_references(query: str, as_of: str | None = None)`。query 为现有唯一卡 ID 或完整中文显示名，不做别名猜测；as_of 采用 YYYY-MM-DD。已知术语但无已核关联时返回 NO_REFERENCES，未知词返回 NOT_FOUND，歧义返回 AMBIGUOUS 且不返回关联，非法参数返回 INVALID_QUERY 或 MCP 参数校验错误。启动本地固定资源完整性校验失败时拒绝查询。
+MCP 服务独立于原两服务，客户端添加对应虚拟环境绝对命令路径及 `--stdio`。只提供只读工具 `lookup_standard_references(query: str, as_of: str | None = None)`。query 为现有唯一卡 ID 或完整中文显示名，不做别名猜测；独立英文研究和社区标签属于词卡检索补证，不加入标准关联索引；as_of 采用 YYYY-MM-DD。已知术语但无已核关联时返回 NO_REFERENCES，未知词返回 NOT_FOUND，歧义返回 AMBIGUOUS 且不返回关联，非法参数返回 INVALID_QUERY 或 MCP 参数校验错误。启动本地固定资源完整性校验失败时拒绝查询。
 
 ## 关联层含义
 

@@ -11,7 +11,7 @@ import unicodedata
 from typing import Any
 
 BASE_COMMIT = "4be6ce715d96a190aaabe848b3a306d6bd66e613"
-DEMO_SHA = "afe2da8c082a81ed10ba046a85e19a6fe4220b541319f728d261c5432d09e542"
+DEMO_SHA = "79d9ad31e9eaffd560cd5c96d726722894cfbd45930d3e71f23bb6d187f7f40d"
 NOTICE = "仅为公开教育知识卡的字面候选导航；不提供定义、业务判断、设计、操作、检修或现行法规解释。并非语义检索或审定对译。"
 SUFFIXES = ("（中文编辑拟称）", "（跨来源中文教学名）", "（中文教学限定）")
 MAX_QUERY = 1000
@@ -45,7 +45,7 @@ def load_fixed_cards() -> list[dict[str,Any]]:
     if Path(card_demo.__file__).resolve()!=demo.resolve():
         raise ValueError("card_demo 路径不匹配")
     cards=card_demo.load_cards()
-    if len(cards)!=480 or len({c["card_id"] for c in cards})!=480:
+    if len(cards)!=497 or len({c["card_id"] for c in cards})!=497:
         raise ValueError("固定数据卡片数量或编号不一致")
     return cards
 
@@ -56,7 +56,7 @@ def forms(card: dict[str,Any]) -> list[tuple[str,str]]:
     for k,v in (("zh_source_original",card.get("zh_source_original","")),("en_original",card["en_original"]),
                 ("en_source_expansion",card.get("en_source_expansion","")),
                 ("en_source_abbreviation",card.get("en_source_abbreviation","")),
-                ("independent_research_english",card.get("independent_research_english",{}).get("independent_research_en","") if card.get("independent_research_english",{}).get("recommended_index") else ""),("zh_display",d),("zh_display_without_editorial_marker",bare)):
+                ("independent_research_english",card.get("independent_research_english",{}).get("independent_research_en","") if card.get("independent_research_english",{}).get("recommended_index") else ""),("independent_community_english",card.get("independent_community_english",{}).get("en_label","") if card.get("independent_community_english",{}).get("recommended_index") else ""),("zh_display",d),("zh_display_without_editorial_marker",bare)):
         if v and norm(v) not in seen:
             seen.add(norm(v));out.append((k,v))
     return out
@@ -128,6 +128,8 @@ class Navigator:
             # Rail context alone is not permission to conflate jurisdictions.
             if self.cards[cid].get("source_region")=="EU" and not eu:
                 continue
+            if k == "independent_community_english" and body != norm(v):
+                continue
             for m in regex.finditer(body):
                 ok,boundary=edge_ok(body,m.start(),m.end(),v,scope)
                 if not ok:
@@ -169,7 +171,7 @@ class Navigator:
         for cid in ordered:
             c=self.cards[cid]
             item={k:c[k] for k in ("card_id","zh_display","en_original","scope","zh_name_basis","source_license","source_links","license_url","attribution_and_changes")}
-            for k in ("source_region","source_doi","source_locator","zh_source_original","en_source_expansion","en_source_abbreviation","zh_name_source_links","zh_name_source_notice","en_verification_status","concept_evidence","source_publication_doi","zh_source_word_forms","source_context_links","source_context_notice","independent_research_english"):
+            for k in ("source_region","source_doi","source_locator","zh_source_original","en_source_expansion","en_source_abbreviation","zh_name_source_links","zh_name_source_notice","en_verification_status","concept_evidence","source_publication_doi","zh_source_word_forms","source_context_links","source_context_notice","independent_research_english","independent_community_english"):
                 if k in c:item[k]=c[k]
             item["matches"]=groups[cid]
             item["evidence_label"]=min((h["evidence"] for h in groups[cid]),key=strength.get)
@@ -177,7 +179,10 @@ class Navigator:
         ambiguous=any(len({m[2] for m in maximal if (m[0],m[1])==span})>1 for span in spans)
         if ambiguous:return self.result("AMBIGUOUS_CANDIDATES","同一完整词形关联多张卡，不自动选定。",items)
         if len(items)>1:return self.result("MULTIPLE_CANDIDATES","多个字面候选，按证据类型和长度呈列，不判断概念关系。",items)
-        return self.result("LEXICAL_CANDIDATE","仅字面导航线索，请核对原词、来源和语境；不等于正确答案。",items)
+        reason = "仅字面导航线索，请核对原词、来源和语境；不等于正确答案。"
+        if any(m["matched_field"] == "independent_community_english" for item in items for m in item["matches"]):
+            reason += " 独立社区标签非铁路标准审定译名，不等于原卡正式英文。"
+        return self.result("LEXICAL_CANDIDATE",reason,items)
 
 def main() -> int:
     p=argparse.ArgumentParser(description="可选独立铁路教育词形导航（非语义）",allow_abbrev=False)
@@ -199,7 +204,7 @@ def main() -> int:
         else:print(json.dumps({"status":"DATA_ERROR","reason":str(e),"items":[]},ensure_ascii=False))
         return 2
     def find_education_candidates(query: str,rail_context: bool=False)->dict[str,Any]:
-        """字面导航铁路术语参考卡。rail_context仅在调用者明确铁路教育背景时设true；欧盟卡仅在问题明确包含欧盟/EU/European Union时纳入；返回候选及来源，非定义/专业/操作答案。"""
+        """字面导航铁路术语参考卡。rail_context仅在调用者明确铁路教育背景时设true；欧盟卡仅在问题明确包含欧盟/EU/European Union时纳入；返回候选及来源，非定义/专业/操作答案。选定社区英文标签只在明确铁路语境下完整词形查找，非审定对译。"""
         return nav.search(query,rail_context)
     if args.find is not None:
         print(json.dumps(find_education_candidates(args.find,args.rail_context),ensure_ascii=False,indent=2))

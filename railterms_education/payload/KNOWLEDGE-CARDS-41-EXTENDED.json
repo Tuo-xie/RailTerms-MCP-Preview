@@ -1,0 +1,114 @@
+[
+  {
+    "card_id": "CN-LOGPROD-04",
+    "zh_display": "高铁快运",
+    "en_original": "",
+    "explanation": "铁路货运语境中，以高速铁路运输服务和及时送达需求为侧重的货运服务称谓。",
+    "distinction": "与高铁快递的包裹寄递研究语境、铁路快捷货运产品的宽类称谓及相关统计指标区分；不认定法定分类、严格互斥或完全同义，不表示具体时限、实际业务或产品范围。",
+    "scope": "铁路及相关综合交通语境术语参考；仅行政文书原词与独立通识释义，非正式审定术语、标准或法律定义，不判断现行政策或实际服务，不提供流程、资格、金额、设施、地点、具体时刻、运行、安全或技术依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/gz/202305/t20230519_3829907.html"
+      },
+      {
+        "label": "关联官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202201/t20220119_3637245.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁路运输服务质量监督管理办法，交通运输部令2023年第5号，第十七条；国发〔2021〕27号，第六章第二节 构建高效货运服务系统。2023-05-08公布、2023-05-22网页公开、2023-07-01施行。正式行政文书词形事实参照著作权法第五条第一项，仅保留原词、题录及定位，释义辨析独立撰写，不转载原文。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第十七条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-LOGPROD-05",
+    "zh_display": "铁路直达货运班列",
+    "en_original": "",
+    "explanation": "铁路货运语境中以起讫运输联系的直接性为侧重的一类班列服务称谓。",
+    "distinction": "区别于货物直通运输的运输服务关系、电商快递班列的货源需求属性；不凭“直达”判定实际经停、编组、换装、线路或运行安排。",
+    "scope": "铁路及相关综合交通语境术语参考；仅行政文书原词与独立通识释义，非正式审定术语、标准或法律定义，不判断现行政策或实际服务，不提供流程、资格、金额、设施、地点、具体时刻、运行、安全或技术依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202201/t20220119_3637245.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "“十四五”现代综合交通运输体系发展规划，国发〔2021〕27号，第六章第二节 构建高效货运服务系统。2021-12-09成文、2022-01-19公开（有删减），历史规划期。正式行政文书词形事实参照著作权法第五条第一项，仅保留原词、题录及定位，释义辨析独立撰写，不转载原文。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第六章第二节 构建高效货运服务系统",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAXCAT-03",
+    "zh_display": "夕发朝至列车",
+    "en_original": "",
+    "explanation": "以旅客跨夜出行、晚间出发次日早间到达的时间特征命名的列车类别称谓。",
+    "distinction": "与夜间卧铺列车的卧铺装备侧重、动车组列车的车辆类别区分；不提供实际时刻、车次、路径或席位保证。",
+    "scope": "铁路及相关综合交通语境术语参考；仅行政文书原词与独立通识释义，非正式审定术语、标准或法律定义，不判断现行政策或实际服务，不提供流程、资格、金额、设施、地点、具体时刻、运行、安全或技术依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202201/t20220119_3637245.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "“十四五”现代综合交通运输体系发展规划，国发〔2021〕27号，第六章第一节 提升旅客出行服务品质。2021-12-09成文、2022-01-19公开（有删减），历史规划期。正式行政文书词形事实参照著作权法第五条第一项，仅保留原词、题录及定位，释义辨析独立撰写，不转载原文。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第六章第一节 提升旅客出行服务品质",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAXLUG-02",
+    "zh_display": "行李直挂",
+    "en_original": "",
+    "explanation": "旅客联程出行中围绕行李跨运输环节直接衔接的服务概念。",
+    "distinction": "与托运行李、行李托管递送、行李托运变更及旅客联程运输的总体服务理念区分；不假称所有铁路或运输方式均提供，不介绍办理、转运、安检、费用或实际可用性。",
+    "scope": "铁路及相关综合交通语境术语参考；仅行政文书原词与独立通识释义，非正式审定术语、标准或法律定义，不判断现行政策或实际服务，不提供流程、资格、金额、设施、地点、具体时刻、运行、安全或技术依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/jigou/ysfws/202006/t20200623_3315461.html"
+      },
+      {
+        "label": "关联官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202201/t20220119_3637245.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "关于加快推进旅客联程运输发展的指导意见，交运发〔2017〕215号，四（十二）推进行李服务便利化；国发〔2021〕27号，第六章第一节 提升旅客出行服务品质。2017-12-31成文、2018-01-22公开。正式行政文书词形事实参照著作权法第五条第一项，仅保留原词、题录及定位，释义辨析独立撰写，不转载原文。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "四（十二）推进行李服务便利化",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  }
+]

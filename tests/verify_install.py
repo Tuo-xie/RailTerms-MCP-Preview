@@ -19,12 +19,12 @@ from railterms_education.manifest import verify,FILES,SOURCE_COMMIT,DATA_COMMIT
 
 pkg = Path(railterms_education.__file__).resolve().parent
 assert pkg.is_relative_to(Path(sys.prefix).resolve())
-assert md.version("railterms-mcp-reference") == "0.1.15"
+assert md.version("railterms-mcp-reference") == "0.1.16"
 assert importlib.util.find_spec("railterms") is None, "old framework must not be installed or required"
-assert len(FILES)==43
+assert len(FILES)==49
 verify(pkg/"payload")
 cards=runpy.run_path(str(pkg/"payload"/"card_demo.py"))["load_cards"]()
-assert len(cards)==len({c["card_id"] for c in cards})==480
+assert len(cards)==len({c["card_id"] for c in cards})==497
 assert Counter(c["en_verification_status"] for c in cards[243:267]) == {"UNVERIFIED_OFFICIAL_ENGLISH":11,"SOURCE_RESEARCH_WORD_FORM":13}
 
 def decode(res):
@@ -103,5 +103,5 @@ async def main():
     files=md.files("railterms-mcp-reference")
     rights={x.name for x in files if "licenses" in x.parts}
     assert {"LICENSE","NOTICE","NOTICE.upstream","RIGHTS.md","ATTRIBUTION.md"}<=rights
-    print(json.dumps({"unique_cards":len(cards),"old_card_count":459,"new_card_count":21,"exact_calls":len(exact),"candidate_calls":len(nav),"compatibility_aliases":2,"tamper_rejections":12,"rights_files":sorted(rights),"payload_resources":len(FILES),"SDK":md.version("mcp"),"python":sys.version.split()[0],"source_commit":SOURCE_COMMIT,"data_commit":DATA_COMMIT},ensure_ascii=False))
+    print(json.dumps({"unique_cards":len(cards),"old_card_count":480,"new_card_count":17,"exact_calls":len(exact),"candidate_calls":len(nav),"compatibility_aliases":2,"tamper_rejections":12,"rights_files":sorted(rights),"payload_resources":len(FILES),"SDK":md.version("mcp"),"python":sys.version.split()[0],"source_commit":SOURCE_COMMIT,"data_commit":DATA_COMMIT},ensure_ascii=False))
 if __name__=="__main__": asyncio.run(main())

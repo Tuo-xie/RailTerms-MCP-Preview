@@ -857,6 +857,64 @@ def research_english_form(card):
     row = card.get("independent_research_english", {})
     return row["independent_research_en"] if row.get("recommended_index") else ""
 
+# Separate community-label evidence. No original-English, source/license or standard association is changed.
+COMMUNITY_FILE = "ENGLISH-COMMUNITY-EVIDENCE.json"
+COMMUNITY_SHA = "49ecbb9986ab33cd757527fde9c6ebf1104e94bb84cabd47927c8e7a1f585d2c"
+COMMUNITY_NOTICE = " 独立社区标签为开放数据词形线索，非铁路标准审定译名，也不等于原卡正式英文。"
+
+def _community_evidence(cards):
+    path = Path(__file__).with_name(COMMUNITY_FILE)
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("社区英文补证资源缺失")
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != COMMUNITY_SHA:
+        raise ValueError("社区英文补证校验失败")
+    rows = json.loads(raw, object_pairs_hook=_unique_json_pairs)
+    approved = {
+        "CN-PAX-25": ("导盲犬", "guide dog", "Q38782", 2590202147, True),
+        "CN-PUBSVC-02": ("服务犬", "service dog", "Q39398", 2588710321, False),
+        "CN-PAX-18": ("春运", "Chunyun", "Q3275022", 2582702530, True),
+    }
+    required = {"card_id", "zh_label", "en_label", "entity", "revision", "source_url", "source_sha256", "source_license", "license_url", "license_locator", "checked_at", "evidence_kind", "notice", "baseline_en_original", "baseline_source_license", "baseline_en_verification_status", "recommended_index"}
+    if not isinstance(rows, list) or len(rows) != len(approved):
+        raise ValueError("社区英文补证数量错误")
+    by_id = {c["card_id"]: c for c in cards}
+    seen = set()
+    # Every existing exact/navigation key (including academic supplements and editorial names).
+    def key(s):
+        return " ".join(s.strip().casefold().split())
+    forms = set()
+    for c in cards:
+        bare = c["zh_display"]
+        for marker in ("（中文编辑拟称）", "（跨来源中文教学名）", "（中文教学限定）"):
+            bare = bare.removesuffix(marker)
+        for value in (c["card_id"], c["zh_display"], bare, c["en_original"], c.get("source_doi", ""), c.get("zh_source_original", ""), c.get("zh_source_word_forms", ""), c.get("en_source_expansion", ""), c.get("en_source_abbreviation", ""), c.get("independent_research_english", {}).get("independent_research_en", "")):
+            if value:
+                forms.add(key(value))
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != required or any(not isinstance(v,str) or not v.strip() for k,v in row.items() if k not in {"revision", "recommended_index", "baseline_en_original"}):
+            raise ValueError("社区英文补证字段错误")
+        cid = row["card_id"]
+        card = by_id.get(cid)
+        if cid not in approved or cid in seen or type(row["revision"]) is not int or type(row["recommended_index"]) is not bool or (row["zh_label"], row["en_label"], row["entity"], row["revision"], row["recommended_index"]) != approved[cid]:
+            raise ValueError("社区英文补证卡片、词形或索引状态错误")
+        if not card or card["zh_display"] != row["zh_label"] or row["baseline_en_original"] != "" or card["en_original"] != row["baseline_en_original"] or card["source_license"] != row["baseline_source_license"] or card.get("en_verification_status") != row["baseline_en_verification_status"] or "independent_research_english" in card or "independent_community_english" in card:
+            raise ValueError("社区英文补证原卡不一致")
+        if row["source_url"] != "https://www.wikidata.org/wiki/Special:EntityData/"+row["entity"]+".json" or not re.fullmatch(r"[0-9a-f]{64}",row["source_sha256"]) or row["source_license"] != "CC0-1.0" or row["license_url"] != "https://www.wikidata.org/wiki/Wikidata:Licensing" or row["license_locator"] != "Official policy section, revision 2548950862" or row["checked_at"] != "2026-12-29" or row["evidence_kind"] != "SAME_ENTITY_COMMUNITY_LABELS_NOT_OFFICIAL_TRANSLATION" or "非铁路标准审定译名" not in row["notice"]:
+            raise ValueError("社区英文补证来源或权利错误")
+        k = key(row["en_label"])
+        if k in forms:
+            raise ValueError("社区英文词形与既有索引或补证冲突")
+        forms.add(k)
+        card["independent_community_english"] = row
+        seen.add(cid)
+    if seen != set(approved):
+        raise ValueError("社区英文补证编号错误")
+
+def community_english_form(card):
+    row = card.get("independent_community_english", {})
+    return row["en_label"] if row.get("recommended_index") else ""
+
 def load_cards() -> list[dict[str, Any]]:
     _, general, research, statistics = _read_fixed(FILENAME, DIGEST)
     _, travel, rail, second_research = _read_fixed(SECOND_FILENAME, SECOND_DIGEST)
@@ -1017,9 +1075,15 @@ def load_cards() -> list[dict[str, Any]]:
     cards += _extended_cards("KNOWLEDGE-CARDS-35-EXTENDED.json", "270ed52bb31564086327d4f7c99658274ca8ac5b7a3a0bd223076cf060f5d8b1", 3)
     cards += _extended_cards("KNOWLEDGE-CARDS-36-EXTENDED.json", "558c6426cb703409d9b048717469a7a8fc9ca9ba63e4f4a64f4a1c5e29348f78", 3)
     cards += _extended_cards("KNOWLEDGE-CARDS-37-EXTENDED.json", "a4118dd5ee8c9876e32e345b3f547409eb16823374c1dcf7f642fca6198b8d00", 3)
-    if len(cards) != 480 or len({c["card_id"] for c in cards}) != 480:
+    cards += _extended_cards("KNOWLEDGE-CARDS-38-EXTENDED.json", "e2007caf67460769b8770d054a678e5253dac7052c7e34fa617ecd58a0ee0395", 3)
+    cards += _extended_cards("KNOWLEDGE-CARDS-39-EXTENDED.json", "fff99bf451b6cbe752dddae5836084f6242752de0262369b408abd83bf40935e", 3)
+    cards += _extended_cards("KNOWLEDGE-CARDS-40-EXTENDED.json", "70a28acb0a43283a0a2ea1c6372d3eb9046ab72f571dede82026dd490f7f2fbb", 3)
+    cards += _extended_cards("KNOWLEDGE-CARDS-41-EXTENDED.json", "b619b5d5377175055c0dab9dc12e57a62135cb413d629edff9c14867a33859a3", 4)
+    cards += _extended_cards("KNOWLEDGE-CARDS-42-EXTENDED.json", "30483a49f9bd61fbd029c9385df5fb95a56c8650a3cf27abfea362718abcfb52", 4)
+    if len(cards) != 497 or len({c["card_id"] for c in cards}) != 497:
         raise ValueError("Card count or ID mismatch")
     _research_evidence(cards)
+    _community_evidence(cards)
     # Reviewed cross-card distinctions. Preserve historical source resources and exact names.
     distinctions = {
         '10.12677/ojtt.2023.122014#term-service-quality': ('不等同于购票用户满意度、某个乘客的感知质量或统一规范等级；不复制评价标准指标和权重。 原刊中文词形：服务质量。', ' 此处“服务质量”仅指该地铁研究的客运语境，不应当作铁路旅客运输服务质量的通用定义。'),
@@ -1050,10 +1114,12 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
         fields = (card["card_id"], card["zh_display"], card["en_original"],
                   card["zh_display"].removesuffix("（中文编辑拟称）").removesuffix("（跨来源中文教学名）").removesuffix("（中文教学限定）"),
                   card.get("source_doi", ""), card.get("en_source_expansion", ""),
-                  card.get("zh_source_original", ""), card.get("en_source_abbreviation", ""), research_english_form(card))
+                  card.get("zh_source_original", ""), card.get("en_source_abbreviation", ""), research_english_form(card), community_english_form(card))
         if key and any(key == value.casefold() for value in fields):
             hits.append(card)
     notice = NOTICE + (" 同名或同源候选请按唯一卡片编号另查，不自动选择。" if len(hits) > 1 else "")
+    if key and any(key == community_english_form(c).casefold() for c in hits):
+        notice += COMMUNITY_NOTICE
     if key == "服务质量" and len(hits) == 1 and hits[0]["card_id"] == "10.12677/ojtt.2023.122014#term-service-quality":
         notice += " 原刊词形仅限地铁研究语境；如需铁路旅客运输服务质量，请查完整词名。与你的查询语境不一定相同。"
     return {"status": ("AMBIGUOUS" if len(hits) > 1 else "EDUCATION_CARD" if hits else "NOT_FOUND"),
@@ -1076,7 +1142,7 @@ def main():
     cards = load_cards()
 
     def lookup_education_card(query: str) -> dict[str, Any]:
-        """按完整卡片ID、论文DOI、中文教学显示名、正式文书原中文词形、明确原刊中文或英文原词形或明确原刊展开词形/缩写或已核独立研究英文词形查参考卡（研究补证不是官方审定英译）；不生成解释或推断同义。"""
+        """按完整卡片ID、论文DOI、中文教学显示名、正式文书原中文词形、明确原刊中文或英文原词形或明确原刊展开词形/缩写或已核独立研究英文词形或选定独立社区完整英文标签查参考卡（研究、社区补证均非官方审定英译）；不生成解释或推断同义。"""
         return lookup_cards(cards, query)
 
     if args.lookup is not None:

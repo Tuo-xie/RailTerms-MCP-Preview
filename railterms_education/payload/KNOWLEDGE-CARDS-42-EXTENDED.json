@@ -1,0 +1,114 @@
+[
+  {
+    "card_id": "CN-PAXCAT-04",
+    "zh_display": "城际列车",
+    "en_original": "",
+    "explanation": "连接不同城市出行需求的一类旅客列车称谓。",
+    "distinction": "区别于城际铁路这一铁路系统称谓、动车组列车的车辆类别以及市域（郊）列车的都市圈通勤语境，范围可能交叉；不据名称推定实际线路、制式、时刻、业务或规则。",
+    "scope": "铁路及相关综合交通语境术语参考；仅行政文书原词与独立通识释义，非正式审定术语、标准或法律定义，不判断现行政策或实际服务，不提供流程、资格、设施、地点、具体时刻、运行、安全或技术依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html"
+      },
+      {
+        "label": "关联官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202201/t20220119_3637245.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁路旅客车票实名制管理办法，交通运输部令2022年第39号，第五条第二款；国发〔2021〕27号，第五章第一节。2022-11-18公布、2022-11-28公开、2023-01-01施行。正式行政文书词形事实参照著作权法第五条第一项，仅保留原词、题录及定位，释义辨析独立撰写，不转载原文。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第五条第二款",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAXCAT-05",
+    "zh_display": "市域（郊）列车",
+    "en_original": "",
+    "explanation": "面向城市及周边地区通勤等出行联系的一类旅客列车称谓。",
+    "distinction": "区别市域（郊）铁路这一铁路系统称谓、通勤铁路的其他概念语境以及城际列车；不据名称推定实际线路、制式、时刻、运营或规则。",
+    "scope": "铁路及相关综合交通语境术语参考；仅行政文书原词与独立通识释义，非正式审定术语、标准或法律定义，不判断现行政策或实际服务，不提供流程、资格、设施、地点、具体时刻、运行、安全或技术依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html"
+      },
+      {
+        "label": "关联官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202201/t20220119_3637245.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁路旅客车票实名制管理办法，交通运输部令2022年第39号，第五条第二款；国发〔2021〕27号，第五章第二节。2022-11-18公布、2022-11-28公开、2023-01-01施行。正式行政文书词形事实参照著作权法第五条第一项，仅保留原词、题录及定位，释义辨析独立撰写，不转载原文。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第五条第二款",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-STATIONSVC-03",
+    "zh_display": "铁路客站",
+    "en_original": "",
+    "explanation": "侧重旅客运输服务的一类铁路车站称谓。",
+    "distinction": "与铁路车站这一较宽类别、货运站、综合客运枢纽的跨方式概念及站房的建筑概念区分；不认定具体场站类别、设施、位置或服务范围。",
+    "scope": "铁路及相关综合交通语境术语参考；仅行政文书原词与独立通识释义，非正式审定术语、标准或法律定义，不判断现行政策或实际服务，不提供流程、资格、设施、地点、具体时刻、运行、安全或技术依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202610/t20261023_4226569.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "综合交通枢纽发展“十五五”规划，交规划发〔2026〕118号，六（十六）推进绿色枢纽建设。2026-09-10成文、2026-10-23公开。正式行政文书词形事实参照著作权法第五条第一项，仅保留原词、题录及定位，释义辨析独立撰写，不转载原文。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "六（十六）推进绿色枢纽建设",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-ORG-05",
+    "zh_display": "城市轨道交通运营单位",
+    "en_original": "",
+    "explanation": "城市轨道交通客运语境中承担相应运输服务的组织主体称谓。",
+    "distinction": "区别铁路运输企业的干线铁路文书语境、铁路监管部门及城轨运营主管部门的管理语境；也不将其他法域的运输经营主体直接视为同一概念。不给职责认定、资格或运营程序。",
+    "scope": "铁路及相关综合交通语境术语参考；仅行政文书原词与独立通识释义，非正式审定术语、标准或法律定义，不判断现行政策或实际服务，不提供流程、资格、设施、地点、具体时刻、运行、安全或技术依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/xzgfxwj/202504/t20250414_4166933.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "城市轨道交通客运组织与服务管理办法，交运规〔2025〕3号，第四条第二款。2025-04-08印发及第45条施行、2025-04-14网页公开。正式行政文书词形事实参照著作权法第五条第一项，仅保留原词、题录及定位，释义辨析独立撰写，不转载原文。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第四条第二款",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  }
+]

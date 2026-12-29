@@ -41,18 +41,31 @@ class Round011(unittest.TestCase):
             item = next(c for c in prior if c["card_id"] == cid)
             self.assertTrue(item["distinction"].endswith(extra), cid)
             item["distinction"] = item["distinction"].removesuffix(extra)
+        community_raw = (self.payload/'ENGLISH-COMMUNITY-EVIDENCE.json').read_bytes()
+        self.assertEqual(hashlib.sha256(community_raw).hexdigest(),"49ecbb9986ab33cd757527fde9c6ebf1104e94bb84cabd47927c8e7a1f585d2c")
+        supplements = {r["card_id"]:r for r in json.loads(community_raw)}
+        self.assertEqual(set(supplements),{"CN-PAX-25","CN-PUBSVC-02","CN-PAX-18"})
+        self.assertEqual({c["card_id"] for c in prior if "independent_community_english" in c},{"CN-PAX-25","CN-PAX-18"})
+        for item in prior:
+            if item["card_id"] in {"CN-PAX-25","CN-PAX-18"}:
+                self.assertEqual(item["independent_community_english"], supplements[item["card_id"]])
+                del item["independent_community_english"]
         self.assertEqual(digest(prior),"8322c901a93897a62a273cd84f9acee1a9c66dd45a0dceaeee7e8bc56bc75f95")
         self.assertEqual(digest(self.rows[:209]),"19447ecf4f3103a5c0505479b764f98c87be440b502c1dacb121d916c165aec6")
         later = [dict(c) for c in self.cards[427:438]]
+        self.assertEqual({c["card_id"] for c in later if "independent_community_english" in c},{"CN-PUBSVC-02"})
+        item = next(c for c in later if c["card_id"] == "CN-PUBSVC-02")
+        self.assertEqual(item["independent_community_english"], supplements[item["card_id"]])
+        del item["independent_community_english"]
         item = next(c for c in later if c["card_id"] == "CN-PAXMETRIC-01")
         extra = " 与跨来源研究卡“铁路旅客平均运距”概念相近，但不认定两者的统计口径相同。"
         self.assertTrue(item["distinction"].endswith(extra))
         item["distinction"] = item["distinction"].removesuffix(extra)
         self.assertEqual(later,json.loads((self.payload/'KNOWLEDGE-CARDS-23-EXTENDED.json').read_bytes()))
-        self.assertEqual((len(self.cards),len(self.rows),len(self.index.records)),(480,302,198))
+        self.assertEqual((len(self.cards),len(self.rows),len(self.index.records)),(497,342,234))
         verify(self.payload)
         self.assertIn('KNOWLEDGE-CARDS-23-EXTENDED.json',FILES)
-        self.assertEqual(len(FILES),43)
+        self.assertEqual(len(FILES),49)
 
     def test_exact_new_and_related_old_not_conflated(self):
         for c in self.cards[427:]:

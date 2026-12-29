@@ -1,0 +1,80 @@
+[
+  {
+    "card_id": "CN-PAXTKT-03",
+    "zh_display": "优先乘车",
+    "en_original": "",
+    "explanation": "铁路客运服务中，乘车环节具有优先安排的服务概念。",
+    "distinction": "与优先购票所指购票阶段、优待票所指票种相区分；不判断资格或服务安排。",
+    "scope": "铁路运输术语参考；仅行政文书原词和独立通识释义。非审定术语、标准或法律定义，不提供准入、资格、业务流程、设计、实际运行或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁路旅客运输规程，交通运输部令2022年第37号，第二十一条、第二十二条。2022-11-03公布、2023-01-01施行；部规章库核验日在列，仅文书状态快照。正式行政文书词形事实参照著作权法第五条第一项，仅保留原词、题录及定位，释义辨析独立撰写，不转载原文、不判断具体法律或业务适用。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第二十一条、第二十二条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAXLUG-01",
+    "zh_display": "行李托运变更",
+    "en_original": "",
+    "explanation": "在铁路客运中，已经形成的行李托运服务安排发生调整的概念。",
+    "distinction": "区别于托运行李这一基础服务、货物运输变更的货运语境、铁路行李运输合同关系及行李托管递送服务；不说明手续、条件、费用或责任。",
+    "scope": "铁路运输术语参考；仅行政文书原词和独立通识释义。非审定术语、标准或法律定义，不提供准入、资格、业务流程、设计、实际运行或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁路旅客运输规程，交通运输部令2022年第37号，第三十九条。2022-11-03公布、2023-01-01施行；部规章库核验日在列，仅文书状态快照。正式行政文书词形事实参照著作权法第五条第一项，仅保留原词、题录及定位，释义辨析独立撰写，不转载原文、不判断具体法律或业务适用。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第三十九条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-FREIGHTINFO-01",
+    "zh_display": "货运服务信息系统",
+    "en_original": "",
+    "explanation": "铁路货运语境中，为货物运输服务的信息交流与组织提供支持的一类信息系统。",
+    "distinction": "区别于城轨乘客信息系统、货运电子商务及货物跟踪；只识读概念，不给功能配置、实际系统、技术或操作方式。",
+    "scope": "铁路运输术语参考；仅行政文书原词和独立通识释义。非审定术语、标准或法律定义，不提供准入、资格、业务流程、设计、实际运行或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/gz/202602/t20260226_4200993.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁路货物运输规则，交通运输部令2026年第2号，第五条。2026-02-03公布、2026-05-01施行；部规章库核验日在列，仅文书状态快照。正式行政文书词形事实参照著作权法第五条第一项，仅保留原词、题录及定位，释义辨析独立撰写，不转载原文、不判断具体法律或业务适用。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第五条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  }
+]

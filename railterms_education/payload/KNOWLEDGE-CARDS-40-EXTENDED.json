@@ -1,0 +1,80 @@
+[
+  {
+    "card_id": "CN-TOUR-09",
+    "zh_display": "银发旅游列车",
+    "en_original": "",
+    "explanation": "面向老年群体旅游出行服务需求的一类铁路旅游列车称谓。",
+    "distinction": "与银发旅游列车政策的研究对象、旅游列车的一般类别及主题列车的主题属性区分；不表示具体服务已经开通、年龄资格或实际产品条件。",
+    "scope": "一般铁路客货运输及服务语境术语参考；仅正式文书原词与独立通识释义，非正式审定术语或标准、法律定义；不提供业务流程、地点、资格、费用、评价指标、实际运行或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://www.mofcom.gov.cn/zfxxgk/gkml/art/2025/art_bf87a0e36f5546e9a0dd62235eb5afb5.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "关于增开银发旅游列车 促进服务消费发展的行动计划，商服贸函〔2025〕11号，文书题名、一、二（四）。2025-01-16成文、2025-01-23公开；独立状态未确认。正式行政文书词形事实参照著作权法第五条第一项，仅保留原词、题录及定位，释义辨析独立撰写，不转载原文。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "文书题名、一、二（四）",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-QUAL-05",
+    "zh_display": "铁路货物运输服务质量",
+    "en_original": "",
+    "explanation": "铁路货运服务表现和货主体验所涉及的质量概念。",
+    "distinction": "区别于铁路旅客运输服务质量的客运语境、货物损失的具体问题和货物运输投诉处理机制的服务反馈概念；不作质量评价标准或具体判定。",
+    "scope": "一般铁路客货运输及服务语境术语参考；仅正式文书原词与独立通识释义，非正式审定术语或标准、法律定义；不提供业务流程、地点、资格、费用、评价指标、实际运行或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/gz/202602/t20260226_4200993.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁路货物运输规则，交通运输部令2026年第2号，第一条、第五十二条。2026-02-03公布、2026-02-26公开、2026-05-01施行。正式行政文书词形事实参照著作权法第五条第一项，仅保留原词、题录及定位，释义辨析独立撰写，不转载原文。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第一条、第五十二条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-QUALDIS-01",
+    "zh_display": "铁路运输服务质量争议",
+    "en_original": "",
+    "explanation": "与铁路运输服务质量有关的各方意见分歧的通识称谓。",
+    "distinction": "与反映服务问题的投诉、收集信息的质量调查以及评价质量表现的活动区分；不判断个案、法律效力或提供处理程序。",
+    "scope": "一般铁路客货运输及服务语境术语参考；仅正式文书原词与独立通识释义，非正式审定术语或标准、法律定义；不提供业务流程、地点、资格、费用、评价指标、实际运行或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/gz/202305/t20230519_3829907.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁路运输服务质量监督管理办法，交通运输部令2023年第5号，第五条。2023-05-08公布、2023-05-22公开、2023-07-01施行。正式行政文书词形事实参照著作权法第五条第一项，仅保留原词、题录及定位，释义辨析独立撰写，不转载原文。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第五条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  }
+]

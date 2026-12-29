@@ -48,4 +48,4 @@ class SemanticDistinctions(unittest.TestCase):
     def test_help_and_fixed_load(self):
         r = subprocess.run([sys.executable, str(PAYLOAD/"card_demo.py"), "--help"], capture_output=True, check=True)
         self.assertNotIn("464".encode(), r.stdout)
-        self.assertEqual(len(nav.load_fixed_cards()), 480)
+        self.assertEqual(len(nav.load_fixed_cards()), 497)

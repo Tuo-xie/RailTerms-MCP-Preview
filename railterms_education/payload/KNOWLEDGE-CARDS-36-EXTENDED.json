@@ -1,0 +1,80 @@
+[
+  {
+    "card_id": "CN-FREIGHTNOTICE-01",
+    "zh_display": "领货通知",
+    "en_original": "",
+    "explanation": "关于铁路货物领取事项的通知类概念。",
+    "distinction": "与作为单证的领货凭证、铁路提单不同；不说明实际领取条件、核验或办理手续。",
+    "scope": "铁路货运术语参考；仅行政文书原词和独立通识释义。非官方审定术语、标准或法律定义；不提供准入、资格、实务流程、运营处置、具体规则或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/gz/202602/t20260226_4200993.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁路货物运输规则，交通运输部令2026年第2号，第十三条第（五）项。2026-02-03公布，2026-02-26网站公开，2026-05-01施行；部规章库核验日在列，仅为文书状态快照，不判断法律或业务适用。 正式行政文书词形事实参照著作权法第五条第一项；仅保留原词、题录及定位，释义辨析由项目独立撰写，不转载全文或第三方素材，不判断法律、业务适用。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第十三条第（五）项",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-FREIGHTCOM-01",
+    "zh_display": "货物运输投诉处理机制",
+    "en_original": "",
+    "explanation": "铁路货运服务主体对货物运输服务投诉作出回应的制度性安排。",
+    "distinction": "区别于旅客运输投诉处理机制，以及监管部门自身的货物运输服务质量投诉机制；不介绍渠道、期限或处理步骤。",
+    "scope": "铁路货运术语参考；仅行政文书原词和独立通识释义。非官方审定术语、标准或法律定义；不提供准入、资格、实务流程、运营处置、具体规则或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/gz/202602/t20260226_4200993.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁路货物运输规则，交通运输部令2026年第2号，第五十三条。2026-02-03公布，2026-02-26网站公开，2026-05-01施行；部规章库核验日在列，仅为文书状态快照，不判断法律或业务适用。 正式行政文书词形事实参照著作权法第五条第一项；仅保留原词、题录及定位，释义辨析由项目独立撰写，不转载全文或第三方素材，不判断法律、业务适用。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第五十三条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-FREIGHTDOC-01",
+    "zh_display": "铁路货物运单",
+    "en_original": "",
+    "explanation": "专门记录铁路货物运输事项的一类运输单证。",
+    "distinction": "是一般运单概念在铁路货运语境下的具体称谓；不能把所有运单等同于铁路货物运单，也不等同于铁路提单或铁路运输合同。不判断合同性质、权利效力或填写要求。",
+    "scope": "铁路货运术语参考；仅行政文书原词和独立通识释义。非官方审定术语、标准或法律定义；不提供准入、资格、实务流程、运营处置、具体规则或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/gz/202602/t20260226_4200993.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁路货物运输规则，交通运输部令2026年第2号，第十二条。2026-02-03公布，2026-02-26网站公开，2026-05-01施行；部规章库核验日在列，仅为文书状态快照，不判断法律或业务适用。 正式行政文书词形事实参照著作权法第五条第一项；仅保留原词、题录及定位，释义辨析由项目独立撰写，不转载全文或第三方素材，不判断法律、业务适用。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第十二条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  }
+]

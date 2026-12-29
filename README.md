@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/status-zh.svg" alt="0.1.14 · 459 条术语 · Python 3.11+ · MCP stdio · Apache-2.0 软件 · CC BY 4.0 原创释义" width="900">
+  <img src="assets/status-zh.svg" alt="0.1.15 · 480 条术语 · Python 3.11+ · MCP stdio · Apache-2.0 软件 · CC BY 4.0 原创释义" width="900">
 </p>
 
 <h1 align="center">RailTerms-MCP</h1>
@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="#快速上手">快速上手</a> ·
-  <a href="releases/0.1.14/">安装包下载</a> ·
+  <a href="releases/0.1.15/">安装包下载</a> ·
   <a href="#mcp-接入">MCP 接入</a> ·
   <a href="#数据与许可">数据与许可</a> ·
   <a href="README.en.md">English</a>
@@ -28,17 +28,17 @@ RailTerms-MCP 将铁路术语的中文词形、已核实的英文来源词形、
 | 字面候选检索 | 查找相关词形，区分铁路语境及部分地区范围 |
 | 可追溯出处 | 保留原始文献或文书、定位、来源许可与适用范围 |
 | 本地离线查询 | 安装依赖完成后，查询不需要联网 |
-| 标准与文书关联 | 263 条已核出处关联，覆盖162张术语卡；分离版本与核验日期 |
+| 标准与文书关联 | 302 条已核出处关联，覆盖198张术语卡；分离版本与核验日期 |
 | 客户端接入 | 三个独立的 MCP stdio 服务，可按需配置 |
 
-参考版 **0.1.14** 内置 **459 条**术语资料；未核实的英文词形保留为空，不用猜测补全。
+参考版 **0.1.15** 内置 **480 条**术语资料；未核实的英文词形保留为空，不用猜测补全。
 保留独立英文研究补证：8个可检索的原刊研究词形、2个仅作范围受限线索；不改原卡英文，不作官方译名。
 
 ## 快速上手
 
-本版较 0.1.13 新增 11 张卡和 27 条来源关联，修正部分旧规章来源状态证据，并改进中文查询输出和安装包校验指引。原有术语卡保持不变。
+本版较 0.1.14 新增 21 张卡和 39 条来源关联，涵盖铁路客货运、公共服务、统计和行业通识；另对 5 张原有词卡补充易混概念辨析。其他原有词卡和来源关联保持不变。
 
-**选择最新可安装版本：[0.1.14 下载与安装教程](releases/0.1.14/)**
+**选择最新可安装版本：[0.1.15 下载与安装教程](releases/0.1.15/)**
 
 1. 准备 Python 3.11 或更高版本。
 2. 下载 wheel 文件与 SHA256SUMS，核对校验值。
@@ -49,16 +49,16 @@ Linux 示例（进入下载目录后）：
 ```bash
 (
 set -e
-wheel=railterms_mcp_reference-0.1.14-py3-none-any.whl
+wheel=railterms_mcp_reference-0.1.15-py3-none-any.whl
 entry=$(awk -v name="$wheel" '$2 == name { n++; if (NF != 2 || length($1) != 64 || $1 ~ /[^0-9a-fA-F]/) bad=1; else line=$0 } END { if (n != 1 || bad) exit 1; print line }' SHA256SUMS) || { echo "Missing, duplicate or invalid wheel checksum" >&2; exit 1; }
 printf '%s\n' "$entry" | sha256sum -c - || exit 1
 python3 -m venv .venv-railterms
-.venv-railterms/bin/python -m pip install ./railterms_mcp_reference-0.1.14-py3-none-any.whl
+.venv-railterms/bin/python -m pip install ./railterms_mcp_reference-0.1.15-py3-none-any.whl
 .venv-railterms/bin/railterms-lookup --lookup "站厅"
 )
 ```
 
-[Windows PowerShell 安装教程](releases/0.1.14/) · [源码构建与完整配置说明](docs/INSTALL.md)
+[Windows PowerShell 安装教程](releases/0.1.15/) · [源码构建与完整配置说明](docs/INSTALL.md)
 
 > 发布归档已在 Linux / Python 3.12 实际安装并通过查询验证；Windows、macOS 和各图形客户端尚未完成实机验证。首次安装需可用的 MCP SDK 依赖源；并未在 PyPI 注册该发行包名称。
 

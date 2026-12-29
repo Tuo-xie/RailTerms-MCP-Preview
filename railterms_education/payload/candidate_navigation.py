@@ -11,7 +11,7 @@ import unicodedata
 from typing import Any
 
 BASE_COMMIT = "4be6ce715d96a190aaabe848b3a306d6bd66e613"
-DEMO_SHA = "62b0e19b5c6d8adf287d56a18a85b458c0aad195b75f9328bb12f8f16b334b80"
+DEMO_SHA = "afe2da8c082a81ed10ba046a85e19a6fe4220b541319f728d261c5432d09e542"
 NOTICE = "仅为公开教育知识卡的字面候选导航；不提供定义、业务判断、设计、操作、检修或现行法规解释。并非语义检索或审定对译。"
 SUFFIXES = ("（中文编辑拟称）", "（跨来源中文教学名）", "（中文教学限定）")
 MAX_QUERY = 1000
@@ -45,8 +45,8 @@ def load_fixed_cards() -> list[dict[str,Any]]:
     if Path(card_demo.__file__).resolve()!=demo.resolve():
         raise ValueError("card_demo 路径不匹配")
     cards=card_demo.load_cards()
-    if len(cards)!=459 or len({c["card_id"] for c in cards})!=459:
-        raise ValueError("固定数据应为459个唯一卡片")
+    if len(cards)!=480 or len({c["card_id"] for c in cards})!=480:
+        raise ValueError("固定数据卡片数量或编号不一致")
     return cards
 
 def forms(card: dict[str,Any]) -> list[tuple[str,str]]:
@@ -199,7 +199,7 @@ def main() -> int:
         else:print(json.dumps({"status":"DATA_ERROR","reason":str(e),"items":[]},ensure_ascii=False))
         return 2
     def find_education_candidates(query: str,rail_context: bool=False)->dict[str,Any]:
-        """字面导航459张公开教育卡。rail_context仅在调用者明确铁路教育背景时设true；欧盟卡仅在问题明确包含欧盟/EU/European Union时纳入；返回候选及来源，非定义/专业/操作答案。"""
+        """字面导航铁路术语参考卡。rail_context仅在调用者明确铁路教育背景时设true；欧盟卡仅在问题明确包含欧盟/EU/European Union时纳入；返回候选及来源，非定义/专业/操作答案。"""
         return nav.search(query,rail_context)
     if args.find is not None:
         print(json.dumps(find_education_candidates(args.find,args.rail_context),ensure_ascii=False,indent=2))

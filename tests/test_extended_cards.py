@@ -26,7 +26,7 @@ def forms(c):
 
 class ExtendedTests(unittest.TestCase):
     def test_count_and_unique_word_forms(self):
-        self.assertEqual(len(cards),459)
+        self.assertEqual(len(cards),480)
         self.assertEqual(len(new),58)
         old={f for c in cards[:267] for f in forms(c)}
         seen=set(old)

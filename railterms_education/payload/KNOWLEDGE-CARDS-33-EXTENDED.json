@@ -1,0 +1,35 @@
+[
+  {
+    "card_id": "CN-STAT-INTERMODAL-01",
+    "zh_display": "集装箱铁水联运量",
+    "en_original": "",
+    "explanation": "在综合运输统计语境中，表述集装箱铁水联运业务数量的指标称谓。",
+    "distinction": "铁水联运是运输服务类别；集装箱运输是货物运输服务称谓；本词是统计指标称谓，不是服务本身，不与一般铁路货运量或周转量强行等同。两份文书只支持实际词形，不能据此确定统计口径一致、当前定义或实际业务量。",
+    "scope": "一般铁路术语参考；仅公开历史政策词形与统计公报指标称谓；非官方审定术语、现行统计制度定义、实际运量或能力、公式、业务、设计、运行及安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "北京市政府公开国务院文书",
+        "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_61591.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国务院办公厅《关于印发推进运输结构调整三年行动计划（2018—2020年）的通知》，国办发〔2018〕91号，2018-09-17成文、北京市政府公开信息列2018-10-10发布日期；一（二）独立词形。正式行政文书短词形出处参照著作权法第五条第一项，仅保留词头、题录、日期及定位，不认定完整文书或其他网站素材再分发授权。交通运输部《2023年交通运输行业发展统计公报》三（三）亦使用同一词形，网页标2024-06-18公开；统计公报仅作独立短词形公开事实，不将其视为行政法规或主张公报正文再分发权。释义辨析独立撰写，不转录任何正文、数据、表格、公式、统计条件或技术要求，不推断现行效力或口径一致。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "一、（二）（原文L42）",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "交通运输部统计公报（独立指标词形事实）",
+        "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202406/t20240614_4142419.html"
+      }
+    ],
+    "source_context_notice": "统计公报仅佐证短词形及出处，不主张正文授权，不提供实际数据、公式、地点、业务或统计口径。"
+  }
+]

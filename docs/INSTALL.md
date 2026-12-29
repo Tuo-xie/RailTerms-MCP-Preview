@@ -1,12 +1,12 @@
-# RailTerms-MCP 0.1.14 安装与开发
-此版包含459条可追溯非官方术语卡。Python 3.11+；首次安装需可获取 MCP SDK 依赖。查询本地离线。未注册 PyPI。
+# RailTerms-MCP 0.1.15 安装与开发
+此版包含480条可追溯非官方术语卡。Python 3.11+；首次安装需可获取 MCP SDK 依赖。查询本地离线。未注册 PyPI。
 
 ## 安装
-下载 [0.1.14 发布归档](../releases/0.1.14/) 后核对 SHA256SUMS，并选择 wheel 或 sdist。
+下载 [0.1.15 发布归档](../releases/0.1.15/) 后核对 SHA256SUMS，并选择 wheel 或 sdist。
 
 Windows PowerShell:
 ```powershell
-$archive = "railterms_mcp_reference-0.1.14-py3-none-any.whl"  # 或 railterms_mcp_reference-0.1.14.tar.gz
+$archive = "railterms_mcp_reference-0.1.15-py3-none-any.whl"  # 或 railterms_mcp_reference-0.1.15.tar.gz
 $entry = @(Get-Content .\SHA256SUMS | Where-Object { $_ -match ("^[0-9a-fA-F]{64}\s+" + [regex]::Escape($archive) + "$") })
 if ($entry.Count -ne 1) { throw "Missing or ambiguous archive checksum" }
 $expected = ($entry[0] -split "\s+")[0]
@@ -23,7 +23,7 @@ Linux/macOS:
 ```sh
 (
 set -e
-archive=railterms_mcp_reference-0.1.14-py3-none-any.whl  # 或 railterms_mcp_reference-0.1.14.tar.gz
+archive=railterms_mcp_reference-0.1.15-py3-none-any.whl  # 或 railterms_mcp_reference-0.1.15.tar.gz
 entry=$(awk -v name="$archive" '$2 == name { n++; if (NF != 2 || length($1) != 64 || $1 ~ /[^0-9a-fA-F]/) bad=1; else line=$0 } END { if (n != 1 || bad) exit 1; print line }' SHA256SUMS) || { echo "Missing, duplicate or invalid archive checksum" >&2; exit 1; }
 if command -v sha256sum >/dev/null 2>&1; then
   printf '%s\n' "$entry" | sha256sum -c - || exit 1
@@ -75,4 +75,4 @@ python -m build
 python -B tests/check_cards.py
 python -B tests/test_candidate_navigation.py
 ```
-不需要先生成额外的空框架或旧配方。固定资源清单见 railterms_education/manifest.py；修改词卡、加载器或清单需重新进行来源核对与测试。开发回归结果不等于独立语义准确率或专业审批。0.1.14 仍是非官方参考工具，不构成现场安全、运营、施工或合规判断。Windows/macOS及图形客户端尚未实机验收；实际已验证平台为 Linux Python 3.12。
+不需要先生成额外的空框架或旧配方。固定资源清单见 railterms_education/manifest.py；修改词卡、加载器或清单需重新进行来源核对与测试。开发回归结果不等于独立语义准确率或专业审批。0.1.15 仍是非官方参考工具，不构成现场安全、运营、施工或合规判断。Windows/macOS及图形客户端尚未实机验收；实际已验证平台为 Linux Python 3.12。

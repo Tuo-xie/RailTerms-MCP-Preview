@@ -1,0 +1,101 @@
+[
+  {
+    "card_id": "CN-TOUR-07",
+    "zh_display": "主题列车",
+    "en_original": "",
+    "explanation": "铁路旅游产品语境中，以某一主题组织列车旅游体验的列车产品称谓。",
+    "distinction": "指整列层面的主题产品称谓；主题车厢指车厢层面的主题称谓，两者不自动等同。与旅游专列和旅馆列车的其他产品概念有区别，不据主题名称判断实际列车、服务内容或设施。原规划并列原词而未给独立定义。",
+    "scope": "中国大陆公开铁路文书词形与一般通识教育浅释；非官方审定术语、标准或独立法律定义，不作实际服务、场所、设计、业务、监管程序或安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立教育浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式文书公开原文",
+        "url": "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202606/t20260609_966191.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "商务部、文化和旅游部、国铁集团等8单位联合印发《关于促进铁路与旅游融合发展 扩大服务消费的若干措施》，商服贸函〔2026〕118号；2026-06-02成文、2026-06-10公开。一（三）并列出现主题列车、主题车厢，未给独立定义；不推断现行政策或实际用途。 仅记录公开文书短词形、出处及独立教育浅释；权利字段作来源依据导航，不认定整个文书及第三方材料的再分发授权；不转录正文。核验日期2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "一（三）",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "商务部另一公开原文",
+        "url": "https://www.mofcom.gov.cn/zcfb/fwmy/art/2026/art_ca8792dffd654b4698ce2f3729bf03a4.html"
+      }
+    ],
+    "source_context_notice": "旁证仅用于词形、日期和来源状态核对，不作实际适用、服务规则或监管程序说明。"
+  },
+  {
+    "card_id": "CN-TOUR-08",
+    "zh_display": "主题车厢",
+    "en_original": "",
+    "explanation": "铁路旅游语境中，以某一主题为特征的车厢称谓。",
+    "distinction": "指车厢层面的主题称谓，不等同整列主题列车、专门旅游列车或正式车辆分类。原规划并列原词而未给独立定义，不据此认定实际车厢、特点或服务。",
+    "scope": "中国大陆公开铁路文书词形与一般通识教育浅释；非官方审定术语、标准或独立法律定义，不作实际服务、场所、设计、业务、监管程序或安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立教育浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式文书公开原文",
+        "url": "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202606/t20260609_966191.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "商务部、文化和旅游部、国铁集团等8单位联合印发《关于促进铁路与旅游融合发展 扩大服务消费的若干措施》，商服贸函〔2026〕118号；2026-06-02成文、2026-06-10公开。一（三）并列出现主题列车、主题车厢，未给独立定义；不推断现行政策或实际用途。 仅记录公开文书短词形、出处及独立教育浅释；权利字段作来源依据导航，不认定整个文书及第三方材料的再分发授权；不转录正文。核验日期2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "一（三）",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "商务部另一公开原文",
+        "url": "https://www.mofcom.gov.cn/zcfb/fwmy/art/2026/art_ca8792dffd654b4698ce2f3729bf03a4.html"
+      }
+    ],
+    "source_context_notice": "旁证仅用于词形、日期和来源状态核对，不作实际适用、服务规则或监管程序说明。"
+  },
+  {
+    "card_id": "CN-QUAL-03",
+    "zh_display": "铁路运输服务质量调查",
+    "en_original": "",
+    "explanation": "铁路运输服务质量语境中，用于了解服务表现与服务体验的一类调查活动称谓。",
+    "distinction": "调查侧重了解情况；铁路运输服务质量评价侧重对服务表现作评价，旅客投诉则是反映具体问题的一种概念。三者相关但不自动等同，来源不作单独定义；不提供调查程序、职责、统计口径或实际结论。",
+    "scope": "中国大陆公开铁路文书词形与一般通识教育浅释；非官方审定术语、标准或独立法律定义，不作实际服务、场所、设计、业务、监管程序或安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立教育浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式文书公开原文",
+        "url": "https://xxgk.mot.gov.cn/gz/202305/t20230519_3829907.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "《铁路运输服务质量监督管理办法》，交通运输部令2023年第5号；2023-05-08公布，2023-07-01施行。第二十三条及第二十九条（一）实际原词；2026-12-29官方现行有效规章目录可见该令，仅记录本次核验快照。 仅记录公开文书短词形、出处及独立教育浅释；权利字段作来源依据导航，不认定整个文书及第三方材料的再分发授权；不转录正文。核验日期2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第二十三条；第二十九条（一）",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "交通运输部现行有效规章目录",
+        "url": "https://xxgk.mot.gov.cn/2020/gz/index_3.html"
+      }
+    ],
+    "source_context_notice": "旁证仅用于词形、日期和来源状态核对，不作实际适用、服务规则或监管程序说明。"
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "card_id": "CN-PAXTKT-02",
+    "zh_display": "优先购票",
+    "en_original": "",
+    "explanation": "铁路客运服务中，购票环节具有优先安排的服务概念。",
+    "distinction": "不同于候补购票所表达的后续购票需求；优待票属于票种概念，优先乘车属于另一服务环节。不判断资格、票额或办理要求。",
+    "scope": "铁路客运及旅游服务术语参考；仅行政文书原词和独立通识释义。非官方审定术语、标准或法律定义；不提供准入、资格、实务流程、运营处置、具体规则或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁路旅客运输规程，交通运输部令2022年第37号，第二十一条、第二十二条。2022-11-03公布，2022-11-17网站公开，2023-01-01施行；部规章库核验日在列，仅为文书状态快照，不判断法律或业务适用。 正式行政文书词形事实参照著作权法第五条第一项；仅保留原词、题录及定位，释义辨析由项目独立撰写，不转载全文或第三方素材，不判断法律、业务适用。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第二十一条、第二十二条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAXEXP-01",
+    "zh_display": "铁路旅客运输杂费",
+    "en_original": "",
+    "explanation": "铁路客运语境中，与车票价款有所区别的客运相关费用概念。",
+    "distinction": "区别于票款、货物运输费用等另有语境的概念；不判断退票费等具体费用的归属，也不列费用项目、条件、价格或结算方式。",
+    "scope": "铁路客运及旅游服务术语参考；仅行政文书原词和独立通识释义。非官方审定术语、标准或法律定义；不提供准入、资格、实务流程、运营处置、具体规则或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁路旅客运输规程，交通运输部令2022年第37号，第二十六条末段、第二十七条末段。2022-11-03公布，2022-11-17网站公开，2023-01-01施行；部规章库核验日在列，仅为文书状态快照，不判断法律或业务适用。 正式行政文书词形事实参照著作权法第五条第一项；仅保留原词、题录及定位，释义辨析由项目独立撰写，不转载全文或第三方素材，不判断法律、业务适用。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第二十六条末段、第二十七条末段",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-TOURLUG-01",
+    "zh_display": "行李托管递送",
+    "en_original": "",
+    "explanation": "铁路旅游服务语境下，围绕行李临时照管和递送的一类服务概念。",
+    "distinction": "与托运行李的运输服务概念及寄存处这一场所概念区分；仅指政策文书所述服务方向，不表示实际存在或可用，不介绍服务对象、办理、收费或地点。",
+    "scope": "铁路客运及旅游服务术语参考；仅行政文书原词和独立通识释义。非官方审定术语、标准或法律定义；不提供准入、资格、实务流程、运营处置、具体规则或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202606/t20260609_966191.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "关于促进铁路与旅游融合发展 扩大服务消费的若干措施，商服贸函〔2026〕118号，第三部分第（九）项。2026-06-02落款，文旅部官网2026-06-10发布；不推断文件现行效力或实际服务。 正式行政文书词形事实参照著作权法第五条第一项；仅保留原词、题录及定位，释义辨析由项目独立撰写，不转载全文或第三方素材，不判断法律、业务适用。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第三部分第（九）项",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  }
+]

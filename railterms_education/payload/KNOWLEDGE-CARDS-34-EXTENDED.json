@@ -1,0 +1,184 @@
+[
+  {
+    "card_id": "CN-PAXTKT-01",
+    "zh_display": "候补购票",
+    "en_original": "",
+    "explanation": "铁路客票服务语境中，未即时获得所需客票时表达后续购票需求的服务概念。",
+    "distinction": "不同于即时购票，也不是电子客票本身或购票满意度；不意味着一定获得车票。",
+    "scope": "一般铁路术语参考；仅文书原词和独立通识释义。非官方审定术语或标准、法律定义；不提供具体业务、资格、操作、设施、实际数据、公式或安全依据。 不提供票务流程、规则或结果保证。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/201912/t20191218_1213696.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "关于全力做好2020年春运工作的意见，发改运行〔2019〕1945号，（十一）优化售检票等重点环节服务举措。2019-12-14成文、2019-12-18公开；历史春运政策原词，非当前票务规则。 正式行政文书词形事实参照著作权法第五条第一项。仅保留原词、文书题录及定位，释义辨析由项目独立撰写，不转载全文或其他网站材料，不作官方定义或法律、业务适用判断。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "（十一）优化售检票等重点环节服务举措",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-STATIONSVC-02",
+    "zh_display": "站车服务",
+    "en_original": "",
+    "explanation": "铁路车站及旅客列车相关服务的统称。",
+    "distinction": "比单一票务服务覆盖的概念范围宽；服务质量是对服务表现的描述，二者不等同。",
+    "scope": "一般铁路术语参考；仅文书原词和独立通识释义。非官方审定术语或标准、法律定义；不提供具体业务、资格、操作、设施、实际数据、公式或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://www.nra.gov.cn/jglz/zfjc/jczf/202204/t20220405_292326.shtml"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国家铁路局开展质量提升行动实施方案，国铁科法函〔2018〕14号，四、（一）第2项 开展问卷调查。2018-01-19成文、网页2018-02-11公开；历史行动方案中的原词。 正式行政文书词形事实参照著作权法第五条第一项。仅保留原词、文书题录及定位，释义辨析由项目独立撰写，不转载全文或其他网站材料，不作官方定义或法律、业务适用判断。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "四、（一）第2项 开展问卷调查",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-QUAL-04",
+    "zh_display": "铁路旅客运输服务质量",
+    "en_original": "",
+    "explanation": "铁路旅客运输服务表现及旅客体验所涉及的质量概念。",
+    "distinction": "服务质量是被关注的对象；铁路运输服务质量评价、调查分别是相关活动，投诉是反映具体问题的概念；不等同城轨服务质量。",
+    "scope": "一般铁路术语参考；仅文书原词和独立通识释义。非官方审定术语或标准、法律定义；不提供具体业务、资格、操作、设施、实际数据、公式或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁路旅客运输规程，交通运输部令2022年第37号，第四十七条。2022-11-03公布、11-17网页公开；2023-01-01施行，当前部规章库列现行；仅原词，不认定标准定义。 正式行政文书词形事实参照著作权法第五条第一项。仅保留原词、文书题录及定位，释义辨析由项目独立撰写，不转载全文或其他网站材料，不作官方定义或法律、业务适用判断。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第四十七条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-HERDOC-01",
+    "zh_display": "铁路档案",
+    "en_original": "",
+    "explanation": "铁路事业活动形成并保存的记录资料类别，在历史文化研究中具有文献价值。",
+    "distinction": "不同于作为历史文化遗存整体的铁路遗产、作为研究领域的铁路考古或作为机构类别的铁路博物馆。",
+    "scope": "一般铁路术语参考；仅文书原词和独立通识释义。非官方审定术语或标准、法律定义；不提供具体业务、资格、操作、设施、实际数据、公式或安全依据。 不涉及档案内容、权限、存放或获取方式。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://www.saac.gov.cn/daj/tzgg/201806/8e15bbbfcb8a42469e86871da8e8f98d.shtml"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国家基本专业档案目录（第二批），档函[2011]273号，附件四、经济类第41项。国家档案局通知落款2011-11-07、官网2018-06-14；旧目录列名，不推断当前归类或责任。 正式行政文书词形事实参照著作权法第五条第一项。仅保留原词、文书题录及定位，释义辨析由项目独立撰写，不转载全文或其他网站材料，不作官方定义或法律、业务适用判断。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "附件四、经济类第41项",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-GOV-01",
+    "zh_display": "铁路行业信用体系",
+    "en_original": "",
+    "explanation": "面向铁路行业诚信治理的整体制度框架概称。",
+    "distinction": "不同于对单一运输服务质量的评价，也不是某个主体、具体资格或个人信用记录。",
+    "scope": "一般铁路术语参考；仅文书原词和独立通识释义。非官方审定术语或标准、法律定义；不提供具体业务、资格、操作、设施、实际数据、公式或安全依据。 不涉及具体信用名单、个人信息、认定、限制或办理方式。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/bumen/ys/201806/P020220701559030300750.pdf"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国家铁路局关于推进铁路行业信用体系建设的指导意见，国铁综〔2018〕34号，PDF第1页题名及导语。2018-04-13成文，官方信息公开目录生成日期2018-06-06，时效字段未确认；仅历史政策原词。 正式行政文书词形事实参照著作权法第五条第一项。仅保留原词、文书题录及定位，释义辨析由项目独立撰写，不转载全文或其他网站材料，不作官方定义或法律、业务适用判断。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "PDF第1页题名及导语",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-ECON-SHARE-01",
+    "zh_display": "铁路运输市场份额",
+    "en_original": "",
+    "explanation": "铁路运输在综合运输市场中的相对占有情况的宽泛表述。",
+    "distinction": "不同于单独的铁路货运量，也不同于特定研究口径的铁路客运周转量占比；来源不提供统一统计定义。",
+    "scope": "一般铁路术语参考；仅文书原词和独立通识释义。非官方审定术语或标准、法律定义；不提供具体业务、资格、操作、设施、实际数据、公式或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202402/P020240205519878673787.pdf"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "推动铁路行业低碳发展实施方案，推动铁路行业低碳发展实施方案（2024年公开），PDF第2页一、（三）主要目标。国家铁路局等联合印发，2024-02-05公开，目标段原词；无具体文号或现行效力结论。 正式行政文书词形事实参照著作权法第五条第一项。仅保留原词、文书题录及定位，释义辨析由项目独立撰写，不转载全文或其他网站材料，不作官方定义或法律、业务适用判断。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "PDF第2页一、（三）主要目标",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-GPUB-08",
+    "zh_display": "公益性货物运输",
+    "en_original": "",
+    "explanation": "以公共利益为着眼点的铁路货物运输服务类别概念。",
+    "distinction": "不同于偏公共出行语境的公益性运输服务，也不等同免费货运、公益慢火车或补贴机制。",
+    "scope": "一般铁路术语参考；仅文书原词和独立通识释义。非官方审定术语或标准、法律定义；不提供具体业务、资格、操作、设施、实际数据、公式或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "铁路货物运输规则，交通运输部令2026年第2号，第四条。2026-02-03公布、02-26官网公开、05-01施行；交通运输部规章库列现行；仅原词，无实务说明。 正式行政文书词形事实参照著作权法第五条第一项。仅保留原词、文书题录及定位，释义辨析由项目独立撰写，不转载全文或其他网站材料，不作官方定义或法律、业务适用判断。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第四条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  }
+]

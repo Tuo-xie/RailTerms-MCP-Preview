@@ -1,0 +1,80 @@
+[
+  {
+    "card_id": "CN-PAX-HEARING-01",
+    "zh_display": "导听犬",
+    "en_original": "",
+    "explanation": "在城轨公共服务语境中，主要协助听力障碍者感知声音提示的一类服务犬。",
+    "distinction": "服务犬是较广的概念；导盲犬主要协助视力障碍者，二者不自动等同。",
+    "scope": "一般铁路及城市轨道交通术语参考；仅行政文书原词和独立通识释义。非官方审定术语、标准或法律定义；不提供准入、资格、实务流程、运营处置、具体规则或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/xzgfxwj/202504/t20250414_4166933.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "城市轨道交通客运组织与服务管理办法，交运规〔2025〕3号，第三十六条第（二）项。2025-04-08印发并按第四十五条施行，部网站2025-04-14公开；现行行政规范性文件库核验日在列，仅为文书状态快照，不判断实际适用。 正式行政文书词形事实参照著作权法第五条第一项；仅保留原词、题录及定位，释义辨析由项目独立撰写，不转载全文或第三方素材，不判断法律、业务适用。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第三十六条第（二）项",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-URBANCOM-01",
+    "zh_display": "乘客沟通机制",
+    "en_original": "",
+    "explanation": "城市轨道交通公共服务语境中，服务主体与乘客进行交流、听取意见并回应诉求的制度性安排。",
+    "distinction": "不同于主要面向干线旅客投诉的旅客运输投诉处理机制，也不等同单向乘客信息服务。",
+    "scope": "一般铁路及城市轨道交通术语参考；仅行政文书原词和独立通识释义。非官方审定术语、标准或法律定义；不提供准入、资格、实务流程、运营处置、具体规则或安全依据。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://xxgk.mot.gov.cn/xzgfxwj/202504/t20250414_4166933.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "城市轨道交通客运组织与服务管理办法，交运规〔2025〕3号，第四十一条。2025-04-08印发并按第四十五条施行，部网站2025-04-14公开；现行行政规范性文件库核验日在列，仅为文书状态快照，不判断实际适用。 正式行政文书词形事实参照著作权法第五条第一项；仅保留原词、题录及定位，释义辨析由项目独立撰写，不转载全文或第三方素材，不判断法律、业务适用。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第四十一条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-URBANDELAY-01",
+    "zh_display": "延误证明",
+    "en_original": "",
+    "explanation": "城市轨道交通服务语境中，用于记录或证明出行延误事实的文书概念。",
+    "distinction": "不同于车票，也不同于面向旅客提供的出行受扰信息；不判断费用、赔偿、票务待遇或实际办理条件。",
+    "scope": "一般铁路及城市轨道交通术语参考；仅行政文书原词和独立通识释义。非官方审定术语、标准或法律定义；不提供准入、资格、实务流程、运营处置、具体规则或安全依据。 词形证据为上海地方城轨文书，不泛化为全国或干线实际办理规则。",
+    "zh_name_basis": "正式行政文书实际中文词形；独立通识浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "官方文书原件",
+        "url": "https://www.shanghai.gov.cn/gwk/search/content/45e2177ec30648c696ad6f5b5b9739a1"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "上海市轨道交通运营服务规范，沪交行规〔2025〕1号，第十五条末段。上海地方文件，2025-01-20落款，2025-01-22印发公开，2025-03-01施行；原文载有至2030-02-28的有效期，官方数据库核得同题名文号及日期，不据此认定实际现行效力。 正式行政文书词形事实参照著作权法第五条第一项；仅保留原词、题录及定位，释义辨析由项目独立撰写，不转载全文或第三方素材，不判断法律、业务适用。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第十五条末段",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  }
+]

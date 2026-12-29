@@ -19,12 +19,12 @@ from railterms_education.manifest import FILES, verify
 
 pkg=Path(railterms_education.__file__).resolve().parent
 assert pkg.is_relative_to(Path(sys.prefix).resolve())
-assert md.version("railterms-mcp-reference")=="0.1.14"
+assert md.version("railterms-mcp-reference")=="0.1.15"
 assert hashlib.sha256((pkg/"standard_references.json").read_bytes()).hexdigest()==DATA_SHA256
 verify(pkg/"payload")
-assert len(FILES)==36
+assert len(FILES)==43
 index=_load_index()
-assert len(index.by_id)==459 and len(index.records)==162 and sum(map(len,index.records.values()))==263
+assert len(index.by_id)==480 and len(index.records)==198 and sum(map(len,index.records.values()))==302
 bindir=Path(sys.executable).parent
 
 def decode(res):
@@ -56,7 +56,7 @@ async def main():
     r=await calls("railterms-standards","lookup_standard_references",q+extra)
     for query,answer in zip(extra,r[len(q):]):
         assert answer==index.lookup(query["query"]) and answer["status"]=="STANDARD_REFERENCES"
-    assert sum(len(x["items"]) for x in r[len(q):])==263
+    assert sum(len(x["items"]) for x in r[len(q):])==302
     assert r[0]["items"]==r[1]["items"] and r[0]["status"]=="STANDARD_REFERENCES"
     assert all(x["status_basis"]=="SNAPSHOT_ONLY" for x in r[0]["items"])
     assert any(x["amendments"] and x["status_as_of"]=="PARTIALLY_REVISED" for x in r[2]["items"])
@@ -69,7 +69,7 @@ async def main():
     assert all(x["status_as_of"]=="UNKNOWN" for x in r[13]["items"])
     assert r[14]["status"]=="STANDARD_REFERENCES"
     future=await calls("railterms-standards","lookup_standard_references", [{"query":cid,"as_of":"2031-01-01"} for cid in sorted(index.records)])
-    assert sum(len(x["items"]) for x in future)==263
+    assert sum(len(x["items"]) for x in future)==302
     assert all(y["status_as_of"]=="UNKNOWN" and y["stale"] for x in future for y in x["items"])
     cards=runpy.run_path(str(pkg/"payload"/"card_demo.py"))["load_cards"]()
     original={c["card_id"]:c for c in cards}
@@ -86,6 +86,6 @@ async def main():
             script="from railterms_education.standards import main; main()"
             proc=subprocess.run([sys.executable,"-c",script,"--lookup","轨枕"],cwd=d,env={**os.environ,"PYTHONPATH":t},capture_output=True,text=True)
             assert proc.returncode==2 and not proc.stdout and "rejected" in proc.stderr
-    print(json.dumps({"standard_sdk_queries":len(r)+len(future),"legacy_exact_sdk_queries":len(exact),"legacy_candidate_sdk_queries":len(nav),"tamper_rejections":2,"association_rows":263,"associated_cards":len(index.records),"unique_cards":459,"SDK":md.version("mcp"),"python":sys.version.split()[0]},ensure_ascii=False))
+    print(json.dumps({"standard_sdk_queries":len(r)+len(future),"legacy_exact_sdk_queries":len(exact),"legacy_candidate_sdk_queries":len(nav),"tamper_rejections":2,"association_rows":302,"associated_cards":len(index.records),"unique_cards":480,"SDK":md.version("mcp"),"python":sys.version.split()[0]},ensure_ascii=False))
 
 if __name__=="__main__":asyncio.run(main())

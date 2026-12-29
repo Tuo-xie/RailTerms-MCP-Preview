@@ -32,6 +32,10 @@ HOSTS = {"www.stats.gov.cn", "hljca.miit.gov.cn", "legalinfo.moj.gov.cn", "www.s
          "xxgk.mot.gov.cn", "www.mee.gov.cn", "jtw.beijing.gov.cn", "snamr.shaanxi.gov.cn",
          "www.beijing.gov.cn", "www.mohurd.gov.cn", "www.yuxi.gov.cn", "zwfw.nra.gov.cn", "edu.sh.gov.cn", "www.ndls.org.cn"}
 REVIEWED_PAGES = {
+    "https://www.shanghai.gov.cn/gwk/search/content/45e2177ec30648c696ad6f5b5b9739a1",
+    "https://service.shanghai.gov.cn/XingZhengWenDangKuJyh/XZGFDetails.aspx?docid=250103144726Bmq7gveARPxS65Ms2zC",
+    "https://www.saac.gov.cn/daj/tzgg/201806/8e15bbbfcb8a42469e86871da8e8f98d.shtml",
+    "https://www.ndrc.gov.cn/xxgk/zcfb/tz/201912/t20191218_1213696.html",
     "https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=2252",
     "https://www.mofcom.gov.cn/zcfb/fwmy/art/2026/art_ca8792dffd654b4698ce2f3729bf03a4.html",
     "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202304/t20230426_943427.html",
@@ -56,7 +60,7 @@ REVIEWED_PAGES = {
 }
 ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}", re.ASCII)
 # Pinned after all reviewed metadata batches are present; no arbitrary input path.
-DATA_SHA256 = "dfd95f4893c452cde15362aad452e1d4102576e8a0fdd2aefd191c05f3cc4c4e"
+DATA_SHA256 = "e01ae79ba22178f016e17df84e489df4c3235725661afe4a8660caeabbb75b6b"
 RESOURCE = "standard_references.json"
 
 

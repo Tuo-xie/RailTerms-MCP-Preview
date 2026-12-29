@@ -1,0 +1,35 @@
+[
+  {
+    "card_id": "CN-STAT5-04",
+    "zh_display": "铁路机车拥有量",
+    "en_original": "",
+    "explanation": "宏观铁路统计中用于概括机车保有规模的一类数量指标称谓。",
+    "distinction": "属于宏观统计名称，并非机车车辆类别本身，也不等同运输工作量指标。公报原词带有全国范围限定，未提供独立词典定义；不据此认定实际装备状况、统计口径或能力。",
+    "scope": "中国大陆公开铁路统计公报用语及一般通识教育浅释；非官方审定术语、标准定义、现行统计口径、装备信息、实际运行或安全依据。",
+    "zh_name_basis": "正式统计公报中带“全国”范围限定的中文词形；独立教育浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "国家铁路局正式统计公报PDF",
+        "url": "https://source.nra.gov.cn/xwzx/zlzx/hytj/202605/P020260529633504739062.pdf"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国家铁路局《2025年铁道统计公报》，信息公开页生成日期2026-05-29，同日官方发布消息；PDF第6页第三部分原词为“全国铁路机车拥有量”。本卡保留统计名称，不转录实际统计数值、具体装备信息或正文；权利字段仅作来源依据导航，不认定整份公报或第三方材料的法律排除或再分发授权。独立教育浅释，当前适用性及独立指标正式定义未核。核验日期2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "三、运输装备（PDF第6页，原词带全国限定）",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "国家铁路局信息公开附件来源",
+        "url": "https://source.nra.gov.cn/xwzx/zlzx/hytj/202605/t20260529_351347.shtml"
+      }
+    ],
+    "source_context_notice": "公报词形和出处导航，不提供数据或据此推定现行适用、具体统计口径或能力。"
+  }
+]

@@ -1010,9 +1010,32 @@ def load_cards() -> list[dict[str, Any]]:
     cards += _extended_cards("KNOWLEDGE-CARDS-28-EXTENDED.json", "f32dcd816453be89f6602d920a6562f8902a3d4f16ff1980fc31d63fedbed369", 3)
     cards += _extended_cards("KNOWLEDGE-CARDS-29-EXTENDED.json", "4e2cc8058f42c35d34b46c787d9f787ac0ee5d569a82f8e63dd17639eac57948", 5)
     cards += _extended_cards("KNOWLEDGE-CARDS-30-EXTENDED.json", "27bf9551a1c0f8520330e82258a3803c89aef36fbe0d58e6364f882b9d5ddc4c", 2)
-    if len(cards) != 459 or len({c["card_id"] for c in cards}) != 459:
+    cards += _extended_cards("KNOWLEDGE-CARDS-31-EXTENDED.json", "30618777a4b898d6ac15782c4cd193775eb0f9b2371240996a8ee5c5036b43ac", 3)
+    cards += _extended_cards("KNOWLEDGE-CARDS-32-EXTENDED.json", "08fee4adc350d61c58d1d7a7476e5c37513792b2e4292923b0c6d95d4c919db8", 1)
+    cards += _extended_cards("KNOWLEDGE-CARDS-33-EXTENDED.json", "080234e5429493aea7fa58ddaf5b0947149aa3873c08e0c4fb623f3e1d650175", 1)
+    cards += _extended_cards("KNOWLEDGE-CARDS-34-EXTENDED.json", "a3888f4cac0ab3e6022bf1fe733308268065144ae6612cdf5f6abcf96beffce5", 7)
+    cards += _extended_cards("KNOWLEDGE-CARDS-35-EXTENDED.json", "270ed52bb31564086327d4f7c99658274ca8ac5b7a3a0bd223076cf060f5d8b1", 3)
+    cards += _extended_cards("KNOWLEDGE-CARDS-36-EXTENDED.json", "558c6426cb703409d9b048717469a7a8fc9ca9ba63e4f4a64f4a1c5e29348f78", 3)
+    cards += _extended_cards("KNOWLEDGE-CARDS-37-EXTENDED.json", "a4118dd5ee8c9876e32e345b3f547409eb16823374c1dcf7f642fca6198b8d00", 3)
+    if len(cards) != 480 or len({c["card_id"] for c in cards}) != 480:
         raise ValueError("Card count or ID mismatch")
     _research_evidence(cards)
+    # Reviewed cross-card distinctions. Preserve historical source resources and exact names.
+    distinctions = {
+        '10.12677/ojtt.2023.122014#term-service-quality': ('不等同于购票用户满意度、某个乘客的感知质量或统一规范等级；不复制评价标准指标和权重。 原刊中文词形：服务质量。', ' 此处“服务质量”仅指该地铁研究的客运语境，不应当作铁路旅客运输服务质量的通用定义。'),
+        'CN-PAX-14': ('不等同购票应用或实名制管理。', ' 与“电子发票（铁路电子客票）”的财务凭证语境不同；同一词形在不同来源中不自动等同。'),
+        'CN-PAXMETRIC-01': ('与反映旅客数量的发送量、反映综合运输规模的旅客周转量不同；不等同单次铁路旅客行程，也不与货物平均运程混用。不提供统计细则、公式、数值或实际报表要求。', ' 与跨来源研究卡“铁路旅客平均运距”概念相近，但不认定两者的统计口径相同。'),
+        '10.3390/su18126037#term-average-transport-distance': ('与统计单位人公里、铁路营业里程不同；各国距离计入范围不必一致。 国家统计局《中国统计年鉴》2012目录表16-10旅客运输平均运距；表正文未核到铁路文本；仅目录词形。[中文词形旁证](https://www.stats.gov.cn/sj/ndsj/2012/left.htm)', ' 与中国正式统计制度词形“旅客平均行程”概念相近，不认定不同来源的统计口径相同。'),
+        'CN-CORE-14': ('不同于人公里、客运周转量占比或平均运距；不提供具体统计口径、数据、预测或正式英文。', ' 与正式统计词形“旅客发送量”和“始发旅客人数”有关，但不能仅凭名称认定统计口径一致。'),
+    }
+    for card in cards:
+        if card["card_id"] in distinctions:
+            expected, addition = distinctions.pop(card["card_id"])
+            if card["distinction"] != expected:
+                raise ValueError("Unexpected prior card distinction")
+            card["distinction"] += addition
+    if distinctions:
+        raise ValueError("Missing reviewed card for distinction")
     return cards
 
 
@@ -1030,13 +1053,16 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
                   card.get("zh_source_original", ""), card.get("en_source_abbreviation", ""), research_english_form(card))
         if key and any(key == value.casefold() for value in fields):
             hits.append(card)
+    notice = NOTICE + (" 同名或同源候选请按唯一卡片编号另查，不自动选择。" if len(hits) > 1 else "")
+    if key == "服务质量" and len(hits) == 1 and hits[0]["card_id"] == "10.12677/ojtt.2023.122014#term-service-quality":
+        notice += " 原刊词形仅限地铁研究语境；如需铁路旅客运输服务质量，请查完整词名。与你的查询语境不一定相同。"
     return {"status": ("AMBIGUOUS" if len(hits) > 1 else "EDUCATION_CARD" if hits else "NOT_FOUND"),
-            "notice": NOTICE + (" 同名或同源候选请按唯一卡片编号另查，不自动选择。" if len(hits) > 1 else ""),
+            "notice": notice,
             "items": hits}
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询459张铁路术语参考卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询铁路术语参考卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")

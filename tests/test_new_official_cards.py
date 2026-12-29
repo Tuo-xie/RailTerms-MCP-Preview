@@ -21,7 +21,7 @@ class NewOfficialCardsTests(unittest.TestCase):
         cls.navigator=nav.Navigator(cls.cards)
 
     def test_count_and_distinct_word_forms(self):
-        self.assertEqual(len(self.cards),459)
+        self.assertEqual(len(self.cards),480)
         self.assertEqual(len(self.by_id),15)
         self.assertEqual(Counter(c["card_id"].split("-")[1] for c in self.new),{"PUB":6,"STAT2":4,"GREEN2":2,"LINE2":3})
         seen={nav.norm(v) for c in self.cards[:363] for _,v in nav.forms(c)}

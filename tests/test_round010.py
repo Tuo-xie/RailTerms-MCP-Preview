@@ -9,7 +9,7 @@ class Round010(unittest.TestCase):
         verify(payload)
         cards=runpy.run_path(str(payload/'card_demo.py'))['load_cards']()
         idx={c['card_id']:c for c in cards}
-        self.assertEqual(len(cards),459)
+        self.assertEqual(len(cards),480)
         for name in ['KNOWLEDGE-CARDS-22-EXTENDED.json','SOURCE-NOTES-22.json']:
             self.assertIn(name,FILES)
         guards=json.loads((payload/'SOURCE-NOTES-22.json').read_bytes())
@@ -27,7 +27,7 @@ class Round010(unittest.TestCase):
     def test_history_scope_and_future(self):
         index=standards._load_index()
         result=index.lookup('CN-STAT5-02')
-        self.assertEqual(len(result['items']),2)
+        self.assertEqual(len(result['items']),3)
         self.assertTrue(all(x['status_as_of']=='UNKNOWN' for x in result['items']))
-        self.assertEqual(sum(len(index.lookup(k,'2031-01-01')['items']) for k in index.records),263)
+        self.assertEqual(sum(len(index.lookup(k,'2031-01-01')['items']) for k in index.records),302)
         self.assertTrue(all(x['status_as_of']=='UNKNOWN' for k in index.records for x in index.lookup(k,'2031-01-01')['items']))

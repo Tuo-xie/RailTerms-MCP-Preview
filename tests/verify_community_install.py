@@ -16,11 +16,11 @@ import railterms_education
 from railterms_education.manifest import FILES,verify
 from railterms_education.standards import _load_index
 
-assert importlib.metadata.version("railterms-mcp-reference")=="0.1.16"
+assert importlib.metadata.version("railterms-mcp-reference")=="0.1.17"
 pkg=Path(railterms_education.__file__).resolve().parent
 assert pkg.is_relative_to(Path(sys.prefix).resolve()),(pkg,sys.prefix)
 payload=pkg/'payload';verify(payload)
-assert len(FILES)==49
+assert len(FILES)==50
 demo=runpy.run_path(str(payload/'card_demo.py'));cards=demo['load_cards']();byid={c['card_id']:c for c in cards}
 assert len(cards)==497
 idx=_load_index();assert (len(idx.by_id),sum(map(len,idx.records.values())),len(idx.records))==(497,342,234)

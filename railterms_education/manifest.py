@@ -52,7 +52,8 @@ FILES = {
     "KNOWLEDGE-CARDS-40-EXTENDED.json": "70a28acb0a43283a0a2ea1c6372d3eb9046ab72f571dede82026dd490f7f2fbb",
     "KNOWLEDGE-CARDS-41-EXTENDED.json": "b619b5d5377175055c0dab9dc12e57a62135cb413d629edff9c14867a33859a3",
     "KNOWLEDGE-CARDS-42-EXTENDED.json": "30483a49f9bd61fbd029c9385df5fb95a56c8650a3cf27abfea362718abcfb52",
-    "candidate_navigation.py": "c2d87f7384d0d8ca647ad17df90d699a58c83972aed6dce153d1a7efb1f7b4a4",
+    "RELATED-CHINESE-EVIDENCE.json": "3b2ead59c817ae5824f1df9aa46e373cf7ef036132439bab853cbffbc8fb667b",
+    "candidate_navigation.py": "6c99ca5960513153db69f98faa359d13233a280d31286e33f0178a5fbb22c4ef",
     "card_demo.py": "79d9ad31e9eaffd560cd5c96d726722894cfbd45930d3e71f23bb6d187f7f40d"
 }
 def verify(directory: Path) -> None:

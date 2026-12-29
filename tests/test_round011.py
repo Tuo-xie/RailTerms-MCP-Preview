@@ -65,7 +65,7 @@ class Round011(unittest.TestCase):
         self.assertEqual((len(self.cards),len(self.rows),len(self.index.records)),(497,342,234))
         verify(self.payload)
         self.assertIn('KNOWLEDGE-CARDS-23-EXTENDED.json',FILES)
-        self.assertEqual(len(FILES),49)
+        self.assertEqual(len(FILES),50)
 
     def test_exact_new_and_related_old_not_conflated(self):
         for c in self.cards[427:]:

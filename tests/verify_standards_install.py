@@ -19,10 +19,10 @@ from railterms_education.manifest import FILES, verify
 
 pkg=Path(railterms_education.__file__).resolve().parent
 assert pkg.is_relative_to(Path(sys.prefix).resolve())
-assert md.version("railterms-mcp-reference")=="0.1.16"
+assert md.version("railterms-mcp-reference")=="0.1.17"
 assert hashlib.sha256((pkg/"standard_references.json").read_bytes()).hexdigest()==DATA_SHA256
 verify(pkg/"payload")
-assert len(FILES)==49
+assert len(FILES)==50
 index=_load_index()
 assert len(index.by_id)==497 and len(index.records)==234 and sum(map(len,index.records.values()))==342
 bindir=Path(sys.executable).parent

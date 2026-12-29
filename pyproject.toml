@@ -4,14 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "railterms-mcp-reference"
-version = "0.1.16"
+version = "0.1.17"
 description = "Independent railway terminology reference tool; 497 source-traceable terms and 342 standard/source references"
 requires-python = ">=3.11"
 readme = "README.md"
 # The archive mixes software licenses, source-specific data licenses, and
 # official-document exclusions/reuse conditions. No unreviewed SPDX expression.
 license-files = ["LICENSE", "NOTICE", "NOTICE.upstream", "RIGHTS.md", "ATTRIBUTION.md"]
-dependencies = ["mcp>=1.12,<2"]
+# MCP <=1.21.0 imports a removed Pydantic private helper with current Pydantic.
+dependencies = ["mcp>=1.21.1,<2"]
 
 [project.scripts]
 railterms-standards = "railterms_education.standards:main"
@@ -73,5 +74,6 @@ include-package-data = false
   "KNOWLEDGE-CARDS-41-EXTENDED.json",
   "KNOWLEDGE-CARDS-42-EXTENDED.json",
   "ENGLISH-RESEARCH-EVIDENCE.json",
-  "ENGLISH-COMMUNITY-EVIDENCE.json"
+  "ENGLISH-COMMUNITY-EVIDENCE.json",
+  "RELATED-CHINESE-EVIDENCE.json"
 ]

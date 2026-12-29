@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/status-zh.svg" alt="0.1.16 · 497 条术语 · Python 3.11+ · MCP stdio · Apache-2.0 软件 · CC BY 4.0 原创释义" width="900">
+  <img src="assets/status-zh.svg" alt="0.1.17 · 497 条术语 · Python 3.11+ · MCP stdio · Apache-2.0 软件 · CC BY 4.0 原创释义" width="900">
 </p>
 
 <h1 align="center">RailTerms-MCP</h1>
@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="#快速上手">快速上手</a> ·
-  <a href="releases/0.1.16/">安装包下载</a> ·
+  <a href="releases/0.1.17/">安装包下载</a> ·
   <a href="#mcp-接入">MCP 接入</a> ·
   <a href="#数据与许可">数据与许可</a> ·
   <a href="README.en.md">English</a>
@@ -31,14 +31,14 @@ RailTerms-MCP 将铁路术语的中文词形、已核实的英文来源词形、
 | 标准与文书关联 | 342 条已核出处关联，覆盖234张术语卡；分离版本与核验日期 |
 | 客户端接入 | 三个独立的 MCP stdio 服务，可按需配置 |
 
-参考版 **0.1.16** 内置 **497 条**术语资料；未核实的英文词形保留为空，不用猜测补全。
-保留独立英文研究补证：8个可检索的原刊研究词形、2个仅作范围受限线索。新增独立 CC0 社区标签补证（`independent_community_english`）：`guide dog`（导盲犬）与 `Chunyun`（春运）支持完整词形精确查询；`service dog`（服务犬）仅显示旁证，不可按该英文检索。候选检索仅在明确铁路语境下匹配这两个完整标签。社区标签不等于审定英译或原卡正式英文，不改变原卡英文、核验状态和原出处许可。
+参考版 **0.1.17** 内置 **497 条**术语资料；未核实的英文词形保留为空，不用猜测补全。
+保留独立英文研究补证：8个可检索的原刊研究词形、2个仅作范围受限线索。保留独立 CC0 社区标签补证（`independent_community_english`）：`guide dog`（导盲犬）与 `Chunyun`（春运）支持完整词形精确查询；`service dog`（服务犬）仅显示旁证，不可按该英文检索。候选检索仅在明确铁路语境下匹配这两个完整标签。社区标签不等于审定英译或原卡正式英文，不改变原卡英文、核验状态和原出处许可。
 
 ## 快速上手
 
-本版较 0.1.15 新增 17 张卡和 40 条来源关联，涵盖铁路客货运、综合交通物流、旅客服务及城轨等专业通识。原有 480 张词卡仅有 3 张增加独立社区标签旁证，其余原卡字段及 302 条原有关联保持不变。
+本版保留 0.1.16 的 497 张词卡与 342 条来源关联，改进自然问句候选检索和安装兼容性。独立中文词形旁证仅用于明确中国铁路语境下的完整查询：`铁路术语：车票` 和 `铁路术语：站台` 分别提示相关社区卡“火车票”和“月台”，不认定规范同义，不加入精确或标准关联索引。
 
-**选择最新可安装版本：[0.1.16 下载与安装教程](releases/0.1.16/)**
+**选择最新可安装版本：[0.1.17 下载与安装教程](releases/0.1.17/)**
 
 1. 准备 Python 3.11 或更高版本。
 2. 下载 wheel 文件与 SHA256SUMS，核对校验值。
@@ -49,18 +49,18 @@ Linux 示例（进入下载目录后）：
 ```bash
 (
 set -e
-wheel=railterms_mcp_reference-0.1.16-py3-none-any.whl
+wheel=railterms_mcp_reference-0.1.17-py3-none-any.whl
 entry=$(awk -v name="$wheel" '$2 == name { n++; if (NF != 2 || length($1) != 64 || $1 ~ /[^0-9a-fA-F]/) bad=1; else line=$0 } END { if (n != 1 || bad) exit 1; print line }' SHA256SUMS) || { echo "Missing, duplicate or invalid wheel checksum" >&2; exit 1; }
 printf '%s\n' "$entry" | sha256sum -c - || exit 1
 python3 -m venv .venv-railterms
-.venv-railterms/bin/python -m pip install ./railterms_mcp_reference-0.1.16-py3-none-any.whl
+.venv-railterms/bin/python -m pip install ./railterms_mcp_reference-0.1.17-py3-none-any.whl
 .venv-railterms/bin/railterms-lookup --lookup "站厅"
 )
 ```
 
-[Windows PowerShell 安装教程](releases/0.1.16/) · [源码构建与完整配置说明](docs/INSTALL.md)
+[Windows PowerShell 安装教程](releases/0.1.17/) · [源码构建与完整配置说明](docs/INSTALL.md)
 
-> 104 项源码开发回归测试已通过。Windows、macOS 和各图形客户端尚未完成实机验证；开发回归不等于模型回答准确率。首次安装需可用的 MCP SDK 依赖源；并未在 PyPI 注册该发行包名称。
+> 110 项源码开发回归测试已通过。依赖范围为 `mcp>=1.21.1,<2`；旧版 MCP 与新版 Pydantic 存在导入冲突。Windows、macOS 和各图形客户端尚未完成实机验证；开发回归不等于模型回答准确率。首次安装需可用的 MCP SDK 依赖源；并未在 PyPI 注册该发行包名称。
 
 可选：[0.1.6 固定版直连示例](docs/examples/v0.1.6/)，独立环境中按该固定版本和校验和运行，不是当前版的必装依赖或模型评测。
 

@@ -2,13 +2,13 @@
   <img src="assets/railterms-banner.svg" alt="RailTerms-MCP · Railway terminology reference" width="100%">
 </p>
 <p align="center">
-  <img src="assets/status.svg" alt="0.1.16 · 497 terms · Python 3.11+ · MCP stdio · Apache-2.0 code · CC BY 4.0 original explanations" width="900">
+  <img src="assets/status.svg" alt="0.1.17 · 497 terms · Python 3.11+ · MCP stdio · Apache-2.0 code · CC BY 4.0 original explanations" width="900">
 </p>
 <h1 align="center">RailTerms-MCP</h1>
 <p align="center">An open-source, independent railway terminology reference tool for the Chinese railway domain.</p>
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
-  <a href="releases/0.1.16/">Download</a> ·
+  <a href="releases/0.1.17/">Download</a> ·
   <a href="#mcp-integration">MCP integration</a> ·
   <a href="#data-and-licensing">Data &amp; licensing</a> ·
   <a href="README.md">中文</a>
@@ -27,14 +27,14 @@ RailTerms-MCP organizes Chinese railway terms into source-traceable reference ca
 | Standard references | 342 verified source associations across 234 term cards; separate version and check-date information |
 | MCP integration | Three independent stdio services enabled by the client |
 
-The installable **0.1.16** reference package includes **497 terms**. Unverified English forms remain blank.
-Preserved separate research-English evidence: eight searchable source word forms and two scope-only, nonsearchable leads. New independent CC0 community-label evidence (`independent_community_english`) adds two complete-label exact lookups, `guide dog` (导盲犬) and `Chunyun` (春运), and one display-only lead, `service dog` (服务犬), which is not indexed. In candidate navigation the two labels require explicit railway context and a complete-label match. These community labels do not constitute official translations or original English word forms of the Chinese cards. Original English fields, verification status and source-specific rights remain unchanged.
+The installable **0.1.17** reference package includes **497 terms**. Unverified English forms remain blank.
+Preserved separate research-English evidence: eight searchable source word forms and two scope-only, nonsearchable leads. Separate CC0 community-label evidence (`independent_community_english`) adds two complete-label exact lookups, `guide dog` (导盲犬) and `Chunyun` (春运), and one display-only lead, `service dog` (服务犬), which is not indexed. In candidate navigation the two labels require explicit railway context and a complete-label match. These community labels do not constitute official translations or original English word forms of the Chinese cards. Original English fields, verification status and source-specific rights remain unchanged.
 
 ## Quick start
 
-Compared with 0.1.15, this version adds 17 cards and 40 source associations for passenger and freight rail transport, multimodal logistics, passenger services and urban rail concepts. Three of the prior 480 cards have a separate community-label supplement; all original card fields and 302 prior associations remain unchanged.
+This version preserves all 497 cards and 342 source associations from 0.1.16, while refining literal navigation for natural questions and installation compatibility. Independent related Chinese word-form evidence is limited to complete queries with explicit Chinese railway context: 车票 and 站台 lead to the related community cards 火车票 and 月台, respectively. These are not standardized synonyms or entries in exact lookup or the standard-reference index.
 
-**[Download and installation guide for 0.1.16](releases/0.1.16/)**
+**[Download and installation guide for 0.1.17](releases/0.1.17/)**
 
 1. Prepare Python 3.11 or newer.
 2. Download the wheel and SHA256SUMS and verify the file hash.
@@ -45,18 +45,18 @@ Linux example (from the download directory):
 ```bash
 (
 set -e
-wheel=railterms_mcp_reference-0.1.16-py3-none-any.whl
+wheel=railterms_mcp_reference-0.1.17-py3-none-any.whl
 entry=$(awk -v name="$wheel" '$2 == name { n++; if (NF != 2 || length($1) != 64 || $1 ~ /[^0-9a-fA-F]/) bad=1; else line=$0 } END { if (n != 1 || bad) exit 1; print line }' SHA256SUMS) || { echo "Missing, duplicate or invalid wheel checksum" >&2; exit 1; }
 printf '%s\n' "$entry" | sha256sum -c - || exit 1
 python3 -m venv .venv-railterms
-.venv-railterms/bin/python -m pip install ./railterms_mcp_reference-0.1.16-py3-none-any.whl
+.venv-railterms/bin/python -m pip install ./railterms_mcp_reference-0.1.17-py3-none-any.whl
 .venv-railterms/bin/railterms-lookup --lookup "站厅"
 )
 ```
 
-[Windows PowerShell instructions](releases/0.1.16/) · [Source build and full configuration](docs/INSTALL.md)
+[Windows PowerShell instructions](releases/0.1.17/) · [Source build and full configuration](docs/INSTALL.md)
 
-All 104 source development regression tests passed. Windows, macOS and GUI-client compatibility have not yet been verified on real systems. Development regression results do not measure model-answer accuracy. Installation requires available MCP SDK dependencies; the distribution has not been registered on PyPI.
+All 110 source development regression tests passed. The supported package requirement is `mcp>=1.21.1,<2`; older MCP versions were found to fail imports with newer Pydantic. Windows, macOS and GUI-client compatibility have not yet been verified on real systems. Development regression results do not measure model-answer accuracy. Installation requires available MCP SDK dependencies; the distribution has not been registered on PyPI.
 
 Optional: [0.1.6 version-pinned direct client example](docs/examples/v0.1.6/), run separately against that exact version and checksum; no new required dependency or model evaluation.
 

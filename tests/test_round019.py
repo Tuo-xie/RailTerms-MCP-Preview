@@ -12,7 +12,7 @@ class Round019(unittest.TestCase):
         cls.data=Path(st.__file__).parent/'payload'
 
     def test_resources(self):
-        self.assertEqual(len(FILES),49)
+        self.assertEqual(len(FILES),50)
         for name in ('KNOWLEDGE-CARDS-21-EXTENDED.json','SOURCE-NOTES-21.json'):
             self.assertIn(name,FILES)
         self.assertEqual(len(json.loads((self.data/'ENGLISH-RESEARCH-EVIDENCE.json').read_bytes())),10)

@@ -1,0 +1,32 @@
+[
+  {
+    "query_word_form": "车票",
+    "related_card_id": "Q15306266",
+    "related_card_title": "火车票",
+    "source_title": "铁路安全管理条例",
+    "source_code": "国务院令第639号",
+    "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=364",
+    "source_locator": "第六十四条",
+    "source_sha256": "ea9ae5aa3d86f8ca4f7359685cee902fff6dba1efb8263b6832a71becac05fcb",
+    "source_checked_at": "2026-12-29",
+    "source_published": "2013-08-17",
+    "source_effective": "2014-01-01",
+    "source_rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE",
+    "scope": "中国铁路语境的独立正式文书用词事实；仅为查找有关社区概念的线索，不认定规范同义、原卡词形、正式定义、官方对译、现行规则或法律适用。"
+  },
+  {
+    "query_word_form": "站台",
+    "related_card_id": "Q325358",
+    "related_card_title": "月台",
+    "source_title": "铁路安全管理条例",
+    "source_code": "国务院令第639号",
+    "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=364",
+    "source_locator": "第五十一条、第七十七条第（十六）项",
+    "source_sha256": "ea9ae5aa3d86f8ca4f7359685cee902fff6dba1efb8263b6832a71becac05fcb",
+    "source_checked_at": "2026-12-29",
+    "source_published": "2013-08-17",
+    "source_effective": "2014-01-01",
+    "source_rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE",
+    "scope": "中国铁路语境的独立正式文书用词事实；仅为查找有关社区概念的线索，不认定规范同义、原卡词形、正式定义、官方对译、现行规则或法律适用。"
+  }
+]

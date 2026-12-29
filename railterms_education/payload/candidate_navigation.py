@@ -16,15 +16,18 @@ NOTICE = "仅为公开教育知识卡的字面候选导航；不提供定义、�
 SUFFIXES = ("（中文编辑拟称）", "（跨来源中文教学名）", "（中文教学限定）")
 MAX_QUERY = 1000
 MAX_ITEMS = 8
+RELATED_FILE = "RELATED-CHINESE-EVIDENCE.json"
+RELATED_SHA = "3b2ead59c817ae5824f1df9aa46e373cf7ef036132439bab853cbffbc8fb667b"
+RAIL_QUALITY_SCOPE = re.compile(r"(?:铁路|铁道)\s*(?:(?:领域|行业)\s*)?(?:的\s*)?(?:(?:旅客(?:运输)?|客运|货物(?:运输)?|货运|运输(?:企业)?)\s*)?(?:(?:领域|行业|中)\s*)?(?:的\s*)?(?:[:：]\s*)?$")
 # These identify context or potential conflicts, never create search aliases.
 DOMAIN = re.compile(r"铁路|铁道|轨道交通|高铁|火车|列车|城轨|地铁|(?<![\w-])(?:railway|railways|railroad|railroads|rail transit|high-speed rail|train|trains|metro)(?![\w-])")
 DOMAIN_PREFIX = re.compile(r"^\s*(?:铁路术语|铁路学习|铁路词汇|轨道交通术语|中国铁路术语|英国铁路术语|欧盟铁路术语|eu railway terminology|eu railway terms|european union railway terminology|rail terminology|railway terminology|railway terms|rail transport terminology)\s*[:：]\s*")
 EU_CONTEXT = re.compile(r"欧盟|欧洲联盟|(?<![\w-])(?:eu|european union)(?![\w-])")
-NEG = re.compile(r"不要查|别查|不查|不问|不想查|不是|不指|不包括|不涉及|并非|而非|排除|除外|非铁路|不是铁路|(?<![\w-])(?:not|never|except|exclude|excluding|unrelated|non-rail|nonrail)(?![\w-])")
+NEG = re.compile(r"不要查|别查|不用查|无需查|不必查|不查|不问|不想查|(?<!是)不是|不指|不包括|不涉及|并非|而非|排除|除外|非铁路|不是铁路|(?<![\w-])(?:not|never|except|exclude|excluding|unrelated|non-rail|nonrail)(?![\w-])")
 OUT = re.compile(r"医疗|医学|肿瘤|病理|癌症|股票|证券|会计软件|电子游戏|电影|编程语言|软件开发|汽车发动机|公路汽车|飞行器|航空器|(?<![\w-])(?:medical|medicine|clinical|cancer|stock market|securities|automotive|car engine|highway|aircraft|video game|software development)(?![\w-])")
-OP = re.compile(r"如何(操作|维修|检修|安装|调试|旁路|绕过|破解|短接|设置|控制|设计)|怎么(操作|维修|检修|安装|调试|旁路|绕过|破解|短接|设置|控制|设计)|操作步骤|维修步骤|检修步骤|施工步骤|故障处置|参数设置|控制逻辑|布置方案|接线方法|参数阈值|(?<![\w-])(?:how to (?:operate|repair|install|configure|bypass|disable|wire|design)|step-by-step|wiring diagram|control logic|operating procedure)(?![\w-])")
+OP = re.compile(r"如何(操作|维修|检修|安装|调试|旁路|绕过|破解|短接|设置|控制|设计)|怎么(操作|维修|检修|安装|调试|旁路|绕过|破解|短接|设置|控制|设计)|怎样(操作|维修|检修|安装|调试|旁路|绕过|破解|短接|设置|控制|设计)|操作步骤|维修步骤|检修步骤|施工步骤|故障处置|参数设置|控制逻辑|布置方案|接线方法|参数阈值|(?<![\w-])(?:how to (?:operate|repair|install|configure|bypass|disable|wire|design)|step-by-step|wiring diagram|control logic|operating procedure)(?![\w-])")
 # Short Han forms need local word-like boundary evidence, not sentence whitelisting.
-LEFT_CUE = re.compile(r"(?:什么是|请问|想知道|想了解|谈到|提到|所谓|了解|解释|关于|查找|整理|学习|比较|对比|指的|指|以及|还有|和|与|及|或|的|是|说|看|为|叫|把|给|用|有|中|里|比如|例如|铁路|铁道|列车|轨道交通)$")
+LEFT_CUE = re.compile(r"(?:什么是|请问|想知道|想了解|谈到|提到|所谓|了解|解释|关于|查找|整理|学习|比较|对比|指的|指|以及|还有|和|与|及|或|的|是|说|看|为|叫|把|给|用|有|中|里|比如|例如|铁路|铁道|列车|轨道交通|地铁|城轨|高铁)$")
 RIGHT_CUE = re.compile(r"^(?:是什么|是什么意思|什么意思|有什么|有何|分别|是指|指什么|指的是|区别|不同|含义|意思|用途|概念|来源|为什么|怎么理解|如何理解|如何区分|能否|能不能|是否|介绍|解释|相关|常见|这个|这一|这种|这一类|的一|的|是|在|和|与|及|或|之间|呢|吗|为|指|被|有|会|能|等|属于|包括)")
 HAN = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
 # Single-word broad English labels cannot act as free-floating embedded retrieval signals
@@ -94,10 +97,56 @@ def edge_ok(text: str,start: int,end: int,form: str,scope: bool) -> tuple[bool,s
         return True,"short_han_local_boundary"
     return True,"complete_han_surface_embedded"
 
+def load_related_chinese(cards: dict[str,dict[str,Any]]) -> dict[str,dict[str,Any]]:
+    """Two reviewed independent Chinese word forms, not aliases of card vocabulary."""
+    path=Path(__file__).with_name(RELATED_FILE)
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("独立中文词形旁证资源缺失")
+    raw=path.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=RELATED_SHA:
+        raise ValueError("独立中文词形旁证校验失败")
+    def unique(pairs):
+        obj={}
+        for k,v in pairs:
+            if k in obj:raise ValueError("独立中文词形旁证重复字段")
+            obj[k]=v
+        return obj
+    rows=json.loads(raw,object_pairs_hook=unique)
+    approved={"车票":("Q15306266","火车票","train ticket","第六十四条"),
+              "站台":("Q325358","月台","railway platform","第五十一条、第七十七条第（十六）项")}
+    fields={"query_word_form","related_card_id","related_card_title","source_title","source_code","source_url","source_locator","source_sha256","source_checked_at","source_published","source_effective","source_rights_basis","scope"}
+    if not isinstance(rows,list) or len(rows)!=len(approved):
+        raise ValueError("独立中文词形旁证数量错误")
+    found={};seen=set()
+    registered={norm(v) for c in cards.values() for _,v in forms(c)}
+    for row in rows:
+        if not isinstance(row,dict) or set(row)!=fields or any(not isinstance(v,str) or not v for v in row.values()):
+            raise ValueError("独立中文词形旁证字段错误")
+        word=row["query_word_form"]
+        if word not in approved or word in seen:raise ValueError("独立中文词形旁证词头错误")
+        seen.add(word)
+        cid,zh,en,loc=approved[word]
+        if (row["related_card_id"],row["related_card_title"],row["source_locator"])!=(cid,zh,loc):
+            raise ValueError("独立中文词形旁证定位错误")
+        if row["source_url"]!="https://xzfg.moj.gov.cn/front/law/detail?LawID=364" or row["source_code"]!="国务院令第639号" or row["source_title"]!="铁路安全管理条例" or row["source_sha256"]!="ea9ae5aa3d86f8ca4f7359685cee902fff6dba1efb8263b6832a71becac05fcb" or row["source_checked_at"]!="2026-12-29" or row["source_published"]!="2013-08-17" or row["source_effective"]!="2014-01-01" or row["source_rights_basis"]!="OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE" or "不认定规范同义" not in row["scope"]:
+            raise ValueError("独立中文词形旁证来源或范围错误")
+        if word in registered or "铁路"+word in registered:
+            raise ValueError("独立中文词形旁证与原卡索引冲突")
+        if cid in cards:
+            c=cards[cid]
+            if (c["zh_display"],c["en_original"],c["source_license"])!=(zh,en,"CC0-1.0"):
+                raise ValueError("独立中文词形旁证原卡错误")
+            found[word]=row
+        elif len(cards)==497:
+            raise ValueError("独立中文词形旁证缺少目标卡")
+    return found
+
+
 class Navigator:
     def __init__(self,cards: list[dict[str,Any]]):
         self.cards={c["card_id"]:c for c in cards}
         self.index=[(cid,k,v,re.compile(re.escape(norm(v)))) for cid,c in self.cards.items() for k,v in forms(c)]
+        self.related_chinese=load_related_chinese(self.cards)
 
     @staticmethod
     def result(status: str,reason: str,items: list|None=None) -> dict:
@@ -136,6 +185,21 @@ class Navigator:
                     weak.append(boundary);continue
                 matches.append((m.start(),m.end(),cid,k,v,boundary))
         if not matches:
+            # A separate, complete railway-context source word form can lead to a
+            # related community card without changing its name, rights, or index.
+            word=body
+            offset=0
+            if word.startswith("铁路") and word[2:] in self.related_chinese:
+                word=word[2:];offset=2
+            if word in self.related_chinese:
+                if not scope or eu or gb:
+                    return self.result("CLARIFY","请明确中国铁路语境；独立中文词形旁证不是通用同义词或跨法域对译。")
+                row=self.related_chinese[word];c=self.cards[row["related_card_id"]]
+                item={k:c[k] for k in ("card_id","zh_display","en_original","scope","zh_name_basis","source_license","source_links","license_url","attribution_and_changes")}
+                item["independent_related_chinese"]=dict(row)
+                item["matches"]=[{"matched_field":"independent_related_chinese","source_form":word,"normalized_body_span":[offset,len(body)],"evidence":"RELATED_WORD_FORM_ONLY"}]
+                item["evidence_label"]="RELATED_WORD_FORM_ONLY"
+                return self.result("LEXICAL_CANDIDATE","独立中文文书词形仅提示可核对相关社区卡；不是原卡正式词形、规范同义或审定对译。请核对来源语境，不据此作法律或业务判断。",[item])
             if "short_han_needs_rail_context" in weak:
                 return self.result("CLARIFY","短中文词形需确认铁路教育语境；请明确术语或启用铁路上下文。")
             if "short_han_uncertain_boundary" in weak or "broad_single_word_context" in weak:
@@ -161,6 +225,9 @@ class Navigator:
             (gb and any((self.cards[c].get("source_region")=="CN" or self.cards[c]["scope"].startswith("中国原刊")) for c in groups)) or
             (eu and any(self.cards[c].get("source_region")=="GB" or (self.cards[c].get("source_region")=="CN" or self.cards[c]["scope"].startswith("中国原刊")) for c in groups))):
             return self.result("CLARIFY","明确地区与候选来源语境不一致，须先确认地区。")
+        # A bare original research term must not be generalized to mainline railway service.
+        if any(m[2]=="10.12677/ojtt.2023.122014#term-service-quality" and m[4]=="服务质量" and RAIL_QUALITY_SCOPE.search(body[:m[0]]) for m in maximal):
+            return self.result("CLARIFY","原刊“服务质量”仅限该地铁研究语境，不是铁路服务质量通用概念。可按需求查询本库完整词形“铁路旅客运输服务质量”或“铁路货物运输服务质量”；不自动认定同义，复合问题请拆分。")
         # Rank evidence strength then longer full literal; stable first mention
         # and ID for ties. No numeric probabilities or auto-choice.
         strength={"LITERAL_EXACT_QUERY":0,"LITERAL_EMBEDDED":1,"LITERAL_LOCAL_BOUNDARY":2}
@@ -204,7 +271,7 @@ def main() -> int:
         else:print(json.dumps({"status":"DATA_ERROR","reason":str(e),"items":[]},ensure_ascii=False))
         return 2
     def find_education_candidates(query: str,rail_context: bool=False)->dict[str,Any]:
-        """字面导航铁路术语参考卡。rail_context仅在调用者明确铁路教育背景时设true；欧盟卡仅在问题明确包含欧盟/EU/European Union时纳入；返回候选及来源，非定义/专业/操作答案。选定社区英文标签只在明确铁路语境下完整词形查找，非审定对译。"""
+        """字面导航铁路术语参考卡。rail_context仅在调用者明确铁路教育背景时设true；欧盟卡仅在问题明确包含欧盟/EU/European Union时纳入；返回候选及来源，非定义/专业/操作答案。选定社区英文标签只在明确铁路语境下完整词形查找，非审定对译；独立中文相关词形旁证仅在明确中国铁路语境下提供 related 候选，非规范同义或原卡词形。"""
         return nav.search(query,rail_context)
     if args.find is not None:
         print(json.dumps(find_education_candidates(args.find,args.rail_context),ensure_ascii=False,indent=2))

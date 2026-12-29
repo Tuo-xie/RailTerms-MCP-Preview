@@ -1,0 +1,28 @@
+[
+  {
+    "card_id": "CN-PARCELDOC-01",
+    "zh_display": "包裹票",
+    "en_original": "",
+    "explanation": "在铁路包裹承运的文献语境中，表示包裹运输事项的一类票据称谓。",
+    "distinction": "行李票关注行李运输；包裹运输指服务类别，不是票据本身；一般运单及铁路提单属于其他单证概念，不能据名称将它们互认为同义。",
+    "scope": "一般铁路术语参考；历史法律文献词形，不据此认定现行票据或正式定义，不作办理服务、法律或业务依据。",
+    "zh_name_basis": "正式法律文献实际中文词形；非官方术语定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "source_region": "CN",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_links": [
+      {
+        "label": "国家铁路局信息公开页面（2015年修正法律文本）",
+        "url": "https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/fl/202111/t20211111_261214.shtml"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "source_locator": "2015年修正《中华人民共和国铁路法》第十一条第二段（网页L74）",
+    "attribution_and_changes": "《中华人民共和国铁路法》（2015年4月24日第二次修正），国家铁路局信息公开页面载中国政府网来源，页面生成日期2015-05-29、文号无；不将网页生成日或URL目录年份视为文本公布/施行日期，不对当前效力作判断。第十一条第二段原词形，与行李票、货物运单分别列示；不是独立术语定义。仅正式法律文献短词形和著录信息，著作权法第五条第一项不扩及标准、新闻或第三方素材。独立通识解释，不转录法律正文，不说明实际票据办理、赔偿、价格、法定效力或业务建议。核验日2026-12-29。"
+  }
+]

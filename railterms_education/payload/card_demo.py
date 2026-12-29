@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 import unicodedata
 from typing import Any
 
@@ -17,7 +18,7 @@ THIRD_DIGEST = "ddeb01fdc8d76709e9fa3696b71c052598cd35d41451fa8021ebce20d3170dc2
 FOURTH_FILENAME = "KNOWLEDGE-CARDS-4.md"
 FOURTH_DIGEST = "1322b82458d9e5373867470afd370b95bfc720f041a361fa04420e461f72ab98"
 FIFTH_FILENAME = "KNOWLEDGE-CARDS-5-GB.md"
-FIFTH_DIGEST = "ec9f9161db71286a476b7ebc58b4b99bfce917a6d564640114181789ae6c84d6"
+FIFTH_DIGEST = "4e0ce95b252aeee98babe350f64282f32b994ac82cd90fc89ba4faad98f2a3b1"
 SIXTH_FILENAME = "KNOWLEDGE-CARDS-6.md"
 SIXTH_DIGEST = "786cca3d9b2d4450692446bd513436f7f071590f252bacc43235dd88abbfcb58"
 SEVENTH_FILENAME = "KNOWLEDGE-CARDS-7.md"
@@ -741,7 +742,7 @@ def _cn_infra_bridge_logistics_cards(section: str) -> list[dict[str, Any]]:
 
 
 EXTENDED_FILENAME = "KNOWLEDGE-CARDS-16-EXTENDED.json"
-EXTENDED_DIGEST = "ace765fb05b2ed99a6291c14572505dd06c50f3f14822e51978e3d6b3fa59543"
+EXTENDED_DIGEST = "bb53252423d77557d651fad70c44d5c5d78aa1f100fbaeb3ba01846b41c076ac"
 
 
 def _unique_json_pairs(pairs):
@@ -806,7 +807,7 @@ def _extended_cards(filename=EXTENDED_FILENAME, digest=EXTENDED_DIGEST, count=58
 SUPPLEMENT_FILE = "ENGLISH-RESEARCH-EVIDENCE.json"
 SUPPLEMENT_SHA = "367c4c1b7bfc2459fe8dd253ff2935418c2a79995f36990a1ea35f3cd1c09b07"
 NEW_FILE = "KNOWLEDGE-CARDS-17-EXTENDED.json"
-NEW_SHA = "1c85f0a85e74def3fb6411ec33046a9a723c43a322521c36c25a8338c03b8790"
+NEW_SHA = "72ec4b254abdd29cfc770a2ee8de62a8ac0c94648488f574128842a1c848c572"
 
 def _research_evidence(cards):
     path = Path(__file__).with_name(SUPPLEMENT_FILE)
@@ -956,6 +957,61 @@ def load_cards() -> list[dict[str, Any]]:
     if loss_card["explanation"] != "针对行李运输中出现损失或相关异常情况而形成的一类记录性凭证。":
         raise ValueError("Unexpected prior explanation for CN-SVC3-03")
     loss_card["explanation"] = "针对铁路行李运输中行李受损、遗失或运输延误情形的一类记录性凭证。"
+    # 0.1.10 exact expected-value provenance overlay; retain historical bytes.
+    overlay = Path(__file__).with_name("SOURCE-NOTES-22.json")
+    if overlay.is_symlink() or not overlay.is_file():
+        raise ValueError("Missing source notes 22")
+    raw = overlay.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "6b18818f62f87ef8eaa6265766b7f7e33a348e4c6ba583349fc10514f1e80ee6":
+        raise ValueError("Source notes 22 digest mismatch")
+    guards = json.loads(raw, object_pairs_hook=_unique_json_pairs)
+    if not isinstance(guards, list) or len(guards) != 11:
+        raise ValueError("Unexpected source notes 22 length")
+    seen = set()
+    for g in guards:
+        if set(g) != {"card_id", "field", "expected", "replacement"} or g["field"] != "attribution_and_changes":
+            raise ValueError("Unexpected provenance guard")
+        key = g["card_id"]
+        if key in seen or key not in index or index[key][g["field"]] != g["expected"]:
+            raise ValueError("Unexpected prior provenance")
+        index[key][g["field"]] = g["replacement"]
+        seen.add(key)
+    cards += _extended_cards("KNOWLEDGE-CARDS-22-EXTENDED.json", "62bfc9308e946044e7679e3f0e88f11372a93094fff7a8ef779d547680cb20ab", 11)
+    cards += _extended_cards("KNOWLEDGE-CARDS-23-EXTENDED.json", "d0f5f4b8ad616dbe5433e423ae403f82b13031b45af6716fe00f19ae89fe97a6", 11)
+    cards += _extended_cards("KNOWLEDGE-CARDS-24-EXTENDED.json", "62e9318cbe1da472e7e3465897a1cd5ea801666431268b2ed8db7076425306b6", 4)
+    # Private N/O: exact guarded provenance only, after all original overlays.
+    notes25 = Path(__file__).with_name("SOURCE-NOTES-25.json")
+    if notes25.is_symlink() or not notes25.is_file():
+        raise ValueError("Missing source notes 25")
+    raw25 = notes25.read_bytes()
+    if hashlib.sha256(raw25).hexdigest() != "8ba9fad0ff6a66adb8d833663b0847d29e1948d76e7bdfd65e8fa07ace3cbaba":
+        raise ValueError("Source notes 25 digest mismatch")
+    guards25 = json.loads(raw25, object_pairs_hook=_unique_json_pairs)
+    if not isinstance(guards25, list) or len(guards25) != 6:
+        raise ValueError("Unexpected source notes 25 length")
+    idx25 = {c["card_id"]: c for c in cards}
+    seen25 = set()
+    allowed25 = {("CN-STAT4-02", "source_locator"), ("CN-STAT4-02", "attribution_and_changes"),
+                  ("CN-STAT3-04", "source_locator"), ("CN-STAT3-04", "attribution_and_changes"),
+                  ("CN-STAT3-04", "source_context_links"), ("CN-CORE-14", "attribution_and_changes")}
+    for g in guards25:
+        if set(g) != {"card_id", "field", "expected", "replacement"}:
+            raise ValueError("Unexpected source notes 25 guard")
+        k = (g["card_id"], g["field"])
+        if k not in allowed25 or k in seen25 or idx25[k[0]][k[1]] != g["expected"]:
+            raise ValueError("Unexpected prior source notes 25")
+        idx25[k[0]][k[1]] = g["replacement"]
+        seen25.add(k)
+    if seen25 != allowed25:
+        raise ValueError("Incomplete source notes 25")
+    cards += _extended_cards("KNOWLEDGE-CARDS-25-EXTENDED.json", "b916117cfab26e4cc2be2a7e8cca5a5a57f2bdff7516d7dd60fc1851956facca", 1)
+    cards += _extended_cards("KNOWLEDGE-CARDS-26-EXTENDED.json", "2d1d77d9a63dd0fce8ed6390082fb2f6909600653e23410a1b79a74033ddfdbc", 5)
+    cards += _extended_cards("KNOWLEDGE-CARDS-27-EXTENDED.json", "72bb6d7c5f172be99e3638f73e8ad8c41c49711cd033a7188f33bc617c66337f", 1)
+    cards += _extended_cards("KNOWLEDGE-CARDS-28-EXTENDED.json", "f32dcd816453be89f6602d920a6562f8902a3d4f16ff1980fc31d63fedbed369", 3)
+    cards += _extended_cards("KNOWLEDGE-CARDS-29-EXTENDED.json", "4e2cc8058f42c35d34b46c787d9f787ac0ee5d569a82f8e63dd17639eac57948", 5)
+    cards += _extended_cards("KNOWLEDGE-CARDS-30-EXTENDED.json", "27bf9551a1c0f8520330e82258a3803c89aef36fbe0d58e6364f882b9d5ddc4c", 2)
+    if len(cards) != 459 or len({c["card_id"] for c in cards}) != 459:
+        raise ValueError("Card count or ID mismatch")
     _research_evidence(cards)
     return cards
 
@@ -980,11 +1036,17 @@ def lookup_cards(cards: list[dict[str, Any]], query: str) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查询416张铁路术语参考卡", allow_abbrev=False)
+    parser = argparse.ArgumentParser(description="离线查询459张铁路术语参考卡", allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--lookup", metavar="QUERY")
     modes.add_argument("--stdio", action="store_true", help="显式启动独立教育知识卡 MCP")
     args = parser.parse_args()
+    # CLI JSON is UTF-8 even when redirected under a legacy Windows code page.
+    # Do not alter the stdio MCP transport's own encoding.
+    if args.lookup is not None:
+        configure = getattr(sys.stdout, "reconfigure", None)
+        if configure is not None:
+            configure(encoding="utf-8", errors="strict")
     cards = load_cards()
 
     def lookup_education_card(query: str) -> dict[str, Any]:

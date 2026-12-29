@@ -30,7 +30,7 @@ async def main():
     news=next(x for x in r[18]["items"] if x["reference_code"]==NEWS_CODE)
     assert news["rights_basis"]=="PUBLIC_METADATA_REFERENCE_ONLY" and news["status_at_check"]=="UNKNOWN" and "不主张新闻正文再分发授权" in news["notes"]
     assert r[19]["status"]=="NOT_FOUND"
-    assert not any(x["reference_code"]==STAT_CODE for x in r[20]["items"])
+    assert any(x["reference_code"]==STAT_CODE and x["relation"]=="EXACT_WORD_FORM" and "第14项" in x["locator"] for x in r[20]["items"])
     e=await call("railterms-lookup","lookup_education_card",[{"query":BILINGUAL},{"query":"市域（郊）铁路"},{"query":"regional suburban railway"}])
     c=e[0]["items"][0];assert c["card_id"]=="CN-LINE2-03" and c["en_original"]=="" and e[1]["items"]==[c] and e[2]["status"]=="NOT_FOUND"
     assert c["independent_research_english"]["source"]["doi"]=="10.12677/mos.2025.147529"
@@ -45,6 +45,9 @@ async def main():
         for row in a["items"]:
             if row["reference_code"]==STAT_CODE:
                 note=row["notes"]
+                if row["term_id"]=="CN-STAT2-03":
+                    assert "2024-08-28" in note and "2024-08-20" in note and "国统制〔2024〕131号" in note
+                    continue
                 assert "2024-08-28公开" in note and "2024-08-20签发" in note and "2024-08-29" not in note
                 assert "有效期至2027年7月" in note and "国统制〔2024〕131号" in note
     extra=await call("railterms-lookup","lookup_education_card",[{"query":"CN-STAT4-01"},{"query":"CN-STAT4-02"},{"query":"CN-STAT4-05"}])

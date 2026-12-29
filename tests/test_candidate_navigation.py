@@ -99,7 +99,7 @@ class CandidateTests(unittest.TestCase):
         self.check("", "NOT_FOUND")
         self.check("铁"*1001,"INVALID_QUERY")
     def test_exact_is_unchanged(self):
-        self.assertEqual(len(self.cards),416)
+        self.assertEqual(len(self.cards),459)
         self.assertEqual(card_demo.lookup_cards(self.cards,"轨道电路")["status"],"EDUCATION_CARD")
         self.assertEqual(card_demo.lookup_cards(self.cards,"我想了解轨道电路")["status"],"NOT_FOUND")
     def test_actual_cli(self):
@@ -335,8 +335,8 @@ class CandidateTests(unittest.TestCase):
             rejected()
 
     def test_new_325_scope_count(self):
-        self.assertEqual(len(self.cards),416)
-        self.assertEqual(len({c["card_id"] for c in self.cards}),416)
+        self.assertEqual(len(self.cards),459)
+        self.assertEqual(len({c["card_id"] for c in self.cards}),459)
 
     def test_actual_stdio_sdk(self):
         from mcp import ClientSession,StdioServerParameters

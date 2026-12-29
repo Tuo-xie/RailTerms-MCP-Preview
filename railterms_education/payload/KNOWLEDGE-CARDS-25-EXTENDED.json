@@ -1,0 +1,28 @@
+[
+  {
+    "card_id": "CN-PAXCAT-02",
+    "zh_display": "动车组列车",
+    "en_original": "",
+    "explanation": "在铁路旅客运输语境中，指使用动车组承担旅客运输的一类列车称谓。",
+    "distinction": "动车组侧重车辆组成的列车单元，动车组列车在本来源中侧重旅客列车的类别称呼，与普通旅客列车相对列举；本来源未独立界定两类，不直接等同于高速铁路或某种速度、票种、席位和服务，不判断具体列车分类。",
+    "scope": "中国大陆铁路及公共出行文书中的词形与一般通识参考；非官方审定术语、正式法律定义、资格认定、业务、实际设施、运行或安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立教育简释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式文书原文",
+        "url": "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客运输规程》，交通运输部令2022年第37号；2022-11-01通过、2022-11-03公布、2022-11-17官网公开、2023-01-01施行。第三章第十四条第一款实际使用该中文词形，与普通旅客列车并列；并非专门定义条款。同《中华人民共和国著作权法（2020年修正）》第五条第一项的官方法律文件排除依据，只取正式文书词形和出处，不扩及标准、新闻、第三方素材或其他网页；释义和辨析为独立原创通识概括，适用CC BY 4.0；不转录条文，不涉及资格、席位、业务安排、技术或运行信息，不判断现行效力。核对日期2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第三章第十四条第一款",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  }
+]

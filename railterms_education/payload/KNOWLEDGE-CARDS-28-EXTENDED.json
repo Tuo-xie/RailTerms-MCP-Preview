@@ -1,0 +1,87 @@
+[
+  {
+    "en_original": "",
+    "scope": "一般铁路术语参考；仅正式政策文书词形及通识概念，非官方审定术语、标准正文、现行政策判断或实际旅游产品、业务、票价、资格、场站布局、设施配置、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "source_region": "CN",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "card_id": "CN-TOUR-06",
+    "zh_display": "旅馆列车",
+    "explanation": "铁路旅游产品中，以住宿体验为主题的列车产品称谓。",
+    "distinction": "属于旅游专列的文旅产品语境；夜间卧铺列车强调夜间旅行及卧铺，并非旅游产品同义词。来源列举产品称谓而未给出定义、实际服务或设施条件。",
+    "source_links": [
+      {
+        "label": "交通运输部政府信息公开原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202006/t20200630_3319970.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "source_locator": "四、（十）（原文L119）",
+    "attribution_and_changes": "交通运输部等六单位：《关于促进交通运输与旅游融合发展的若干意见》，交规划发〔2017〕24号，官网公开日期2017-07-18；四（十）独立词形。日期仅为网页明确公开日期，未核到单独签发或实施日。正式行政文书的短词形出处参照著作权法第五条第一项，仅保留词头、定位及权利依据；不扩及标准、新闻、网站素材或其他第三方内容。解释、辨析独立撰写，不转录政策正文、图表或技术要求，不断言效力。核验日2026-12-29。"
+  },
+  {
+    "en_original": "",
+    "scope": "一般铁路术语参考；仅正式政策文书词形及通识概念，非官方审定术语、标准正文、现行政策判断或实际旅游产品、业务、票价、资格、场站布局、设施配置、设计、维修、运行及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "source_region": "CN",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "card_id": "CN-HUBCAT-01",
+    "zh_display": "综合客运枢纽",
+    "explanation": "综合交通运输语境中，把不同客运方式的出行联系组织在同一枢纽概念下的称谓。",
+    "distinction": "涵盖多种客运方式，不限铁路；与铁路枢纽侧重铁路联系、枢纽车站侧重单座车站、综合客运枢纽出行服务侧重服务概念不同。不据名称判断具体地点、等级、场站配置或换乘方式。",
+    "source_links": [
+      {
+        "label": "交通运输部政府信息公开原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202610/t20261023_4226569.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "source_locator": "（六）标题（原文L157）",
+    "attribution_and_changes": "交通运输部等八单位印发《综合交通枢纽发展“十五五”规划》的通知，交规划发〔2026〕118号，2026-09-10成文，官网公开2026-10-23；（六）标题独立词形。正式行政文书的短词形出处参照著作权法第五条第一项，仅保留词头、定位及权利依据；不扩及标准、新闻、网站素材或其他第三方内容。解释、辨析独立撰写，不转录政策正文、图表或技术要求，不断言效力。核验日2026-12-29。"
+  },
+  {
+    "card_id": "CN-LOGPROD-01",
+    "zh_display": "铁路快捷货运产品",
+    "en_original": "",
+    "explanation": "规划文书中对强调及时送达需求的一类铁路货物运输服务产品的概括性称谓。",
+    "distinction": "原规划以高铁快运作为该类产品的举例；不将其与所有铁路货运产品、高铁快递或高铁快运发送量、周转量等统计指标当作同一概念。本来源未独立下定义，不据此认定正式分类、具体服务或承诺。",
+    "scope": "中国大陆公开规划文书中的词形与通识教育浅释；非官方审定术语、正式法律或标准定义、现行政策、业务、运输实施、费用、技术、安全或操作依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立教育浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "交通运输部公开规划全文",
+        "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202201/t20220119_3637245.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "《国务院关于印发“十四五”现代综合交通运输体系发展规划的通知》，国发〔2021〕27号；通知2021-12-09落款、交通运输部公开页2022-01-19，第六章第二节（构建高效货运服务系统）原词。另见《中华人民共和国国民经济和社会发展第十四个五年规划和2035年远景目标纲要》第十二章第二节（2021-03-13网信办官方站转载新华社全文）。仅记录文书词形与出处及独立浅释，权利字段作来源依据导航，不认定所有文书、转载内容或第三方素材开放授权，不转录正文，不推断现行政策。核验日期2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第六章第二节（构建高效货运服务系统）",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "纲要全文公开转载（独立词形旁证）",
+        "url": "https://www.cac.gov.cn/2021-03/13/c_1617210747414735.htm"
+      }
+    ],
+    "source_context_notice": "另一规划文书仅证明词形，非官方定义或当前政策效力。"
+  }
+]

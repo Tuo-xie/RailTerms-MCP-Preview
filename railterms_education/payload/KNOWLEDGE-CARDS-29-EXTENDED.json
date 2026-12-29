@@ -1,0 +1,163 @@
+[
+  {
+    "en_original": "",
+    "scope": "一般铁路术语参考；仅文书词形与抽象组织类别，不是官方审定术语或法律、标准定义；不提供具体机构名录、所在地、职责权限、流程、资格认定、法律或业务指导及安全运行依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "source_region": "CN",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "card_id": "CN-ORG-01",
+    "zh_display": "铁路运输企业",
+    "explanation": "铁路运输服务语境下，提供铁路运输业务的企业类别称谓。",
+    "distinction": "与行政监管部门不同，指企业类别；英国词卡铁路运输经营主体系特定国外语境的编辑译名，不能自动视为同一法律概念或官方对译。",
+    "source_links": [
+      {
+        "label": "政府信息公开原文",
+        "url": "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "现行规章库目录",
+        "url": "https://xxgk.mot.gov.cn/2020/gz/index_4.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "source_locator": "第一条、第三条（L102、106）",
+    "attribution_and_changes": "铁路旅客运输规程，交通运输部令2022年第37号；2022-11-03公布，2022-11-17政府信息公开页公开，2023-01-01施行；现行规章库目录佐证。第一条、第三条（L102、106）独立词形。正式行政文书短词形出处参照著作权法第五条第一项；仅保留词头、定位、出版及权利依据，不扩及标准、新闻、网站素材或第三方内容。原创浅释、辨析，不转录正文或图表。不作现行法律适用判断。核验日2026-12-29。"
+  },
+  {
+    "en_original": "",
+    "scope": "一般铁路术语参考；仅文书词形与抽象组织类别，不是官方审定术语或法律、标准定义；不提供具体机构名录、所在地、职责权限、流程、资格认定、法律或业务指导及安全运行依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "source_region": "CN",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "card_id": "CN-ORG-02",
+    "zh_display": "铁路监管部门",
+    "explanation": "铁路运输服务质量文书语境中，对相关行政监管机构的统称。",
+    "distinction": "是行政机构的概括称谓，不是铁路运输企业，也不同于以地区类别命名的下位机构称谓。这里只标识原文用词与类别，不列具体机构、不解释职权。",
+    "source_links": [
+      {
+        "label": "政府信息公开原文",
+        "url": "https://xxgk.mot.gov.cn/gz/202305/t20230519_3829907.html"
+      },
+      {
+        "label": "现行规章库目录",
+        "url": "https://xxgk.mot.gov.cn/2020/gz/index_3.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "source_locator": "第四条第二款（L55）",
+    "attribution_and_changes": "铁路运输服务质量监督管理办法，交通运输部令2023年第5号；2023-05-08公布，2023-05-22政府信息公开页公开，2023-07-01施行；现行规章库目录佐证。第四条第二款（L55）独立词形。正式行政文书短词形出处参照著作权法第五条第一项；仅保留词头、定位、出版及权利依据，不扩及标准、新闻、网站素材或第三方内容。原创浅释、辨析，不转录正文或图表。不作现行法律适用判断。核验日2026-12-29。"
+  },
+  {
+    "en_original": "",
+    "scope": "一般铁路术语参考；仅文书词形与抽象组织类别，不是官方审定术语或法律、标准定义；不提供具体机构名录、所在地、职责权限、流程、资格认定、法律或业务指导及安全运行依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "source_region": "CN",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "card_id": "CN-ORG-03",
+    "zh_display": "地区铁路监督管理局",
+    "explanation": "铁路监管部门这一统称之下的地区层面行政机构类别称谓。",
+    "distinction": "指文书采用的一类机构名称，不是所有铁路监管部门的同义词，也不是铁路运输企业名称；不说明任何具体机构、地区、权限或业务事项。",
+    "source_links": [
+      {
+        "label": "政府信息公开原文",
+        "url": "https://xxgk.mot.gov.cn/gz/202305/t20230519_3829907.html"
+      },
+      {
+        "label": "现行规章库目录",
+        "url": "https://xxgk.mot.gov.cn/2020/gz/index_3.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "source_locator": "第四条（L53、55）",
+    "attribution_and_changes": "铁路运输服务质量监督管理办法，交通运输部令2023年第5号；2023-05-08公布，2023-05-22政府信息公开页公开，2023-07-01施行；现行规章库目录佐证。第四条（L53、55）独立词形。正式行政文书短词形出处参照著作权法第五条第一项；仅保留词头、定位、出版及权利依据，不扩及标准、新闻、网站素材或第三方内容。原创浅释、辨析，不转录正文或图表。不作现行法律适用判断。核验日2026-12-29。"
+  },
+  {
+    "en_original": "",
+    "scope": "一般铁路术语参考；仅文书词形与抽象组织类别，不是官方审定术语或法律、标准定义；不提供具体机构名录、所在地、职责权限、流程、资格认定、法律或业务指导及安全运行依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "source_region": "CN",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "card_id": "CN-ORG-04",
+    "zh_display": "旅游列车运营企业",
+    "explanation": "铁路旅游政策文书中，与旅游列车产品经营相关的企业类别称谓。",
+    "distinction": "聚焦旅游列车产品经营语境，不等同所有铁路运输企业，也不能据此认定具体企业具有某种运输资格、经营权限或服务承诺。",
+    "source_links": [
+      {
+        "label": "政府信息公开原文",
+        "url": "https://www.mofcom.gov.cn/zfxxgk/gkml/art/2025/art_bf87a0e36f5546e9a0dd62235eb5afb5.html"
+      },
+      {
+        "label": "文旅部同文公开",
+        "url": "https://zwgk.mct.gov.cn/zfxxgkml/ghjh/202502/t20250211_958380.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "source_locator": "二、（二）；五、（十二）（商务部原文L51、71）",
+    "attribution_and_changes": "关于增开银发旅游列车 促进服务消费发展的行动计划，商服贸函〔2025〕11号；2025-01-16文书落款，商务部政府信息公开页标注2025-01-23公开，文旅部同文2025-02-11公开。未核单独生效日及当前政策效力。二、（二）；五、（十二）（商务部原文L51、71）独立词形。正式行政文书短词形出处参照著作权法第五条第一项；仅保留词头、定位、出版及权利依据，不扩及标准、新闻、网站素材或第三方内容。原创浅释、辨析，不转录正文或图表。不作现行法律适用判断。核验日2026-12-29。"
+  },
+  {
+    "card_id": "CN-LOGPROD-02",
+    "zh_display": "铁路冷链运输",
+    "en_original": "",
+    "explanation": "冷链物流中以铁路作为运输方式的一类货物运输服务。",
+    "distinction": "冷链是更广的物流服务概念，冷藏车是车辆类别，鲜活、易腐货物描述货物本身属性；这些概念不等同于铁路冷链运输这一服务类别。来源规划未给出该词独立定义，不据此认定具体服务、货物分类或要求。",
+    "scope": "中国大陆公开政策文书词形及一般通识教育浅释；非官方审定术语、标准定义、现行政策或实际运输、技术、作业、安全与操作依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立教育浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "国务院公开文书（生态环境部转载）",
+        "url": "https://www.mee.gov.cn/zcwj/gwywj/202112/t20211213_963894.shtml"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "《国务院办公厅关于印发“十四五”冷链物流发展规划的通知》，国办发〔2021〕46号，2021-11-26落款、2021-12-12中国政府网发布，北京市政府网站明确记载发布日期同日；生态环境部2021-12-13转载。规划五（三）原词。发改经贸〔2019〕352号《关于推动物流高质量发展促进形成强大国内市场的意见》四（九）为另一公开词形出处。仅记录文书短词形、出处及独立浅释，权利字段用于来源依据导航，不认定整个文书、转载材料或第三方素材的再分发授权；未转录正文，不推断现行效力。核验日期2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "五（三）发展冷链多式联运",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "中国政府网原发布",
+        "url": "https://app.www.gov.cn/govdata/gov/202112/12/479280/article.html"
+      },
+      {
+        "label": "北京市政府公开信息（日期核对）",
+        "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202112/t20211213_2559362.html"
+      },
+      {
+        "label": "2019发改委公开文书词形旁证",
+        "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/201903/t20190301_962405.html"
+      }
+    ],
+    "source_context_notice": "其他公开文书仅用于词形和日期核对；不作正式定义、适用性或实际运用依据。"
+  }
+]

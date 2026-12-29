@@ -1,0 +1,147 @@
+[
+  {
+    "card_id": "CN-PAXSITE-01",
+    "zh_display": "乘降所",
+    "en_original": "",
+    "explanation": "铁路客运语境中，用于指称旅客上下车地点的一类称谓。",
+    "distinction": "区别铁路车站这一整合性实体概念和月台这一空间概念；本来源并未对乘降所作独立定义，也不由此推断任一地点的状态、设施、服务或办理条件。",
+    "scope": "中国大陆铁路与公共出行文书中的词形和一般通识参考；非官方审定术语、正式法律定义、实际地点、设施配置、业务规则、运行或安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立教育简释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式文书原文",
+        "url": "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221125_3714804.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客车票实名制管理办法》，交通运输部令2022年第39号；2022-11-15通过、2022-11-18公布、2022-11-25官网公开、2023-01-01施行。第二十一条实际使用该中文词形，仅作客运文书中的地点类别词形依据，不解释实名查验规则、具体地点或配置。正式法律文件词形依据中国著作权法第五条第一项，不扩及标准、新闻、第三方素材或网站其他内容；原创通识释义和辨析适用CC BY 4.0，不转录条文，不判断现行效力。核对日期2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第二十一条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAXDOC-02",
+    "zh_display": "车厢号",
+    "en_original": "",
+    "explanation": "用于区分旅客列车中不同车厢的编号信息。",
+    "distinction": "与车次、席别和席位号分别表示不同类别的信息；本来源未作独立定义，不引申真实编号、列车编排、席位分配或使用规则。",
+    "scope": "中国大陆铁路与公共出行文书中的词形和一般通识参考；非官方审定术语、正式法律定义、实际地点、设施配置、业务规则、运行或安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立教育简释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式文书原文",
+        "url": "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客运输规程》，交通运输部令2022年第37号；2022-11-01通过、2022-11-03公布、2022-11-17官网公开、2023-01-01施行。第四条及第二十、三十、三十一条均实际使用该中文词形，仅作票面通用信息词形依据，不提供真实列车、车厢或席位、具体票务规则。正式法律文件词形依据中国著作权法第五条第一项，不扩及标准、新闻、第三方素材或网站其他内容；原创通识释义和辨析适用CC BY 4.0，不转录条文，不判断现行效力。核对日期2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第四条；第二十条；第三十、三十一条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-LINECAT-01",
+    "zh_display": "营业线",
+    "en_original": "",
+    "explanation": "铁路运输文书中，按运输营业属性指称的铁路线路概念。",
+    "distinction": "区别作为车站类别称谓的铁路营业站、作为长度统计指标的铁路营业里程及按用途称呼的正线；本来源不单独定义该词，不认定实际线路营业状态、线路划分、技术规则或具体运行。",
+    "scope": "中国大陆铁路与公共出行文书中的词形和一般通识参考；非官方审定术语、正式法律定义、实际地点、设施配置、业务规则、运行或安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立教育简释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式文书原文",
+        "url": "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客运输规程》，交通运输部令2022年第37号；2022-11-01通过、2022-11-03公布、2022-11-17官网公开、2023-01-01施行。第五十条实际使用该中文词形，仅作运输营业属性下的线路概念依据；不认定任何实际线路或营业状态、设施、法规适用、运行或安全。正式法律文件词形依据中国著作权法第五条第一项，不扩及标准、新闻、第三方素材或网站其他内容；原创通识释义和辨析适用CC BY 4.0，不转录条文，不判断现行效力。核对日期2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第五十条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-STAT5-03",
+    "zh_display": "重载铁路里程",
+    "en_original": "",
+    "explanation": "铁路统计中，以线路长度表达归入重载铁路类别的线路规模的指标。",
+    "distinction": "与铁路营业里程、高速铁路里程和货物周转量属于不同的统计视角；不据词形或单一指标认定具体线路类别、运输能力或实际使用条件。",
+    "scope": "中国大陆铁路公开统计文书词形与一般通识参考；独立教育浅释，非官方审定术语、正式统计定义、现行口径、具体业务或安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立教育浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "国家铁路局制度原PDF",
+        "url": "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/202408/P020240828588968114878.pdf"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "国家铁路局制定、国家统计局批准：《铁路行业统计调查制度》（2024年7月），国铁综〔2024〕16号、国统制〔2024〕131号；四、主要指标解释第5项（印刷页33）；三（三）国铁统年-3（印刷页10）。通知2024-08-20落款，2024-08-28公开。历史词形旁证：《铁路行业统计规则》国铁综〔2019〕4号第47条三（官网汇编印刷页28）。不推断两个版本口径等同或当前适用性。只保留公开文书词形与出处、独立教育浅释，权利字段仅作来源依据导航，不认定全部文书及素材再分发授权；未转录原文、表格、阈值、公式或数值。核验日期2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "四、主要指标解释第5项（印刷页33）；三（三）国铁统年-3（印刷页10）",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "国家铁路局印发通知",
+        "url": "https://source.nra.gov.cn/xwzx/xwxx/gdxw/202408/t20240829_346681.shtml"
+      },
+      {
+        "label": "历史词形旁证（官方汇编）",
+        "url": "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/202204/P020220405516454631333.pdf#page=28"
+      },
+      {
+        "label": "国家统计局批准目录",
+        "url": "https://www.stats.gov.cn/fw/bmdcxmsp/bmdcspgg/202410/t20241018_1957055.html"
+      }
+    ],
+    "source_context_notice": "来源旁证仅核词形、出处、日期，不推断现行效力、统计口径等同或实际用途。"
+  },
+  {
+    "card_id": "CN-INTL-02",
+    "zh_display": "国际铁路联运",
+    "en_original": "",
+    "explanation": "在跨国运输语境中，由相互衔接的铁路运输服务共同构成的运输概念。",
+    "distinction": "中欧班列属于具体的国际铁路货运服务概念，本词强调国际铁路之间的联运，不专指一种班列产品；欧盟文本的国际铁路货运服务有特定法域语境，不自动视为同义。不同于强调多种运输方式的多式联运。",
+    "scope": "一般铁路术语参考；历史行政文书词形，非官方审定术语、国际协定定义、法律或实际货运业务、运行安全依据。",
+    "zh_name_basis": "国家铁路局正式公布通知正文实际中文词形；非官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "source_region": "CN",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_links": [
+      {
+        "label": "国家铁路局正式公布通知（仅通知正文词形）",
+        "url": "https://www.nra.gov.cn/jglz/ysjg/fgys/202105/t20210519_198807.shtml"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "source_locator": "2017-09-07公布通知正文首段（L87）",
+    "attribution_and_changes": "国家铁路局关于公布《国际货约/国际货协运单指导手册》的通知；官方页面标示2017-09-07发布，文号和成文/施行日期未核。正文首段含实际中文词形，非独立定义。只引用国家铁路局自身正式通知的短词形和著录资料；著作权法第五条第一项不扩及国际协定、手册、附件、译本、新闻、技术标准或第三方素材；国际协定及手册的权利未核，不引用或转载其正文、附件。原创通识解释与辨析，无实际线路、运输安排、手续、规则、法律意见、价格、货物准入及运行安全内容。历史公布不视为现行制度。核验日2026-12-29。"
+  }
+]

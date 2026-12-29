@@ -21,7 +21,7 @@ class NewOfficialCardsTests(unittest.TestCase):
         cls.navigator=nav.Navigator(cls.cards)
 
     def test_count_and_distinct_word_forms(self):
-        self.assertEqual(len(self.cards),416)
+        self.assertEqual(len(self.cards),459)
         self.assertEqual(len(self.by_id),15)
         self.assertEqual(Counter(c["card_id"].split("-")[1] for c in self.new),{"PUB":6,"STAT2":4,"GREEN2":2,"LINE2":3})
         seen={nav.norm(v) for c in self.cards[:363] for _,v in nav.forms(c)}
@@ -60,8 +60,12 @@ class NewOfficialCardsTests(unittest.TestCase):
                 self.assertEqual(r["items"],[c])
             r=self.navigator.search("铁路术语："+c["zh_display"],True)
             self.assertEqual([x["card_id"] for x in r["items"]],[c["card_id"]])
-        for q in ("换算周转量","行包发送量","铁路路网密度","特别用途线","电子发票","station track","depot track"):
+        for q in ("行包发送量","铁路路网密度","特别用途线","电子发票","station track","depot track"):
             self.assertEqual(card_demo.lookup_cards(self.cards,q)["status"],"NOT_FOUND",q)
+
+    def test_round010_turnover_word_form(self):
+        r=card_demo.lookup_cards(self.cards,"换算周转量")
+        self.assertEqual([c["card_id"] for c in r["items"]],["CN-STAT5-02"])
 
     def test_semantic_distinctions(self):
         self.assertIn("不判断当前版本状态",self.by_id["CN-LINE2-01"]["attribution_and_changes"])

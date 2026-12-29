@@ -13,7 +13,7 @@ async def main():
     assert by_id['CN-GPUB-03']['zh_display']=='铁路残疾人旅客专用票额'
     assert by_id['CN-GPUB-07']['zh_display']=='爱心预约'
     notes=json.loads((data/'SOURCE-NOTES-21.json').read_bytes())
-    ids=[x['card_id'] for x in cards[411:]]+list(notes)
+    ids=[x['card_id'] for x in cards[411:416]]+list(notes)
     assert len(ids)==9
     exact=await call('railterms-lookup','lookup_education_card',[{'query':k} for k in ids+['Railway Operating Mileage']])
     nav=await call('railterms-candidates','find_education_candidates',[{'query':by_id[k]['zh_display'],'rail_context':True} for k in ids])

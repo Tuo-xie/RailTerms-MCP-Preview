@@ -12,17 +12,17 @@ class Round019(unittest.TestCase):
         cls.data=Path(st.__file__).parent/'payload'
 
     def test_resources(self):
-        self.assertEqual(len(FILES),25)
+        self.assertEqual(len(FILES),36)
         for name in ('KNOWLEDGE-CARDS-21-EXTENDED.json','SOURCE-NOTES-21.json'):
             self.assertIn(name,FILES)
         self.assertEqual(len(json.loads((self.data/'ENGLISH-RESEARCH-EVIDENCE.json').read_bytes())),10)
 
     def test_associations(self):
         rows=json.loads((self.data.parent/'standard_references.json').read_bytes())
-        self.assertEqual(len({(x['term_id'],x['reference_code']) for x in rows}),195)
-        self.assertEqual(len(self.idx.records),102)
-        self.assertEqual(sum(x['kind']=='policy' and x['status_at_check']=='UNKNOWN' for x in rows[185:]),6)
-        for x in rows[177:]:
+        self.assertEqual(len({(x['term_id'],x['reference_code']) for x in rows[:195]}),195)
+        self.assertEqual(len({x["term_id"] for x in rows[:195]}),102)
+        self.assertEqual(sum(x['kind']=='policy' and x['status_at_check']=='UNKNOWN' for x in rows[185:195]),6)
+        for x in rows[177:195]:
             self.assertTrue(all(y['status_as_of']=='UNKNOWN' for y in self.idx.lookup(x['term_id'],'2031-01-01')['items']))
 
     def test_reviewed_links(self):

@@ -1,0 +1,118 @@
+[
+  {
+    "card_id": "CN-PAXCAT-01",
+    "zh_display": "普通旅客列车",
+    "en_original": "",
+    "explanation": "铁路客运文书中，用来与动车组列车相对列举的一类旅客列车称谓。",
+    "distinction": "来源没有独立界定分类标准。不等同于旅客列车这一更宽泛的称谓，也不直接等同于铁路类别词普速铁路；不判断实际列车的分类、速度、席位或服务。",
+    "scope": "中国大陆铁路及公共出行文书中的词形与一般通识参考；非官方审定术语、正式法律定义、资格认定、业务、实际设施、运行或安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立教育简释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式文书原文",
+        "url": "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客运输规程》，交通运输部令2022年第37号；2022-11-01通过、2022-11-03公布、2022-11-17官网公开、2023-01-01施行。第十四条实际使用该中文词形，与动车组列车并列；并非专门定义条款。 正式行政文书词形、出处依据中国著作权法第五条第一项；不扩及标准、新闻和第三方素材；独立撰写浅释及辨析，不转录原文、具体资格、席位、业务安排或技术信息。核对日期2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第十四条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PAXDOC-01",
+    "zh_display": "乘车凭证",
+    "en_original": "",
+    "explanation": "铁路旅客运输语境中，用于表明乘车相关依据的一类凭证称谓。",
+    "distinction": "在来源第十三条的特定文书语境中直接出现，不将其一概等同于火车票或优惠乘车凭证，不判断任一凭证的适用、资格或效力。",
+    "scope": "中国大陆铁路及公共出行文书中的词形与一般通识参考；非官方审定术语、正式法律定义、资格认定、业务、实际设施、运行或安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立教育简释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式文书原文",
+        "url": "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221117_3710710.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部：《铁路旅客运输规程》，交通运输部令2022年第37号；2022-11-01通过、2022-11-03公布、2022-11-17官网公开、2023-01-01施行。第十三条实际直接使用该中文词形，是具体文书语境中的词形证据，并非独立定义。 正式行政文书词形、出处依据中国著作权法第五条第一项；不扩及标准、新闻和第三方素材；独立撰写浅释及辨析，不转录原文、具体资格、席位、业务安排或技术信息。核对日期2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第十三条",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-PUBSVC-03",
+    "zh_display": "无障碍出行服务",
+    "en_original": "",
+    "explanation": "公共交通出行语境中，着眼于减少出行障碍、提升交通服务可及性的一类服务概念。",
+    "distinction": "不同于侧重实体条件的无障碍设施，与面向老年乘客的适老化服务有关但非同义；行动不便旅客是服务对象相关称谓。原文为包含铁路的综合运输文书，不专属于铁路，不判断资格、设施、实际服务或操作。",
+    "scope": "中国大陆铁路及公共出行文书中的词形与一般通识参考；非官方审定术语、正式法律定义、资格认定、业务、实际设施、运行或安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立教育简释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "正式文书原文",
+        "url": "https://xxgk.mot.gov.cn/jigou/ysfws/202401/t20240112_3981845.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "交通运输部、国家铁路局、中国民用航空局、国家邮政局、中国残疾人联合会、全国老龄工作委员会办公室：《关于进一步加强适老化无障碍出行服务工作的通知》，交运函〔2024〕20号；2024-01-12成文及公开。第一部分直接使用无障碍出行服务中文词形，不是专设定义。 正式行政文书词形、出处依据中国著作权法第五条第一项；不扩及标准、新闻和第三方素材；独立撰写浅释及辨析，不转录原文、具体资格、席位、业务安排或技术信息。核对日期2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "一、充分认识贯彻实施《中华人民共和国无障碍环境建设法》的重要意义",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE"
+  },
+  {
+    "card_id": "CN-LANG-01",
+    "zh_display": "轨道交通公示语",
+    "en_original": "Rail Transit Signs",
+    "explanation": "城市轨道交通公共交流场景中面向乘客及公众展示的文字性信息，是公共语言研究的一类语料。",
+    "distinction": "侧重公示文字语言表达，而不是承担信息引导功能的整个导向系统或乘客信息系统；不把语言学研究词形视为标识标准、正式译名或现场提示规则。",
+    "scope": "中国城市轨道交通公共语言与语言学研究语境；仅一般通识，非审定术语、官方译名、标牌设计、现场安全或运行依据。",
+    "zh_name_basis": "原刊实际中文关键词与同源英文关键词，按研究语境对应，不作正式译名。",
+    "source_license": "CC-BY-4.0",
+    "source_links": [
+      {
+        "label": "原刊DOI",
+        "url": "https://doi.org/10.12677/ml.2026.14111118"
+      },
+      {
+        "label": "原刊中文词形（印刷页688）",
+        "url": "https://pdf.hanspub.org/ml_2917314.pdf#page=1"
+      },
+      {
+        "label": "原刊英文词形及许可（印刷页689）",
+        "url": "https://pdf.hanspub.org/ml_2917314.pdf#page=2"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "label": "许可法律文本",
+        "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en"
+      }
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_and_changes": "彭莉. 重庆主城区轨道交通公示语的和谐性研究. 现代语言学, 2026, 14(11):688–696. DOI 10.12677/ml.2026.14111118；原刊2026-11-26发布；印刷页689明示©2026作者及Hans Publishers Inc.，CC BY 4.0。保留同源中英文短关键词及著录信息，独立编写通识解释和区别说明；不转录论文正文、图表、统计资料、具体案例地点、标牌实例、安全或运行信息、引文及第三方素材。不将原刊词形认作官方审定译名，不暗示作者或出版方背书。核验日2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "印刷页688/PDF第1页中文关键词第4项；印刷页689/PDF第2页英文关键词第4项（Rail Transit Signs）及同页许可声明。",
+    "source_publication_doi": "10.12677/ml.2026.14111118",
+    "en_verification_status": "SOURCE_RESEARCH_WORD_FORM"
+  }
+]

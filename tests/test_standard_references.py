@@ -39,9 +39,9 @@ class ValidationTests(unittest.TestCase):
         self.invalid(lambda r:r.update(amendments=[{"announcement":"x","url":"https://www.nra.gov.cn/x","date":None,"text":"bad"}]))
         with self.assertRaises(ValueError):json.loads('{"a":1,"a":2}',object_pairs_hook=st._pairs)
     def test_complete_data(self):
-        self.assertEqual(len(self.index.by_id),416)
-        self.assertEqual(len(self.index.records),102)
-        self.assertEqual(sum(map(len,self.index.records.values())),195)
+        self.assertEqual(len(self.index.by_id),459)
+        self.assertEqual(len(self.index.records),162)
+        self.assertEqual(sum(map(len,self.index.records.values())),263)
     def test_ambiguity(self):
         r=copy.deepcopy(self.row);r["term_id"]="A";r["term_zh"]="同名"
         ix=st.AssociationIndex([{"card_id":"A","zh_display":"同名"},{"card_id":"B","zh_display":"同名"}],[r])

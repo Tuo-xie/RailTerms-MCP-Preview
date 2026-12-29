@@ -32,6 +32,19 @@ HOSTS = {"www.stats.gov.cn", "hljca.miit.gov.cn", "legalinfo.moj.gov.cn", "www.s
          "xxgk.mot.gov.cn", "www.mee.gov.cn", "jtw.beijing.gov.cn", "snamr.shaanxi.gov.cn",
          "www.beijing.gov.cn", "www.mohurd.gov.cn", "www.yuxi.gov.cn", "zwfw.nra.gov.cn", "edu.sh.gov.cn", "www.ndls.org.cn"}
 REVIEWED_PAGES = {
+    "https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=2252",
+    "https://www.mofcom.gov.cn/zcfb/fwmy/art/2026/art_ca8792dffd654b4698ce2f3729bf03a4.html",
+    "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202304/t20230426_943427.html",
+    "https://www.mofcom.gov.cn/zfxxgk/gkml/art/2025/art_bf87a0e36f5546e9a0dd62235eb5afb5.html",
+    "https://www.ndrc.gov.cn/xxgk/zcfb/ghwb/201711/W020190905497942227465.pdf#page=11",
+    "https://www.ndrc.gov.cn/xxgk/zcfb/ghwb/201711/t20171124_962243.html",
+    "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202606/t20260609_966191.html",
+    "https://tjj.beijing.gov.cn/zwgkai/tjzd_31386/cgdczd/2011nb2012db_31559/jctjbbzd_31561/gmysdw_31562/202002/P020200214601595402501.pdf#page=127",
+    "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/201705/t20170509_1196743.html",
+    "https://www.ndrc.gov.cn/fggz/zcssfz/zcgh/201703/t20170302_1145757.html",
+    "https://www.ndrc.gov.cn/xxgk/zcfb/tz/201407/t20140708_964175.html",
+    "https://www.shhuangpu.gov.cn/uploadfile/edba2732-ea9b-4603-91f2-c4b73fbb7448/%E4%BA%A4%E9%80%9A%E8%BF%90%E8%BE%93%E3%80%81%E4%BB%93%E5%82%A8%E5%92%8C%E9%82%AE%E7%94%B5%E4%B8%9A%E7%BB%9F%E8%AE%A1%E6%8A%A5%E8%A1%A8%E5%88%B6%E5%BA%A6%EF%BC%882022%E5%B9%B4%E6%8A%A5%E5%92%8C2023%E5%AE%9A%E6%8A%A5%EF%BC%89%EF%BC%88%E5%8D%B0%E5%88%B7%E7%89%88%EF%BC%89.pdf#page=132",
+    "https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=19588",
     "https://cjjjd.ndrc.gov.cn/gongzuodongtai/quanweifabu/guanfangfabu/202607/t20260713_1406492.htm",
     "https://dalian.chinatax.gov.cn/art/2026/11/4/art_2893_715290.html",
     "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5235333/content.html",
@@ -43,7 +56,7 @@ REVIEWED_PAGES = {
 }
 ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}", re.ASCII)
 # Pinned after all reviewed metadata batches are present; no arbitrary input path.
-DATA_SHA256 = "d90176894b575e278bc733b2175b052d5947db03180af06589a9a5367f1abfae"
+DATA_SHA256 = "dfd95f4893c452cde15362aad452e1d4102576e8a0fdd2aefd191c05f3cc4c4e"
 RESOURCE = "standard_references.json"
 
 
@@ -279,6 +292,12 @@ def main() -> None:
     modes.add_argument("--stdio", action="store_true")
     parser.add_argument("--as-of", metavar="YYYY-MM-DD")
     args = parser.parse_args()
+    # CLI JSON is UTF-8 even when redirected under a legacy Windows code page.
+    # Do not alter the stdio MCP transport's own encoding.
+    if args.lookup is not None:
+        configure = getattr(sys.stdout, "reconfigure", None)
+        if configure is not None:
+            configure(encoding="utf-8", errors="strict")
     if args.stdio and args.as_of is not None:
         parser.error("--as-of is a per-query parameter; omit on stdio startup")
     try:

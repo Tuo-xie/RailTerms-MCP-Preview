@@ -65,7 +65,7 @@ class Round018Tests(unittest.TestCase):
         for cid in ("CN-CORE-14","10.3390/su18126037#term-average-transport-distance"):
             r=next(x for x in self.index.records[cid] if x["reference_code"]==STAT_CODE)
             self.assertEqual(r["relation"],"TOPIC_RELATED");self.assertIsNone(r["locator"]);self.assertIn("实际源词与出处",r["notes"]);self.assertIn("同义",r["notes"])
-        self.assertFalse(any(x["reference_code"]==STAT_CODE for x in self.index.records.get("CN-STAT2-03",[])))
+        self.assertTrue(any(x["reference_code"]==STAT_CODE and x["relation"]=="EXACT_WORD_FORM" and "第14项" in x["locator"] for x in self.index.records["CN-STAT2-03"]))
         row=next(x for x in self.index.records["CN-CORE-14"] if x["reference_code"]==NEWS_CODE)
         self.assertEqual((row["kind"],row["relation"],row["status_at_check"],row["rights_basis"],row["locator"]),("statistical","EXACT_WORD_FORM","UNKNOWN","PUBLIC_METADATA_REFERENCE_ONLY","标题"))
         self.assertIn("不主张新闻正文再分发授权",row["notes"])

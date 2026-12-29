@@ -1,0 +1,72 @@
+[
+  {
+    "card_id": "CN-POLHIST-04",
+    "zh_display": "资源开发性铁路",
+    "en_original": "",
+    "explanation": "历史铁路政策文书中，按服务资源开发需求这一用途来称呼的一类铁路。",
+    "distinction": "与国家铁路、地方铁路、专用铁路及铁路专用线所体现的其他分类视角不自动等同。原政策仅列举词形，未独立下定义；不据此认定实际铁路类别、适用条件或权利。",
+    "scope": "中国大陆历史政策文书词形及一般铁路通识教育浅释；非官方审定术语、现行政策、法律或标准定义，不作为实际线路、投资、业务、技术或安全依据。",
+    "zh_name_basis": "正式历史文书实际中文词形；独立教育浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "source_links": [
+      {
+        "label": "国家发展改革委政府信息公开原文",
+        "url": "https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=2252"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "attribution_and_changes": "《关于进一步鼓励和扩大社会资本投资建设铁路的实施意见》，发改基础〔2015〕1610号，国家发展改革委政府信息公开页列制发日期2015-07-10；实际公开日期待核。第一部分（二）原词。国发〔2013〕33号《国务院关于改革铁路投融资体制加快推进铁路建设的意见》第一部分亦有相同历史词形（国家铁路局公开原文索引）。仅记录历史文书的词形、出处及独立教育浅释，权利字段用于来源依据导航，不认定整个文书或任何第三方材料的再分发授权；不转录政策正文、不推断现行效力。核验日期2026-12-29。",
+    "source_region": "CN",
+    "source_locator": "第一部分（二）",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "source_context_links": [
+      {
+        "label": "2013国务院历史文书词形旁证（国家铁路局公开页）",
+        "url": "https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/fgx/201312/t20131231_327322.shtml"
+      }
+    ],
+    "source_context_notice": "历史文书词形与出处旁证，不作现行分类、政策效力、法律或实际运用说明。"
+  },
+  {
+    "en_original": "",
+    "scope": "一般铁路术语参考；仅历史政策文书词形与通识货运产品类别，非官方审定术语、技术标准、现行政策或实际货物运输、设施、路线、运行时效、操作、收费及安全依据。",
+    "zh_name_basis": "正式文书实际中文词形；独立浅释，不作官方定义",
+    "source_license": "PRC Copyright Law Article 5(1) official legal-document exclusion",
+    "license_url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html",
+    "source_region": "CN",
+    "en_verification_status": "UNVERIFIED_OFFICIAL_ENGLISH",
+    "concept_evidence": "OFFICIAL_WORD_FORM_EDUCATIONAL_PARAPHRASE",
+    "card_id": "CN-LOGPROD-03",
+    "zh_display": "电商快递班列",
+    "explanation": "铁路货运服务语境中，以电子商务寄递与快件货源需求为主题的班列服务类别称谓。",
+    "distinction": "货运电子商务侧重商业服务及信息渠道；高铁快递侧重特定铁路服务语境；铁路快捷货运产品是较宽的产品概念。此词以货源需求为辨识重点，不将上述概念互认为同义，也不据此推定具体产品、时效、运行方式或服务承诺。",
+    "source_links": [
+      {
+        "label": "北京市政府公开国务院文书",
+        "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_61591.html"
+      },
+      {
+        "label": "来源权利依据",
+        "url": "https://ipc.court.gov.cn/zh-cn/news/view-6244.html"
+      }
+    ],
+    "source_locator": "五、（十七）（原文L71）",
+    "attribution_and_changes": "推进运输结构调整三年行动计划（2018—2020年），国办发〔2018〕91号；2018-09-17成文，北京市政府公开信息列2018-10-10发布日期；计划期为2018—2020，不将计划期或网页有效性字段当作当前效力结论。五、（十七）（原文L71）独立原词。另一公开词形证据为发改经贸〔2016〕1647号《“互联网+”高效物流实施意见》，2016-07-29成文，发改委专题页2018-07-04公开，附件专栏3第4项原词；不混同成文与网页发布日期。正式行政文书短词形出处参照著作权法第五条第一项；仅保留词头、定位、出版及权利依据，不扩及标准、新闻、网站素材或第三方内容。原创浅释、辨析，不转录正文或图表。不作现行法律适用判断。核验日2026-12-29。",
+    "source_context_links": [
+      {
+        "label": "发改委专题页公开原文（独立词形旁证）",
+        "url": "https://www.ndrc.gov.cn/xwdt/ztzl/gbmjcbzc/gjfzggw/201807/t20180704_1209042.html"
+      },
+      {
+        "label": "发改委政府信息公开文号与成文日期",
+        "url": "https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=2535"
+      }
+    ],
+    "source_context_notice": "只作词形及日期的独立旁证，不授予其他材料再分发许可，不作定义、实际运输、技术或政策效力判断。"
+  }
+]

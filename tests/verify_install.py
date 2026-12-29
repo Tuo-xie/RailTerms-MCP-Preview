@@ -19,12 +19,12 @@ from railterms_education.manifest import verify,FILES,SOURCE_COMMIT,DATA_COMMIT
 
 pkg = Path(railterms_education.__file__).resolve().parent
 assert pkg.is_relative_to(Path(sys.prefix).resolve())
-assert md.version("railterms-mcp-reference") == "0.1.9"
+assert md.version("railterms-mcp-reference") == "0.1.14"
 assert importlib.util.find_spec("railterms") is None, "old framework must not be installed or required"
-assert len(FILES)==25
+assert len(FILES)==36
 verify(pkg/"payload")
 cards=runpy.run_path(str(pkg/"payload"/"card_demo.py"))["load_cards"]()
-assert len(cards)==len({c["card_id"] for c in cards})==416
+assert len(cards)==len({c["card_id"] for c in cards})==459
 assert Counter(c["en_verification_status"] for c in cards[243:267]) == {"UNVERIFIED_OFFICIAL_ENGLISH":11,"SOURCE_RESEARCH_WORD_FORM":13}
 
 def decode(res):
@@ -68,9 +68,9 @@ async def main():
     exact=await run("railterms-lookup","lookup_education_card",exact_q)
     for c,result in zip(cards,exact):
         assert result["status"]=="EDUCATION_CARD" and result["items"]==[c],c["card_id"]
-    for (c,_),result in zip(all_forms,exact[416:]):
+    for (c,_),result in zip(all_forms,exact[len(cards):]):
         assert result["status"]=="EDUCATION_CARD" and result["items"]==[c],c["card_id"]
-    for (c,z),result in zip(supplemental_index,exact[416+len(all_forms):]):
+    for (c,z),result in zip(supplemental_index,exact[len(cards)+len(all_forms):]):
         assert result["items"]==[c] and result["items"][0]["en_original"]=="" and result["items"][0]["independent_research_english"]["recommended_index"]
     for result in exact[-len(negatives):]:
         assert result["status"]=="NOT_FOUND" and not result["items"]
@@ -93,7 +93,7 @@ async def main():
     for alias,args,marker in [("railterms-education-cards",["--lookup","CN-VEH-01"],"CN-VEH-01"),("railterms-education-candidates",["--find","铁路术语：电力机车"],"CN-VEH-01")]:
         r=subprocess.run([str(bindir/alias),*args],capture_output=True,text=True,check=True)
         assert json.loads(r.stdout)["items"][0]["card_id"]==marker
-    for entry,resource,opts in (("cards","KNOWLEDGE-CARDS-21-EXTENDED.json",["--lookup","爱心预约"]),("candidates","SOURCE-NOTES-21.json",["--find","团体票"]),("cards","KNOWLEDGE-CARDS-15-CN-INFRA-BT-LOG.md",["--lookup","电力机车"]),("candidates","candidate_navigation.py",["--find","铁路术语：电力机车"]),("cards","KNOWLEDGE-CARDS-16-EXTENDED.json",["--lookup","轨枕"]),("candidates","KNOWLEDGE-CARDS-16-EXTENDED.json",["--find","铁路术语：轨枕"]),("cards","ENGLISH-RESEARCH-EVIDENCE.json",["--lookup","无砟轨道"]),("candidates","KNOWLEDGE-CARDS-17-EXTENDED.json",["--find","铁路术语：轨枕"]),("cards","KNOWLEDGE-CARDS-18-EXTENDED.json",["--lookup","站线"]),("cards","KNOWLEDGE-CARDS-19-EXTENDED.json",["--lookup","站线"]),("cards","KNOWLEDGE-CARDS-20-EXTENDED.json",["--lookup","站线"])):
+    for entry,resource,opts in (("cards","KNOWLEDGE-CARDS-23-EXTENDED.json",["--lookup","铁路文化"]),("cards","KNOWLEDGE-CARDS-21-EXTENDED.json",["--lookup","爱心预约"]),("candidates","SOURCE-NOTES-21.json",["--find","团体票"]),("cards","KNOWLEDGE-CARDS-15-CN-INFRA-BT-LOG.md",["--lookup","电力机车"]),("candidates","candidate_navigation.py",["--find","铁路术语：电力机车"]),("cards","KNOWLEDGE-CARDS-16-EXTENDED.json",["--lookup","轨枕"]),("candidates","KNOWLEDGE-CARDS-16-EXTENDED.json",["--find","铁路术语：轨枕"]),("cards","ENGLISH-RESEARCH-EVIDENCE.json",["--lookup","无砟轨道"]),("candidates","KNOWLEDGE-CARDS-17-EXTENDED.json",["--find","铁路术语：轨枕"]),("cards","KNOWLEDGE-CARDS-18-EXTENDED.json",["--lookup","站线"]),("cards","KNOWLEDGE-CARDS-19-EXTENDED.json",["--lookup","站线"]),("cards","KNOWLEDGE-CARDS-20-EXTENDED.json",["--lookup","站线"])):
         with tempfile.TemporaryDirectory() as t:
             d=Path(t);shutil.copytree(pkg,d/pkg.name);p=d/pkg.name/"payload"/resource
             p.write_bytes(p.read_bytes()+b"\nmodified\n")
@@ -103,5 +103,5 @@ async def main():
     files=md.files("railterms-mcp-reference")
     rights={x.name for x in files if "licenses" in x.parts}
     assert {"LICENSE","NOTICE","NOTICE.upstream","RIGHTS.md","ATTRIBUTION.md"}<=rights
-    print(json.dumps({"unique_cards":len(cards),"old_card_count":411,"new_card_count":5,"exact_calls":len(exact),"candidate_calls":len(nav),"compatibility_aliases":2,"tamper_rejections":11,"rights_files":sorted(rights),"payload_resources":len(FILES),"SDK":md.version("mcp"),"python":sys.version.split()[0],"source_commit":SOURCE_COMMIT,"data_commit":DATA_COMMIT},ensure_ascii=False))
+    print(json.dumps({"unique_cards":len(cards),"old_card_count":457,"new_card_count":2,"exact_calls":len(exact),"candidate_calls":len(nav),"compatibility_aliases":2,"tamper_rejections":12,"rights_files":sorted(rights),"payload_resources":len(FILES),"SDK":md.version("mcp"),"python":sys.version.split()[0],"source_commit":SOURCE_COMMIT,"data_commit":DATA_COMMIT},ensure_ascii=False))
 if __name__=="__main__": asyncio.run(main())

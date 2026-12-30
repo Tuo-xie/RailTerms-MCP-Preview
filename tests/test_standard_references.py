@@ -40,8 +40,15 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):json.loads('{"a":1,"a":2}',object_pairs_hook=st._pairs)
     def test_complete_data(self):
         self.assertEqual(len(self.index.by_id),497)
-        self.assertEqual(len(self.index.records),234)
-        self.assertEqual(sum(map(len,self.index.records.values())),342)
+        self.assertEqual(len(self.index.records),235)
+        self.assertEqual(sum(map(len,self.index.records.values())),343)
+    def test_container_word_only(self):
+        item, = self.index.lookup("Q187956")["items"]
+        self.assertEqual(item["reference_code"], "交运发〔2023〕116号")
+        self.assertEqual(item["relation"], "EXACT_WORD_FORM")
+        self.assertEqual(item["locator"], "二、主要任务（四）第1点末句，并列首项")
+        self.assertEqual(item["status_at_check"], "UNKNOWN")
+        self.assertTrue(all(r["relation"] == "TOPIC_RELATED" for r in self.index.records["Q561929"]))
     def test_ambiguity(self):
         r=copy.deepcopy(self.row);r["term_id"]="A";r["term_zh"]="同名"
         ix=st.AssociationIndex([{"card_id":"A","zh_display":"同名"},{"card_id":"B","zh_display":"同名"}],[r])

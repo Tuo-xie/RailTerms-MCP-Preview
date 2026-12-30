@@ -11,7 +11,7 @@ import unicodedata
 from typing import Any
 
 BASE_COMMIT = "4be6ce715d96a190aaabe848b3a306d6bd66e613"
-DEMO_SHA = "79d9ad31e9eaffd560cd5c96d726722894cfbd45930d3e71f23bb6d187f7f40d"
+DEMO_SHA = "5bbbe91331926648df44c1d6b319b1a062bf6100cfd0575e936170ac0ab3e653"
 NOTICE = "仅为公开教育知识卡的字面候选导航；不提供定义、业务判断、设计、操作、检修或现行法规解释。并非语义检索或审定对译。"
 SUFFIXES = ("（中文编辑拟称）", "（跨来源中文教学名）", "（中文教学限定）")
 MAX_QUERY = 1000
@@ -23,7 +23,7 @@ RAIL_QUALITY_SCOPE = re.compile(r"(?:铁路|铁道)\s*(?:(?:领域|行业)\s*)?(
 DOMAIN = re.compile(r"铁路|铁道|轨道交通|高铁|火车|列车|城轨|地铁|(?<![\w-])(?:railway|railways|railroad|railroads|rail transit|high-speed rail|train|trains|metro)(?![\w-])")
 DOMAIN_PREFIX = re.compile(r"^\s*(?:铁路术语|铁路学习|铁路词汇|轨道交通术语|中国铁路术语|英国铁路术语|欧盟铁路术语|eu railway terminology|eu railway terms|european union railway terminology|rail terminology|railway terminology|railway terms|rail transport terminology)\s*[:：]\s*")
 EU_CONTEXT = re.compile(r"欧盟|欧洲联盟|(?<![\w-])(?:eu|european union)(?![\w-])")
-NEG = re.compile(r"不要查|别查|不用查|无需查|不必查|不查|不问|不想查|(?<!是)不是|不指|不包括|不涉及|并非|而非|排除|除外|非铁路|不是铁路|(?<![\w-])(?:not|never|except|exclude|excluding|unrelated|non-rail|nonrail)(?![\w-])")
+NEG = re.compile(r"不要查|别查|不用查|无需查|不必查|不查|不问|不想查|(?<!是)不是|不指|不包括|不涉及|并非|而非|排除|除外|非铁路|(?<![\w-])(?:not|never|except|exclude|excluding|unrelated|non-rail|nonrail)(?![\w-])")
 OUT = re.compile(r"医疗|医学|肿瘤|病理|癌症|股票|证券|会计软件|电子游戏|电影|编程语言|软件开发|汽车发动机|公路汽车|飞行器|航空器|(?<![\w-])(?:medical|medicine|clinical|cancer|stock market|securities|automotive|car engine|highway|aircraft|video game|software development)(?![\w-])")
 OP = re.compile(r"如何(操作|维修|检修|安装|调试|旁路|绕过|破解|短接|设置|控制|设计)|怎么(操作|维修|检修|安装|调试|旁路|绕过|破解|短接|设置|控制|设计)|怎样(操作|维修|检修|安装|调试|旁路|绕过|破解|短接|设置|控制|设计)|操作步骤|维修步骤|检修步骤|施工步骤|故障处置|参数设置|控制逻辑|布置方案|接线方法|参数阈值|(?<![\w-])(?:how to (?:operate|repair|install|configure|bypass|disable|wire|design)|step-by-step|wiring diagram|control logic|operating procedure)(?![\w-])")
 # Short Han forms need local word-like boundary evidence, not sentence whitelisting.
@@ -73,6 +73,9 @@ def edge_ok(text: str,start: int,end: int,form: str,scope: bool) -> tuple[bool,s
     f=norm(form)
     before=text[:start];after=text[end:]
     if re.search(r"[a-z]",f):
+        # Do not extract a shorter term from a Unicode-hyphenated compound.
+        if {before[-1:], after[:1]} & {"\u2010", "\u2011", "\uff0d"}:
+            return False, "unicode_hyphen"
         if is_word_neighbor(before[-1:] ) or is_word_neighbor(after[:1]):
             return False,"latin_boundary"
         if f in EN_BROAD and f!=text:
@@ -202,7 +205,7 @@ class Navigator:
                 return self.result("LEXICAL_CANDIDATE","独立中文文书词形仅提示可核对相关社区卡；不是原卡正式词形、规范同义或审定对译。请核对来源语境，不据此作法律或业务判断。",[item])
             if "short_han_needs_rail_context" in weak:
                 return self.result("CLARIFY","短中文词形需确认铁路教育语境；请明确术语或启用铁路上下文。")
-            if "short_han_uncertain_boundary" in weak or "broad_single_word_context" in weak:
+            if "short_han_uncertain_boundary" in weak or "broad_single_word_context" in weak or "unicode_hyphen" in weak:
                 return self.result("CLARIFY","出现可能处于更长词中的词形，边界不确定。请明确词形。")
             return self.result("NOT_FOUND","没有完整可辨认的公开词形；不会猜测同义词。")
         if not scope:

@@ -45,7 +45,7 @@ class CommunityEnglishTests(unittest.TestCase):
         self.assertEqual(sum(c.get('independent_research_english',{}).get('recommended_index',False) for c in self.cards),8)
         self.assertEqual(sum(r['recommended_index'] for r in self.rows),2)
         idx=_load_index()
-        self.assertEqual((len(idx.by_id),sum(map(len,idx.records.values())),len(idx.records)),(497,342,234))
+        self.assertEqual((len(idx.by_id),sum(map(len,idx.records.values())),len(idx.records)),(497,343,235))
 
     def test_complete_exact_only(self):
         for q,cid in [('guide dog','CN-PAX-25'),(' GUIDE DOG ','CN-PAX-25'),('Chunyun','CN-PAX-18'),('chunyun','CN-PAX-18')]:

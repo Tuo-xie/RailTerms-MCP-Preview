@@ -1100,6 +1100,15 @@ def load_cards() -> list[dict[str, Any]]:
             card["distinction"] += addition
     if distinctions:
         raise ValueError("Missing reviewed card for distinction")
+    # Restore article-specific credits without changing historical resources.
+    for key, credit in (
+        ("CN-HER-01", "© 2019 by the authors. Licensee MDPI, Basel, Switzerland. "),
+        ("CN-HER-02", "© 2025 by author(s) and Hans Publishers Inc. "),
+    ):
+        prior = index[key]["attribution_and_changes"]
+        if prior.count("原刊作者及出版方署名，") != 1:
+            raise ValueError(f"Unexpected prior attribution for {key}")
+        index[key]["attribution_and_changes"] = prior.replace("原刊作者及出版方署名，", credit)
     return cards
 
 

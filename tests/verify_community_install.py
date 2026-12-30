@@ -16,14 +16,14 @@ import railterms_education
 from railterms_education.manifest import FILES,verify
 from railterms_education.standards import _load_index
 
-assert importlib.metadata.version("railterms-mcp-reference")=="0.1.17"
+assert importlib.metadata.version("railterms-mcp-reference")=="0.1.18"
 pkg=Path(railterms_education.__file__).resolve().parent
 assert pkg.is_relative_to(Path(sys.prefix).resolve()),(pkg,sys.prefix)
 payload=pkg/'payload';verify(payload)
 assert len(FILES)==50
 demo=runpy.run_path(str(payload/'card_demo.py'));cards=demo['load_cards']();byid={c['card_id']:c for c in cards}
 assert len(cards)==497
-idx=_load_index();assert (len(idx.by_id),sum(map(len,idx.records.values())),len(idx.records))==(497,342,234)
+idx=_load_index();assert (len(idx.by_id),sum(map(len,idx.records.values())),len(idx.records))==(497,343,235)
 bindir=Path(sys.executable).parent
 
 async def calls(entry,tool,queries):
@@ -88,5 +88,5 @@ async def main():
                 r=subprocess.run([sys.executable,'-c',script,*opts],cwd=d,env={**os.environ,'PYTHONPATH':t},capture_output=True,text=True)
                 assert r.returncode==2 and not r.stdout and ('checksum mismatch' in r.stderr or 'Missing' in r.stderr),(mode,entry,r.stderr)
                 tamper+=1
-    print(json.dumps({'community_evidence_nonofficial':True,'cards':497,'associations':342,'covered':234,'exact_sdk':len(eq),'candidate_sdk':len(nv),'standards_sdk':len(sr),'actual_sdk_calls':len(eq)+len(nv)+len(sr),'cli_checks':len(probes),'tamper_rejections':tamper,'sdk':importlib.metadata.version('mcp'),'data_sha256':hashlib.sha256((payload/demo['COMMUNITY_FILE']).read_bytes()).hexdigest()},ensure_ascii=False))
+    print(json.dumps({'community_evidence_nonofficial':True,'cards':497,'associations':343,'covered':235,'exact_sdk':len(eq),'candidate_sdk':len(nv),'standards_sdk':len(sr),'actual_sdk_calls':len(eq)+len(nv)+len(sr),'cli_checks':len(probes),'tamper_rejections':tamper,'sdk':importlib.metadata.version('mcp'),'data_sha256':hashlib.sha256((payload/demo['COMMUNITY_FILE']).read_bytes()).hexdigest()},ensure_ascii=False))
 if __name__=='__main__':asyncio.run(main())

@@ -45,3 +45,9 @@ The optional pinned 0.1.6 direct client example in docs/examples/v0.1.6 is separ
 Independent related Chinese navigation evidence (RELATED-CHINESE-EVIDENCE.json): two administrative-document word forms from the official online regulation (State Council Order No. 639, source locator and retrieved snapshot hash are individually recorded) point only to related community reference cards for complete Chinese railway-context candidate queries. Only short word-form facts and source metadata are used; the legal-document exclusion in PRC Copyright Law Article 5(1) is not a licence for other materials. No regulatory instructions or text are copied, no standardized equivalence, original source wording, legal applicability or official translation is asserted. Original CC0 community-card labels and rights remain independent; exact lookup and standard associations are unchanged.
 
 0.1.17: all 497 card objects and 342 source associations from 0.1.16 are unchanged. Navigation-only related Chinese evidence is described above; no additional original definitions, source English fields or standard text. Retrieval and dependency compatibility changes do not change source-specific rights.
+
+0.1.18 reference edition: 497 cards and 343 associations covering 235 cards. The single added record for Q187956 links the Chinese word form 集装箱 to 交运发〔2023〕116号, section 二（四）1, final sentence. It records a locator and bibliographic facts only. No document text or new translation is included. The original community evidence retains its own terms. No official definition or redistribution license is implied.
+
+At load time only, attribution_and_changes restores the following article notices without modifying historical card data or licenses.
+CN-HER-01: © 2019 by the authors. Licensee MDPI, Basel, Switzerland.
+CN-HER-02: © 2025 by author(s) and Hans Publishers Inc.

@@ -53,8 +53,8 @@ FILES = {
     "KNOWLEDGE-CARDS-41-EXTENDED.json": "b619b5d5377175055c0dab9dc12e57a62135cb413d629edff9c14867a33859a3",
     "KNOWLEDGE-CARDS-42-EXTENDED.json": "30483a49f9bd61fbd029c9385df5fb95a56c8650a3cf27abfea362718abcfb52",
     "RELATED-CHINESE-EVIDENCE.json": "3b2ead59c817ae5824f1df9aa46e373cf7ef036132439bab853cbffbc8fb667b",
-    "candidate_navigation.py": "6c99ca5960513153db69f98faa359d13233a280d31286e33f0178a5fbb22c4ef",
-    "card_demo.py": "79d9ad31e9eaffd560cd5c96d726722894cfbd45930d3e71f23bb6d187f7f40d"
+    "candidate_navigation.py": "4d1754d53b36799c0d6a4c268ad307c154896c16b423a68ec3e036986e9657c8",
+    "card_demo.py": "5bbbe91331926648df44c1d6b319b1a062bf6100cfd0575e936170ac0ab3e653"
 }
 def verify(directory: Path) -> None:
     # Raw byte digest pins the reviewed upstream snapshot, not arbitrary changed files.

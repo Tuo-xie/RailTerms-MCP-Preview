@@ -29,5 +29,5 @@ class Round010(unittest.TestCase):
         result=index.lookup('CN-STAT5-02')
         self.assertEqual(len(result['items']),3)
         self.assertTrue(all(x['status_as_of']=='UNKNOWN' for x in result['items']))
-        self.assertEqual(sum(len(index.lookup(k,'2031-01-01')['items']) for k in index.records),342)
+        self.assertEqual(sum(len(index.lookup(k,'2031-01-01')['items']) for k in index.records),343)
         self.assertTrue(all(x['status_as_of']=='UNKNOWN' for k in index.records for x in index.lookup(k,'2031-01-01')['items']))

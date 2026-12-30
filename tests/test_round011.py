@@ -17,6 +17,15 @@ class Round011(unittest.TestCase):
         # Reverse the exact approved format, retaining the original historical digest.
         import re
         prior=[dict(c) for c in self.cards[:427]]
+        # Verify the two article credits before reconstructing the historical digest.
+        by_id = {c["card_id"]: c for c in prior}
+        for key, credit in (
+            ("CN-HER-01", "© 2019 by the authors. Licensee MDPI, Basel, Switzerland. "),
+            ("CN-HER-02", "© 2025 by author(s) and Hans Publishers Inc. "),
+        ):
+            current = by_id[key]["attribution_and_changes"]
+            self.assertEqual(current.count(credit), 1)
+            by_id[key]["attribution_and_changes"] = current.replace(credit, "原刊作者及出版方署名，")
         orr=[c for c in prior if c["card_id"].startswith("GB-ORR-")]
         self.assertEqual(len(orr),16)
         for c in orr:
@@ -62,7 +71,7 @@ class Round011(unittest.TestCase):
         self.assertTrue(item["distinction"].endswith(extra))
         item["distinction"] = item["distinction"].removesuffix(extra)
         self.assertEqual(later,json.loads((self.payload/'KNOWLEDGE-CARDS-23-EXTENDED.json').read_bytes()))
-        self.assertEqual((len(self.cards),len(self.rows),len(self.index.records)),(497,342,234))
+        self.assertEqual((len(self.cards),len(self.rows),len(self.index.records)),(497,343,235))
         verify(self.payload)
         self.assertIn('KNOWLEDGE-CARDS-23-EXTENDED.json',FILES)
         self.assertEqual(len(FILES),50)

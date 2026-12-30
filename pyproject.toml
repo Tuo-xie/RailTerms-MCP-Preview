@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "railterms-mcp-reference"
-version = "0.1.17"
-description = "Independent railway terminology reference tool; 497 source-traceable terms and 342 standard/source references"
+version = "0.1.18"
+description = "Independent railway terminology reference tool; 497 source-traceable terms and 343 standard/source references"
 requires-python = ">=3.11"
 readme = "README.md"
 # The archive mixes software licenses, source-specific data licenses, and

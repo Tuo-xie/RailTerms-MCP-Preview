@@ -19,7 +19,7 @@ from railterms_education.manifest import verify,FILES,SOURCE_COMMIT,DATA_COMMIT
 
 pkg = Path(railterms_education.__file__).resolve().parent
 assert pkg.is_relative_to(Path(sys.prefix).resolve())
-assert md.version("railterms-mcp-reference") == "0.1.17"
+assert md.version("railterms-mcp-reference") == "0.1.18"
 assert importlib.util.find_spec("railterms") is None, "old framework must not be installed or required"
 assert len(FILES)==50
 verify(pkg/"payload")

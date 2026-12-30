@@ -7746,5 +7746,26 @@
     ],
     "notes": "2025-04-08印发及第45条施行、2025-04-14网页公开。现行目录核验日在列，仅文书状态快照。仅词形及出处；不作审定定义、法律判断、服务资格、实际运营或技术操作指导。",
     "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
+  },
+  {
+    "term_id": "Q187956",
+    "term_zh": "集装箱",
+    "reference_code": "交运发〔2023〕116号",
+    "title": "关于加快推进多式联运“一单制”“一箱制”发展的意见",
+    "kind": "policy",
+    "relation": "EXACT_WORD_FORM",
+    "locator": "二、主要任务（四）第1点末句，并列首项",
+    "published": "2023-08-24",
+    "effective": null,
+    "repealed": null,
+    "status_at_check": "UNKNOWN",
+    "checked_at": "2026-12-29",
+    "replaces": [],
+    "amendments": [],
+    "source_urls": [
+      "https://xxgk.mot.gov.cn/jigou/ysfws/202308/t20230824_3897902.html"
+    ],
+    "notes": "多式联运文书并列原词，仅作通用中文词形旁证，不认定铁路专属类别、正式定义或官方译名。",
+    "rights_basis": "OFFICIAL_DOCUMENT_WORD_FORM_REFERENCE"
   }
 ]
